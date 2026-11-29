@@ -3,7 +3,8 @@ const header = document.querySelector('#header')
 const logo_wrapper = document.createElement('div')
 logo_wrapper.className = 'logo_wrapper'
 
-const logo = document.createElement('h1')
+const logo = document.createElement('a')
+logo.setAttribute('href', '#')
 logo.innerHTML = 'bun <span class="logo_span" >&</span> patty'
 logo.className = 'logo'
 
@@ -17,21 +18,27 @@ nav_link_wrapper.className = 'nav_link_wrapper'
 
 const nav_link_ul = document.createElement('ul')
 nav_link_ul.className = 'nav_link_ul'
+nav_link_ul.innerHTML = '<li><a href="#" class="nav_link__a">Menu</a></li><li><a href="#" class="nav_link__a">Location</a></li><li><a href="#" class="nav_link__a">Our Kitchen</a></li><li><a href="#" class="nav_link__a">Contact</a></li>'
 
-const items = ['Menu', 'Locations', 'Our kitchen', 'Contact'];
-items.forEach(itemText => {
-  const nav_link = document.createElement('li');
-  const textNode = document.createTextNode(itemText);
-  const nav_link_a = document.createElement('a')
-  nav_link.appendChild(nav_link_a)
-  nav_link_a.appendChild(textNode);
-  nav_link_ul.appendChild(nav_link);
-});
+
+const order = document.createElement('div')
+order.className = 'order-wrapper'
+
+const cart = document.createElement('button')
+cart.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16l-1.2 13H5.2L4 7Z" stroke="currentColor" stroke-width="1.75"></path><path d="M8.5 7V5.5a3.5 3.5 0 0 1 7 0V7" stroke="currentColor" stroke-width="1.75"></path></svg> cart'
+cart.setAttribute('class', 'cart')
+
+const oredr_btn = document.createElement('a')
+oredr_btn.setAttribute('href', '#')
+oredr_btn.setAttribute('class', 'order-btn')
+oredr_btn.innerHTML = 'order now <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg>'
 
 
 header.appendChild(logo_wrapper)
 header.appendChild(nav_link_wrapper)
 nav_link_wrapper.appendChild(nav_link_ul)
-// nav_link_ul.appendChild(nav_link)
+header.appendChild(order)
+order.appendChild(cart)
+order.appendChild(oredr_btn)
 logo_wrapper.appendChild(logo)
 logo_wrapper.appendChild(logo_desc)
