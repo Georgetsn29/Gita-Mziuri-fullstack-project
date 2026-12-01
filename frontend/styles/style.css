@@ -23,17 +23,22 @@
 #header .logo_wrapper .logo {
   font-size: 2.125rem;
   font-weight: 900;
+<<<<<<< Updated upstream
   font-family: "Fira Sans", sans-serif;
   letter-spacing: -0.01rem;
+=======
+  font-family: Fira Sans, FiraGO, sans-serif;
+  letter-spacing: -0.2rem;
+>>>>>>> Stashed changes
   line-height: 1;
   color: #17120f;
-  transition: all 0.4s;
+  transition: all 0.2s;
 }
 
 #header .logo_wrapper .logo .logo_span {
   color: #e8601c;
-  font-family: "Fira Sans", sans-serif;
-  transition: all 0.4s;
+  font-family: Fira Sans, FiraGO, sans-serif;
+  transition: all 0.2s;
 }
 
 #header .logo_wrapper .logo:hover {
@@ -47,7 +52,7 @@
 #header .logo_wrapper .logo_desc {
   font-size: 2.125rem;
   font-weight: 900;
-  font-family: "Fira Sans", sans-serif;
+  font-family: Fira Sans, FiraGO, sans-serif;
   font-size: 10px;
   color: #6f635a;
   font-family: "JetBrains Mono", monospace;
@@ -66,13 +71,42 @@
 
 #header .nav_link_wrapper .nav_link_ul .nav_link__a {
   color: #17120f;
-  font-family: "Fira Sans", sans-serif;
+  font-family: Fira Sans, FiraGO, sans-serif;
+  font-size: 15px;
   font-weight: 500;
-  transition: all 0.4s;
+  transition: all 0.2s;
 }
 
 #header .nav_link_wrapper .nav_link_ul .nav_link__a:hover {
   color: #c8321d;
+}
+
+#header .nav_link_wrapper .nav_link_ul .nav_link__a::after {
+  content: "";
+  width: 0;
+  height: 2px;
+  background-color: #c8321d;
+  display: block;
+  transform: translateY(10px);
+  color: #c8321d;
+  transition: all 0.2s;
+}
+
+#header .nav_link_wrapper .nav_link_ul .nav_link__a:hover::after {
+  width: 100%;
+}
+
+#header .nav_link_wrapper .nav_link_ul .nav_link__a.active {
+  color: #c8321d;
+}
+
+#header .nav_link_wrapper .nav_link_ul .nav_link__a.active::after {
+  content: "";
+  width: 100%;
+  height: 2px;
+  background-color: #c8321d;
+  display: block;
+  transform: translateY(10px);
 }
 
 #header .order-wrapper {
@@ -92,7 +126,7 @@
   padding: 10px 0;
   background-color: transparent;
   border: none;
-  transition: all 0.4s;
+  transition: all 0.2s;
   cursor: pointer;
 }
 
@@ -120,12 +154,17 @@
   font-size: 20px;
   text-transform: uppercase;
   line-height: 1;
+  transition: all 0.2s;
+}
+
+#header .order-wrapper .order-btn:hover {
+  background-color: #a22612;
 }
 
 #footer {
   background: #17120f;
   color: #f2ebdf;
-  font-family: "Fira Sans", sans-serif;
+  font-family: Fira Sans, FiraGO, sans-serif;
   padding: clamp(64px, 8vw, 112px) clamp(16px, 3.4vw, 48px) 36px;
   display: flex;
   flex-direction: column;
@@ -150,7 +189,149 @@
   font-size: clamp(64px, 8.4vw, 160px);
   font-weight: 900;
   font-family: "JetBrains Mono", monospace;
+<<<<<<< Updated upstream
   margin-left: -30px;
+=======
+  margin-left: -20px;
+}
+
+#footer .footer_btn_wrapper {
+  display: flex;
+  flex-direction: unset;
+  flex-wrap: wrap;
+  justify-content: unset;
+  align-items: unset;
+  gap: 12px;
+}
+
+#footer .footer_btn_wrapper .footer-btn-1 {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 24px 18px 28px;
+  border: none;
+  background: #c8321d;
+  color: #f2ebdf;
+  font-family: "Fira Sans Extra Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  text-transform: uppercase;
+  line-height: 1;
+  transition: all 0.2s;
+}
+
+#footer .footer_btn_wrapper .footer-btn-1:hover {
+  background-color: #a22612;
+}
+
+#footer .footer_btn_wrapper .footer-btn-2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 24px 16px 28px;
+  border: 1.5px solid #f2ebdf;
+  background: transparent;
+  color: #f2ebdf;
+  font-family: "Fira Sans Extra Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  text-transform: uppercase;
+  line-height: 1;
+  transition: all 0.2s;
+}
+
+#footer .footer_btn_wrapper .footer-btn-2:hover {
+  color: #17120f;
+  background-color: #f2ebdf;
+}
+
+#footer .footer-link-wrapper {
+  display: flex;
+  flex-direction: unset;
+  flex-wrap: wrap;
+  justify-content: unset;
+  align-items: unset;
+  gap: 32px 72px;
+  font-family: Fira Sans, FiraGO, sans-serif;
+  color: #f2ebdf;
+}
+
+#footer .footer-link-wrapper .footer_link-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+#footer .footer-link-wrapper .footer_link-grid .footer_link-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#footer .footer-link-wrapper .footer_link-grid .footer_link-title {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a79a8f;
+  font-size: 12px;
+  font-weight: unset;
+  font-family: "JetBrains Mono", monospace;
+}
+
+#footer .footer-link-wrapper .footer_link-grid .footer_link-list {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: unset;
+  justify-content: unset;
+  align-items: unset;
+  gap: 14px;
+}
+
+#footer .footer-link-wrapper .footer_link-grid .footer_link-list a {
+  color: #f2ebdf !important;
+  font-family: Fira Sans, FiraGO, sans-serif;
+  transition: all 0.2s;
+}
+
+#footer .footer-link-wrapper .footer_link-grid .footer_link-list a:hover {
+  color: #e9a823 !important;
+}
+
+#footer .footer-logo {
+  font-size: clamp(3.5rem, 8.4vw, 8.75rem);
+  font-weight: 900;
+  font-family: "Fira Sans Extra Condensed", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.1em;
+  line-height: 0.8;
+  text-align: center;
+  padding-block: 40px;
+}
+
+#footer .footer-logo .footer-logo_span {
+  color: #e8601c;
+}
+
+#footer .footer-bar-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  justify-content: space-between;
+  border-top: 1px solid #3A302A;
+  padding-top: 24px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #A79A8F;
+}
+
+#footer .footer-bar-wrapper .footer_bar_copyright_link {
+  color: #f2ebdf;
+}
+
+#footer .footer-bar-wrapper .footer_bar_copyright_link:hover {
+  color: #e9a823;
+>>>>>>> Stashed changes
 }
 
 * {
