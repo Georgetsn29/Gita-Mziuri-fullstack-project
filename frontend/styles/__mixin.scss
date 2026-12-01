@@ -1,7 +1,8 @@
 // ? flex
-@mixin flex($direction, $justify, $align, $gap) {
+@mixin flex($direction, $flex_wrap, $justify, $align, $gap) {
     display: flex;
     flex-direction: $direction;
+    flex-wrap: $flex_wrap;
     justify-content: $justify;
     align-items: $align;
     gap: $gap;
@@ -12,4 +13,20 @@
     font-size: $font_size;
     font-weight: $font_weight;
     font-family: $font_family;
+}
+
+// ? btn
+@mixin btn($gap, $padding, $border, $background, $color, $font_size) {
+    display: inline-flex;
+    align-items: center;
+    gap: $gap;
+    padding: $padding;
+    border: $border;
+    background: $background;
+    color: $color;
+    font-family: 'Fira Sans Extra Condensed', sans-serif;
+    font-weight: 700;
+    font-size: $font_size;
+    text-transform: uppercase;
+    line-height: 1;
 }

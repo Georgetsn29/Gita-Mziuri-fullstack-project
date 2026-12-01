@@ -6,6 +6,7 @@
   border-bottom: 1.5px solid #17120f;
   display: flex;
   flex-direction: row;
+  flex-wrap: nowrap;
   justify-content: space-evenly;
   align-items: center;
   gap: 14px;
@@ -14,6 +15,7 @@
 #header .logo_wrapper {
   display: flex;
   flex-direction: row;
+  flex-wrap: nowrap;
   justify-content: none;
   align-items: center;
   gap: 14px;
@@ -24,7 +26,7 @@
   font-size: 2.125rem;
   font-weight: 900;
   font-family: "Fira Sans", sans-serif;
-  letter-spacing: -0.01rem;
+  letter-spacing: -0.2rem;
   line-height: 1;
   color: #17120f;
   transition: all 0.4s;
@@ -59,6 +61,7 @@
 #header .nav_link_wrapper .nav_link_ul {
   display: flex;
   flex-direction: row;
+  flex-wrap: nowrap;
   justify-content: space-evenly;
   align-items: center;
   gap: 8px 40px;
@@ -78,6 +81,7 @@
 #header .order-wrapper {
   display: flex;
   flex-direction: row;
+  flex-wrap: nowrap;
   justify-content: unset;
   align-items: center;
   gap: 24px;
@@ -85,6 +89,9 @@
 
 #header .order-wrapper .cart {
   display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: unset;
   align-items: center;
   gap: 8px;
   font-weight: 500;
@@ -113,6 +120,7 @@
   align-items: center;
   gap: 14px;
   padding: 15px 22px 15px 26px;
+  border: none;
   background: #c8321d;
   color: #f2ebdf;
   font-family: "Fira Sans Extra Condensed", sans-serif;
@@ -129,10 +137,20 @@
   padding: clamp(64px, 8vw, 112px) clamp(16px, 3.4vw, 48px) 36px;
   display: flex;
   flex-direction: column;
+  flex-wrap: nowrap;
   justify-content: unset;
   align-items: unset;
   gap: clamp(56px, 7vw, 96px);
   overflow: hidden;
+}
+
+#footer .footer-head-wrapper {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: unset;
+  justify-content: space-between;
+  align-items: unset;
+  gap: unset;
 }
 
 #footer .footer-title {
@@ -151,6 +169,124 @@
   font-weight: 900;
   font-family: "JetBrains Mono", monospace;
   margin-left: -30px;
+}
+
+#footer .footer_btn_wrapper {
+  display: flex;
+  flex-direction: unset;
+  flex-wrap: wrap;
+  justify-content: unset;
+  align-items: unset;
+  gap: 12px;
+}
+
+#footer .footer_btn_wrapper .footer-btn-1 {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 24px 18px 28px;
+  border: none;
+  background: #c8321d;
+  color: #f2ebdf;
+  font-family: "Fira Sans Extra Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+#footer .footer_btn_wrapper .footer-btn-2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 24px 16px 28px;
+  border: 1.5px solid #f2ebdf;
+  background: transparent;
+  color: #f2ebdf;
+  font-family: "Fira Sans Extra Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+#footer .footer-link-wrapper {
+  display: flex;
+  flex-direction: unset;
+  flex-wrap: wrap;
+  justify-content: unset;
+  align-items: unset;
+  gap: 32px 72px;
+  font-family: "Fira Sans", sans-serif;
+  color: #f2ebdf;
+}
+
+#footer .footer-link-wrapper .footer_link-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+#footer .footer-link-wrapper .footer_link-grid .footer_link-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#footer .footer-link-wrapper .footer_link-grid .footer_link-title {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a79a8f;
+  font-size: 12px;
+  font-weight: unset;
+  font-family: "JetBrains Mono", monospace;
+}
+
+#footer .footer-link-wrapper .footer_link-grid .footer_link-list {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: unset;
+  justify-content: unset;
+  align-items: unset;
+  gap: 14px;
+}
+
+#footer .footer-link-wrapper .footer_link-grid .footer_link-list a {
+  color: #f2ebdf !important;
+  font-family: "Fira Sans", sans-serif;
+}
+
+#footer .footer-logo {
+  font-size: clamp(3.5rem, 8.4vw, 8.75rem);
+  font-weight: 900;
+  font-family: "Fira Sans Extra Condensed", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.8;
+  text-align: center;
+  padding-block: 40px;
+}
+
+#footer .footer-logo .footer-logo_span {
+  color: #e8601c;
+}
+
+#footer .footer-bar-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  justify-content: space-between;
+  border-top: 1px solid #3A302A;
+  padding-top: 24px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #A79A8F;
+}
+
+#footer .footer-bar-wrapper .footer_bar_copyright_link {
+  color: #f2ebdf;
 }
 
 * {
