@@ -25,12 +25,7 @@
 #header .logo_wrapper .logo {
   font-size: 2.125rem;
   font-weight: 900;
-
-  font-family: "Fira Sans", sans-serif;
-
-  letter-spacing: -0.01rem;
   font-family: Fira Sans, FiraGO, sans-serif;
-  letter-spacing: -0.2rem;
   letter-spacing: -0.2rem;
   line-height: 1;
   color: #17120f;
@@ -208,7 +203,6 @@
   font-size: clamp(64px, 8.4vw, 160px);
   font-weight: 900;
   font-family: "JetBrains Mono", monospace;
-  margin-left: -30px;
   margin-left: -20px;
 }
 
@@ -270,7 +264,6 @@
   align-items: unset;
   gap: 32px 72px;
   font-family: Fira Sans, FiraGO, sans-serif;
-  font-family: "Fira Sans", sans-serif;
   color: #f2ebdf;
 }
 
@@ -307,7 +300,6 @@
 #footer .footer-link-wrapper .footer_link-grid .footer_link-list a {
   color: #f2ebdf !important;
   font-family: Fira Sans, FiraGO, sans-serif;
-  font-family: "Fira Sans", sans-serif;
   transition: all 0.2s;
 }
 
