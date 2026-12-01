@@ -1,10 +1,12 @@
 const header = document.querySelector('#header')
 
+const base = window.location.pathname.includes('/pages/') ? '../' : ''
+
 const logo_wrapper = document.createElement('div')
 logo_wrapper.className = 'logo_wrapper'
 
 const logo = document.createElement('a')
-logo.setAttribute('href', '#')
+logo.setAttribute('href', base + 'index.html')
 logo.innerHTML = 'bun <span class="logo_span" >&</span> patty'
 logo.className = 'logo'
 
@@ -26,19 +28,19 @@ const links = [
     },
     {
         text: 'Menu',
-        href: 'menu.html'
+        href: 'pages/menu.html'
     },
     {
         text: 'Location',
-        href: 'location.html'
+        href: 'pages/location.html'
     },
     {
         text: 'Our Kitchen',
-        href: 'ourKitchen.html'
+        href: 'pages/ourKitchen.html'
     },
     {
         text: 'Contact',
-        href: 'contact.html'
+        href: 'pages/contact.html'
     },
 ]
 
@@ -47,24 +49,28 @@ for(const item of links) {
     const a = document.createElement('a')
 
     a.textContent = item.text
-    a.href = item.href
+    a.href = base + item.href
     a.setAttribute('class', 'nav_link__a')
+
+    if (a.href === window.location.href) {
+        a.classList.add('active')
+    }
 
     li.appendChild(a)
     ul.appendChild(li)
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  const currentPath = window.location.pathname;
-  const navLinks = document.querySelectorAll("nav a");
+// document.addEventListener("DOMContentLoaded", () => {
+//   const currentPath = window.location.pathname;
+//   const navLinks = document.querySelectorAll("nav a");
 
-  navLinks.forEach(link => {
-    // Matches the link's path with the current URL path
-    if (link.getAttribute("href") === currentPath || link.href === window.location.href) {
-      link.classList.add("active");
-    }
-  });
-});
+//   navLinks.forEach(link => {
+//     // Matches the link's path with the current URL path
+//     if (link.getAttribute("href") === currentPath || link.href === window.location.href) {
+//       link.classList.add("active");
+//     }
+//   });
+// });
 
 
 const order = document.createElement('div')
