@@ -6,6 +6,7 @@
   border-bottom: 1.5px solid #17120f;
   display: flex;
   flex-direction: row;
+  flex-wrap: nowrap;
   justify-content: space-evenly;
   align-items: center;
   gap: 14px;
@@ -14,6 +15,7 @@
 #header .logo_wrapper {
   display: flex;
   flex-direction: row;
+  flex-wrap: nowrap;
   justify-content: none;
   align-items: center;
   gap: 14px;
@@ -23,13 +25,13 @@
 #header .logo_wrapper .logo {
   font-size: 2.125rem;
   font-weight: 900;
-<<<<<<< Updated upstream
+
   font-family: "Fira Sans", sans-serif;
+
   letter-spacing: -0.01rem;
-=======
   font-family: Fira Sans, FiraGO, sans-serif;
   letter-spacing: -0.2rem;
->>>>>>> Stashed changes
+  letter-spacing: -0.2rem;
   line-height: 1;
   color: #17120f;
   transition: all 0.2s;
@@ -64,6 +66,7 @@
 #header .nav_link_wrapper .nav_link_ul {
   display: flex;
   flex-direction: row;
+  flex-wrap: nowrap;
   justify-content: space-evenly;
   align-items: center;
   gap: 8px 40px;
@@ -112,6 +115,7 @@
 #header .order-wrapper {
   display: flex;
   flex-direction: row;
+  flex-wrap: nowrap;
   justify-content: unset;
   align-items: center;
   gap: 24px;
@@ -119,6 +123,9 @@
 
 #header .order-wrapper .cart {
   display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: unset;
   align-items: center;
   gap: 8px;
   font-weight: 500;
@@ -147,6 +154,7 @@
   align-items: center;
   gap: 14px;
   padding: 15px 22px 15px 26px;
+  border: none;
   background: #c8321d;
   color: #f2ebdf;
   font-family: "Fira Sans Extra Condensed", sans-serif;
@@ -168,10 +176,20 @@
   padding: clamp(64px, 8vw, 112px) clamp(16px, 3.4vw, 48px) 36px;
   display: flex;
   flex-direction: column;
+  flex-wrap: nowrap;
   justify-content: unset;
   align-items: unset;
   gap: clamp(56px, 7vw, 96px);
   overflow: hidden;
+}
+
+#footer .footer-head-wrapper {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: unset;
+  justify-content: space-between;
+  align-items: unset;
+  gap: unset;
 }
 
 #footer .footer-title {
@@ -180,8 +198,9 @@
   font-weight: 900;
   font-family: "Fira Sans Extra Condensed", sans-serif;
   text-transform: uppercase;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.1em;
   line-height: 0.88;
+  padding-bottom: 20px;
 }
 
 #footer .footer-title .footer-title_span {
@@ -189,9 +208,7 @@
   font-size: clamp(64px, 8.4vw, 160px);
   font-weight: 900;
   font-family: "JetBrains Mono", monospace;
-<<<<<<< Updated upstream
   margin-left: -30px;
-=======
   margin-left: -20px;
 }
 
@@ -253,6 +270,7 @@
   align-items: unset;
   gap: 32px 72px;
   font-family: Fira Sans, FiraGO, sans-serif;
+  font-family: "Fira Sans", sans-serif;
   color: #f2ebdf;
 }
 
@@ -289,6 +307,7 @@
 #footer .footer-link-wrapper .footer_link-grid .footer_link-list a {
   color: #f2ebdf !important;
   font-family: Fira Sans, FiraGO, sans-serif;
+  font-family: "Fira Sans", sans-serif;
   transition: all 0.2s;
 }
 
@@ -331,7 +350,6 @@
 
 #footer .footer-bar-wrapper .footer_bar_copyright_link:hover {
   color: #e9a823;
->>>>>>> Stashed changes
 }
 
 * {
