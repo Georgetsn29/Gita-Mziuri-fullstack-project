@@ -21,20 +21,24 @@ ul.className = 'nav_link_ul'
 
 const links = [
     {
+        text: 'Home',
+        href: 'index.html'
+    },
+    {
         text: 'Menu',
-        href: '#'
+        href: 'menu.html'
     },
     {
         text: 'Location',
-        href: '#'
+        href: 'location.html'
     },
     {
         text: 'Our Kitchen',
-        href: '#'
+        href: 'ourKitchen.html'
     },
     {
         text: 'Contact',
-        href: '#'
+        href: 'contact.html'
     },
 ]
 
@@ -50,12 +54,24 @@ for(const item of links) {
     ul.appendChild(li)
 }
 
+document.addEventListener("DOMContentLoaded", () => {
+  const currentPath = window.location.pathname;
+  const navLinks = document.querySelectorAll("nav a");
+
+  navLinks.forEach(link => {
+    // Matches the link's path with the current URL path
+    if (link.getAttribute("href") === currentPath || link.href === window.location.href) {
+      link.classList.add("active");
+    }
+  });
+});
+
 
 const order = document.createElement('div')
 order.className = 'order-wrapper'
 
 const cart = document.createElement('button')
-cart.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16l-1.2 13H5.2L4 7Z" stroke="currentColor" stroke-width="1.75"></path><path d="M8.5 7V5.5a3.5 3.5 0 0 1 7 0V7" stroke="currentColor" stroke-width="1.75"></path></svg> cart <span class="cart-count">2</span>'
+cart.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16l-1.2 13H5.2L4 7Z" stroke="currentColor" stroke-width="1.75"></path><path d="M8.5 7V5.5a3.5 3.5 0 0 1 7 0V7" stroke="currentColor" stroke-width="1.75"></path></svg> cart <span class="cart-count">0</span>'
 cart.setAttribute('class', 'cart')
 
 const oredr_btn = document.createElement('a')
