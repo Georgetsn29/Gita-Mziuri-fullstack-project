@@ -21,19 +21,19 @@
 }
 
 #header .logo_wrapper .logo {
-  font-family: "Fira Sans", sans-serif;
-  font-size: 34px;
+  font-size: 2.125rem;
   font-weight: 900;
+  font-family: "Fira Sans", sans-serif;
   letter-spacing: -0.01rem;
   line-height: 1;
   color: #17120f;
-  transition: all 0.4s ease-in-out;
+  transition: all 0.4s;
 }
 
 #header .logo_wrapper .logo .logo_span {
   color: #e8601c;
   font-family: "Fira Sans", sans-serif;
-  transition: all 0.4s ease-in-out;
+  transition: all 0.4s;
 }
 
 #header .logo_wrapper .logo:hover {
@@ -45,6 +45,9 @@
 }
 
 #header .logo_wrapper .logo_desc {
+  font-size: 2.125rem;
+  font-weight: 900;
+  font-family: "Fira Sans", sans-serif;
   font-size: 10px;
   color: #6f635a;
   font-family: "JetBrains Mono", monospace;
@@ -64,7 +67,12 @@
 #header .nav_link_wrapper .nav_link_ul .nav_link__a {
   color: #17120f;
   font-family: "Fira Sans", sans-serif;
-  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.4s;
+}
+
+#header .nav_link_wrapper .nav_link_ul .nav_link__a:hover {
+  color: #c8321d;
 }
 
 #header .order-wrapper {
@@ -84,6 +92,20 @@
   padding: 10px 0;
   background-color: transparent;
   border: none;
+  transition: all 0.4s;
+  cursor: pointer;
+}
+
+#header .order-wrapper .cart .cart-count {
+  background-color: #c8321d;
+  color: #f2ebdf;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  padding: 2px 7px;
+}
+
+#header .order-wrapper .cart:hover {
+  color: #c8321d;
 }
 
 #header .order-wrapper .order-btn {
@@ -98,6 +120,37 @@
   font-size: 20px;
   text-transform: uppercase;
   line-height: 1;
+}
+
+#footer {
+  background: #17120f;
+  color: #f2ebdf;
+  font-family: "Fira Sans", sans-serif;
+  padding: clamp(64px, 8vw, 112px) clamp(16px, 3.4vw, 48px) 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: unset;
+  align-items: unset;
+  gap: clamp(56px, 7vw, 96px);
+  overflow: hidden;
+}
+
+#footer .footer-title {
+  margin: 0;
+  font-size: clamp(64px, 8.4vw, 120px);
+  font-weight: 900;
+  font-family: "Fira Sans Extra Condensed", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 0.88;
+}
+
+#footer .footer-title .footer-title_span {
+  color: #c8321d;
+  font-size: clamp(64px, 8.4vw, 160px);
+  font-weight: 900;
+  font-family: "JetBrains Mono", monospace;
+  margin-left: -30px;
 }
 
 * {
