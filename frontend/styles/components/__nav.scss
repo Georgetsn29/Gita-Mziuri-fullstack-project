@@ -7,17 +7,17 @@
     color: $ink;
     padding: 16px;
     border-bottom: 1.5px solid $ink;
-    @include flex(row, space-evenly, center, 14px);
+    @include flex(row, nowrap, space-evenly, center, 14px);
 
 
     .logo_wrapper {
 
-        @include flex(row, none, center, 14px);
+        @include flex(row, nowrap, none, center, 14px);
         text-transform: uppercase;
 
         .logo {
             @include font(2.125rem, 900, $font_sans);
-            letter-spacing: -0.01rem;
+            letter-spacing: -0.2rem;
             line-height: 1;
             color: $ink;
             transition: all 0.4s;
@@ -51,10 +51,9 @@
     }
 
     .nav_link_wrapper {
-        // @include flex(row, space-evenly, center, 14px);
 
         .nav_link_ul {
-            @include flex(row, space-evenly, center, 8px 40px);
+            @include flex(row, nowrap, space-evenly, center, 8px 40px);
 
             .nav_link__a {
                 color: $ink;
@@ -72,12 +71,13 @@
     }
 
     .order-wrapper {
-        @include flex(row, unset, center, 24px);
+        @include flex(row, nowrap, unset, center, 24px);
 
         .cart {
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            // display: flex;
+            // align-items: center;
+            // gap: 8px;
+            @include flex(row, nowrap, unset, center, 8px);
             font-weight: 500;
             font-size: 15px;
             padding: 10px 0;
@@ -102,17 +102,7 @@
         }
 
         .order-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 14px;
-            padding: 15px 22px 15px 26px;
-            background: $red;
-            color: $paper;
-            font-family: $font_sans_extra;
-            font-weight: 700;
-            font-size: 20px;
-            text-transform: uppercase;
-            line-height: 1;
+            @include btn(14px, 15px 22px 15px 26px, none, $red, $paper, 20px);
         }
 
     }
