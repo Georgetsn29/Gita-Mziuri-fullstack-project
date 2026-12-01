@@ -159,8 +159,9 @@
   font-weight: 900;
   font-family: "Fira Sans Extra Condensed", sans-serif;
   text-transform: uppercase;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.1em;
   line-height: 0.88;
+  padding-bottom: 20px;
 }
 
 #footer .footer-title .footer-title_span {
@@ -168,7 +169,7 @@
   font-size: clamp(64px, 8.4vw, 160px);
   font-weight: 900;
   font-family: "JetBrains Mono", monospace;
-  margin-left: -30px;
+  margin-left: -20px;
 }
 
 #footer .footer_btn_wrapper {
@@ -193,6 +194,11 @@
   font-size: 22px;
   text-transform: uppercase;
   line-height: 1;
+  transition: all 0.2s;
+}
+
+#footer .footer_btn_wrapper .footer-btn-1:hover {
+  background-color: #a22612;
 }
 
 #footer .footer_btn_wrapper .footer-btn-2 {
@@ -208,6 +214,12 @@
   font-size: 22px;
   text-transform: uppercase;
   line-height: 1;
+  transition: all 0.2s;
+}
+
+#footer .footer_btn_wrapper .footer-btn-2:hover {
+  color: #17120f;
+  background-color: #f2ebdf;
 }
 
 #footer .footer-link-wrapper {
@@ -230,7 +242,7 @@
 #footer .footer-link-wrapper .footer_link-grid .footer_link-col {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
 }
 
 #footer .footer-link-wrapper .footer_link-grid .footer_link-title {
@@ -254,6 +266,11 @@
 #footer .footer-link-wrapper .footer_link-grid .footer_link-list a {
   color: #f2ebdf !important;
   font-family: "Fira Sans", sans-serif;
+  transition: all 0.2s;
+}
+
+#footer .footer-link-wrapper .footer_link-grid .footer_link-list a:hover {
+  color: #e9a823 !important;
 }
 
 #footer .footer-logo {
@@ -261,7 +278,7 @@
   font-weight: 900;
   font-family: "Fira Sans Extra Condensed", sans-serif;
   text-transform: uppercase;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.1em;
   line-height: 0.8;
   text-align: center;
   padding-block: 40px;
@@ -287,6 +304,10 @@
 
 #footer .footer-bar-wrapper .footer_bar_copyright_link {
   color: #f2ebdf;
+}
+
+#footer .footer-bar-wrapper .footer_bar_copyright_link:hover {
+  color: #e9a823;
 }
 
 * {
