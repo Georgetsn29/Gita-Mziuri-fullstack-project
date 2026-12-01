@@ -242,7 +242,7 @@
 #footer .footer-link-wrapper .footer_link-grid .footer_link-col {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
 }
 
 #footer .footer-link-wrapper .footer_link-grid .footer_link-title {
