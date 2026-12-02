@@ -9,10 +9,13 @@
 }
 
 // ? font
-@mixin font($font_size, $font_weight, $font_family) {
+@mixin font($font_size, $font_weight, $font_family, $letter_spacing, $text_transform, $line_height) {
     font-size: $font_size;
     font-weight: $font_weight;
     font-family: $font_family;
+    letter-spacing: $letter_spacing;
+    text-transform: $text_transform;
+    line-height: $line_height;
 }
 
 // ? btn
@@ -29,4 +32,6 @@
     font-size: $font_size;
     text-transform: uppercase;
     line-height: 1;
+    cursor: pointer;
+    transition: all 0.2s;
 }

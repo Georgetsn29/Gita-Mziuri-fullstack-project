@@ -15,15 +15,12 @@
 
     .footer-title {
         margin: 0;
-        @include font(clamp(64px, 8.4vw, 120px), 900, $font_sans_extra);
-        text-transform: uppercase;
-        letter-spacing: -0.1em;
-        line-height: 0.88;
+        @include font(clamp(64px, 8.4vw, 120px), 900, $font_sans_extra, -0.1em, uppercase, 0.88);
         padding-bottom: 20px;
 
         .footer-title_span {
             color: $red;
-            @include font(clamp(64px, 8.4vw, 160px), 900, $font_mono);
+            @include font(clamp(64px, 8.4vw, 160px), 900, $font_mono, unset, unset, unset);
             margin-left: -20px;
         }
     }
@@ -68,10 +65,8 @@
             }
 
             .footer_link-title {
-                letter-spacing: 0.06em;
-                text-transform: uppercase;
                 color: $muted_on_ink;
-                @include font(12px, unset, $font_mono);
+                @include font(12px, unset, $font_mono, 0.06em, uppercase, unset);
             }
 
             .footer_link-list {
@@ -91,10 +86,7 @@
     }
 
     .footer-logo {
-        @include font(clamp(3.5rem, 8.4vw, 8.75rem), 900, $font_sans_extra);
-        text-transform: uppercase;
-        letter-spacing: -0.1em;
-        line-height: 0.8;
+        @include font(clamp(3.5rem, 8.4vw, 8.75rem), 900, $font_sans_extra, -0.1em, uppercase, 0.8);
         text-align: center;
         padding-block: 40px;
 
@@ -104,16 +96,10 @@
     }
 
     .footer-bar-wrapper {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px 24px;
-        justify-content: space-between;
-        border-top: 1px solid #3A302A;
+        @include flex(unset, wrap, space-between, unset, 12px 24px);
+        @include font(12px, 500, $font_mono, 0.06em, uppercase, unset);
+        border-top: 1px solid $rule_on_ink;
         padding-top: 24px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 12px;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
         color: #A79A8F;
 
         .footer_bar_copyright_link {
