@@ -2,12 +2,12 @@
   background-color: #f2ebdf;
   width: 100%;
   color: #17120f;
-  padding: 16px;
+  padding: 16px 40px;
   border-bottom: 1.5px solid #17120f;
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
-  justify-content: space-evenly;
+  justify-content: space-between;
   align-items: center;
   gap: 14px;
 }
@@ -165,6 +165,7 @@
   line-height: 1;
   cursor: pointer;
   transition: all 0.2s;
+  letter-spacing: -1px;
 }
 
 #header .order-wrapper .order-btn:hover {
