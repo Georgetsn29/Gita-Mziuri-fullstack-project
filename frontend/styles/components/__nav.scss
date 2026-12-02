@@ -5,9 +5,9 @@
     background-color: $paper;
     width: 100%;
     color: $ink;
-    padding: 16px;
+    padding: 16px 40px;
     border-bottom: 1.5px solid $ink;
-    @include flex(row, nowrap, space-evenly, center, 14px);
+    @include flex(row, nowrap, space-between, center, 14px);
 
 
     .logo_wrapper {
@@ -131,6 +131,7 @@
         .order-btn {
             @include btn(14px, 15px 22px 15px 26px, none, $red, $paper, 20px);
             transition: all 0.2s;
+            letter-spacing: -1px;
 
             &:hover {
                 background-color: $red_deep;
