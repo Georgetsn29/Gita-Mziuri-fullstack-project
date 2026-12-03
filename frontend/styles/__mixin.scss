@@ -35,3 +35,12 @@
     cursor: pointer;
     transition: all 0.2s;
 }
+
+// ? position
+@mixin position($position, $top, $bottom, $left, $right) {
+    position: $position;
+    top: $top;
+    bottom: $bottom;
+    left: $left;
+    right: $right;
+}
