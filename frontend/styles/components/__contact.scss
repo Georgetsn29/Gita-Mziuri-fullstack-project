@@ -18,7 +18,7 @@
         position: relative;
 
         .hero-content_title {
-            @include font(clamp(76px, 11.7vw, 168px), 900, $font_sans_extra, -0.1em, uppercase, .86);
+            @include font(clamp(76px, 11.7vw, 168px), 900, $font_sans_extra, -0.015em, uppercase, .86);
             margin: 0;
 
             span {
@@ -186,7 +186,7 @@
         box-sizing: border-box;
 
         .form-title {
-            @include font(40px, 900, $font_sans_extra, -.1em, uppercase, .86);
+            @include font(40px, 900, $font_sans_extra, -0.015em, uppercase, .86);
             margin: 0;
         }
 

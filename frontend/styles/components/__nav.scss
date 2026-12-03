@@ -16,7 +16,7 @@
         text-transform: uppercase;
 
         .logo {
-            @include font(2.125rem, 900, $font_sans, -0.2rem, unset, 1);
+            @include font(2.125rem, 900, $font_sans, -0.01em, unset, 1);
             color: $ink;
             transition: all 0.2s;
 
@@ -117,7 +117,6 @@
         .order-btn {
             @include btn(14px, 15px 22px 15px 26px, none, $red, $paper, 20px);
             transition: all 0.2s;
-            letter-spacing: -1px;
 
             &:hover {
                 background-color: $red_deep;
