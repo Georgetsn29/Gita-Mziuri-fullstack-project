@@ -1,0 +1,195 @@
+@use '../_variables' as *;
+@use '../_mixin' as *;
+
+.error-section {
+    padding: 36px clamp(16px, 3.4vw, 48px) clamp(80px, 8.3vw, 120px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(48px, 5.5vw, 80px);
+
+    .error-hero {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        font-family: 'JetBrains Mono',monospace;
+        font-weight: 500;
+        font-size: 12px;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        line-height: 1.4;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        justify-content: space-between;
+        color: #6F635A;
+
+        &__left {
+            color: $red;
+        }
+    }
+
+    .error-main {
+        display: flex;
+        justify-content: space-between;
+
+        &__left{
+            font-family: 'Fira Sans Extra Condensed', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin: 0;
+            // Lowered minimum from 200px to 140px to prevent horizontal overflow on 320px screens
+            font-size: clamp(140px, 30vw, 440px);
+            line-height: 0.78;
+            letter-spacing: -0.03em;
+            position: relative;
+            // fit-content ensures the badge stays anchored to the text width rather than stretching to 616px
+            width: fit-content;
+            max-width: 616px;
+
+            &::after {
+                content: 'sold\A out';
+                white-space: pre-line;
+                line-height: 1.15;
+                position: absolute;
+                // Proportional values derived from the original 440px desktop ratio
+                top: 0.1em;
+                right: -1.5em;
+                width: 6em;
+                height: 6em;
+                border-radius: 50%;
+                background: #E9A823;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transform: rotate(-10deg);
+                text-align: center;
+                font-size: 0.057em;
+                font-weight: 600;
+                letter-spacing: 0.015em;
+
+                
+            }
+            span {
+                color: $red;
+            }
+        }
+
+        &__right {
+            flex: 1 1 420px;
+            max-width: 560px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            padding-bottom: 8px;
+            
+            &__title {
+                font-family: 'Fira Sans Extra Condensed',sans-serif;
+                font-weight: 900;
+                text-transform: uppercase;
+                letter-spacing: -0.015em;
+                line-height: .86;
+                margin: 0;
+                font-size: clamp(56px, 6vw, 88px);
+            }
+
+            &__desc {
+                font-family: 'Fira Sans',sans-serif;
+                line-height: 1.5;
+                margin: 0;
+                font-size: 20px;
+            }
+
+            .error-main-btn-wrapper {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+
+                &__btn {
+                    @include btn(14px, 16px 24px 16px 28px, 1.5px solid transparent, $red, $paper, 22px)
+                }
+
+                &__left {
+                    &:hover {
+                        background-color: $red_deep;
+                    }
+                }
+
+                &__right {
+                    background-color: transparent;
+                    color: $ink;
+                    border-color: $ink;
+
+                    &:hover {
+                        background-color: $ink;
+                        color: $paper;
+                    }
+                }
+            }
+        }
+    }
+
+    .error-links {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        border-top: 1.5px solid #17120F;
+        border-bottom: 1.5px solid #17120F;
+        padding-inline: 20px;
+
+        .error-links-item {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 28px 24px 28px 0;
+            border-inline: 1px solid #CFC3B1;
+            padding-inline: 24px;
+            cursor: pointer;
+
+            .error-link-item-subtitle {
+                font-family: 'JetBrains Mono',monospace;
+                font-weight: 500;
+                font-size: 12px;
+                letter-spacing: .06em;
+                text-transform: uppercase;
+                line-height: 1.4;
+                color: #6F635A;
+            }
+
+            .error-link-item-txt-wrapper {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                color: $ink;
+
+
+                .error-link-item-title {
+                    font-family: 'Fira Sans Extra Condensed',sans-serif;
+                    text-transform: uppercase;
+                    letter-spacing: -0.015em;
+                    margin: 0;
+                    font-weight: 800;
+                    font-size: 36px;
+                    line-height: 1;
+                    transition: all 0.2s;
+                }
+
+                // &:hover {
+                //     color: $red;
+                // }
+            }
+
+            .error-link-item-desc {
+                font-family: 'Fira Sans',sans-serif;
+                line-height: 1.5;
+                margin: 0;
+                font-size: 14px;
+                color: #6F635A;
+            }
+
+            &:hover {
+                .error-link-item-txt-wrapper {
+                    color: $red;
+                }
+            }
+        }
+    }
+}
