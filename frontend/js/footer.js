@@ -79,7 +79,7 @@ const footer_link_data = [
         title: 'Follow',
         links: [
             { text: 'Instagram', href: 'https://instagram.com/', external: true},
-            { text: 'Newsleter', href: '/newsletter'}
+            { text: 'Newsleter', href: '../error.html'}
         ]
     },
     
