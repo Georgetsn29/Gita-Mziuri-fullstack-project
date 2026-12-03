@@ -33,9 +33,7 @@
             margin: 0;
             width: 420px;
             max-width: 100%;
-            position: absolute;
-            bottom: 0;
-            right: 0;
+            @include position(absolute, unset, 0, unset, 0);
         }
 }
 }
@@ -91,8 +89,7 @@
             .contact_arrow {
                 color: $ink;
                 margin-top: 10px;
-                position: absolute;
-                right: 0;
+                @include position(absolute, unset, unset, unset, 0);
                 transition: all 0.2s;
             }
 
