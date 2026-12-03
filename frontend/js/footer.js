@@ -36,13 +36,13 @@ function createlink({ label, href, className = '' }) {
 
 const footer_btn1 = createlink({
     label: 'order for pickup',
-    href: '#',
+    href: './error.html',
     className: 'footer-btn-1'
 })
 
 const footer_btn2 = createlink({
     label: 'track an order',
-    href: '#',
+    href: './error.html',
     className: 'footer-btn-2'
 })
 
@@ -52,19 +52,19 @@ const footer_link_data = [
     {
         title: 'Visit',
         links: [
-            { text: 'Vera', href: '#'},
-            { text: 'Vake', href: '#'},
-            { text: 'Sololaki', href: '#'},
-            { text: 'Opening hours', href: '#'}
+            { text: 'Vera', href: './error.html'},
+            { text: 'Vake', href: './error.html'},
+            { text: 'Sololaki', href: './error.html'},
+            { text: 'Opening hours', href: './error.html'}
         ]
     },
     {
         title: 'Menu',
         links: [
-            { text: 'Burgers', href: '#'},
-            { text: 'Side & Sauces', href: '#'},
-            { text: 'Desserts', href: '#'},
-            { text: 'Drinks', href: '#'}
+            { text: 'Burgers', href: './error.html'},
+            { text: 'Side & Sauces', href: './error.html'},
+            { text: 'Desserts', href: './error.html'},
+            { text: 'Drinks', href: './error.html'}
         ]
     },
     {
