@@ -104,34 +104,20 @@
 
     .kitchen-hours {
         
-        display: flex;
-        flex-direction: column;
+        @include flex(column, unset, unset, unset, 20px);
         width: 100%;
-        gap: 20px;
         margin-top: 80px;
 
         .kitchen-hours_title {
-            font-family: 'Fira Sans Extra Condensed',sans-serif;
-            text-transform: uppercase;
-            letter-spacing: -0.015em;
+            @include font(32px, 800, $font_sans_extra, -0.015em, uppercase, 1);
             margin: 0;
-            font-weight: 800;
-            font-size: 32px;
-            line-height: 1;
         }
 
         .kitchen-hours-item-title {
-            display: flex;
-            flex-direction: row;
-            justify-content: space-between;
-            font-family: 'JetBrains Mono',monospace;
-            font-size: 16px;
-            letter-spacing: .06em;
-            text-transform: uppercase;
-            line-height: 1.4;
+            @include flex(row, unset, space-between, unset, unset);
+            @include font(16px, 500, $font_mono, .06em, uppercase, 1.4);
             text-align: left;
             color: #6F635A;
-            font-weight: 500;
             padding: 0 0 10px;
             border-bottom: 2px solid $ink;
             p {
@@ -140,15 +126,8 @@
         }
 
         .kitchen-hours-item {
-            display: flex;
-            flex-direction: row;
-            justify-content: space-between;
-            font-family: 'JetBrains Mono',monospace;
-            font-weight: 700;
-            text-transform: uppercase;
-            line-height: 1.4;
-            font-size: 22px;
-            letter-spacing: 0;
+            @include flex(row, unset, space-between, unset, unset);
+            @include font(22px, 700, $font_mono, 0, uppercase, 1.4);
             border-bottom: 1px solid $muted_on_ink;
             padding-bottom: 20px;
             p {
@@ -156,10 +135,7 @@
             }
 
             .kitchen-hours-item-strong {
-                font-weight: 900;
-                font-size: 28px;
-                letter-spacing: -0.5px;
-                font-family: $font_sans;
+                @include font(28px, 900, $font_sans, -0.5px, unset, unset);
             }
 
             .is-close {
