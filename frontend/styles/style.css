@@ -1,3 +1,7 @@
+@import url("https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Instrument+Serif:ital@0;1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Instrument+Serif:ital@0;1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
 #header {
   background-color: #f2ebdf;
   width: 100%;
@@ -26,7 +30,7 @@
   font-size: 2.125rem;
   font-weight: 900;
   font-family: Fira Sans, FiraGO, sans-serif;
-  letter-spacing: -0.2rem;
+  letter-spacing: -0.01em;
   text-transform: unset;
   line-height: 1;
   color: #17120f;
@@ -165,7 +169,7 @@
   line-height: 1;
   cursor: pointer;
   transition: all 0.2s;
-  letter-spacing: -1px;
+  transition: all 0.2s;
 }
 
 #header .order-wrapper .order-btn:hover {
@@ -200,7 +204,7 @@
   font-size: clamp(64px, 8.4vw, 120px);
   font-weight: 900;
   font-family: "Fira Sans Extra Condensed", sans-serif;
-  letter-spacing: -0.1em;
+  letter-spacing: -0.015em;
   text-transform: uppercase;
   line-height: 0.88;
   padding-bottom: 20px;
@@ -327,7 +331,7 @@
   font-size: clamp(3.5rem, 8.4vw, 8.75rem);
   font-weight: 900;
   font-family: "Fira Sans Extra Condensed", sans-serif;
-  letter-spacing: -0.1em;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   line-height: 0.8;
   text-align: center;
@@ -401,7 +405,7 @@
   font-size: clamp(76px, 11.7vw, 168px);
   font-weight: 900;
   font-family: "Fira Sans Extra Condensed", sans-serif;
-  letter-spacing: -0.1em;
+  letter-spacing: -0.015em;
   text-transform: uppercase;
   line-height: 0.86;
   margin: 0;
@@ -611,7 +615,7 @@
   font-size: 40px;
   font-weight: 900;
   font-family: "Fira Sans Extra Condensed", sans-serif;
-  letter-spacing: -0.1em;
+  letter-spacing: -0.015em;
   text-transform: uppercase;
   line-height: 0.86;
   margin: 0;

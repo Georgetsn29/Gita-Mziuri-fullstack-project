@@ -15,7 +15,7 @@
 
     .footer-title {
         margin: 0;
-        @include font(clamp(64px, 8.4vw, 120px), 900, $font_sans_extra, -0.1em, uppercase, 0.88);
+        @include font(clamp(64px, 8.4vw, 120px), 900, $font_sans_extra, -0.015em, uppercase, 0.88);
         padding-bottom: 20px;
 
         .footer-title_span {
@@ -86,7 +86,7 @@
     }
 
     .footer-logo {
-        @include font(clamp(3.5rem, 8.4vw, 8.75rem), 900, $font_sans_extra, -0.1em, uppercase, 0.8);
+        @include font(clamp(3.5rem, 8.4vw, 8.75rem), 900, $font_sans_extra, -0.02em, uppercase, 0.8);
         text-align: center;
         padding-block: 40px;
 
