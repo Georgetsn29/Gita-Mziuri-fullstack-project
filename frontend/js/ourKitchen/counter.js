@@ -4,7 +4,7 @@ function easeOutCubic(t) {
     return 1 - Math.pow(1 - t, 3);
 }
 
-function animationNum(el, start, end, duration = 1800) {
+function animationNum(el, start, end, duration = 3000) {
     if (prefersReducedMotion || start === end) {
         el.textContent = end;
         return;
@@ -38,7 +38,7 @@ if (section) {
 
                 entry.target.querySelectorAll('.counter').forEach((el) => {
                     const target = Number(el.dataset.target);
-                    animationNum(el, 0, target, 1800);
+                    animationNum(el, 0, target, 3000);
                 });
 
                 obs.unobserve(entry.target);
