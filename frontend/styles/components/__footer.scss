@@ -14,15 +14,9 @@
     }
 
     .footer-title {
-        // margin: 0;
-        // @include font(clamp(64px, 8.4vw, 120px), 900, $font_sans_extra, -0.015em, uppercase, 0.88);
-        // padding-bottom: 20px;
-
-        // .footer-title_span {
-        //     color: $red;
-        //     @include font(clamp(64px, 8.4vw, 160px), 900, $font_mono, unset, unset, unset);
-        //     margin-left: -20px;
-        // }
+        margin: 0;
+        @include font(clamp(64px, 8.4vw, 120px), 900, $font_sans_extra, -0.015em, uppercase, 0.88);
+        padding-bottom: 20px;
         @include title(clamp(56px, 8.4vw, 120px), 0.5, -0.21em);
     }
 
