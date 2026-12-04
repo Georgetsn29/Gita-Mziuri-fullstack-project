@@ -18,14 +18,7 @@
         position: relative;
 
         .hero-content_title {
-            @include font(clamp(76px, 11.7vw, 168px), 900, $font_sans_extra, -0.015em, uppercase, .86);
-            margin: 0;
-
-            span {
-                @include font(clamp(76px, 11.7vw, 198px), unset, $font_mono, unset, unset, unset);
-                color: $red;
-                margin-left: -30px;
-            }
+            @include title(clamp(76px, 11.7vw, 168px), 0.7, -0.21em);
         }
 
         .hero-content_desc {
@@ -46,6 +39,7 @@
         flex: 999 1 520px;
         min-width: 0;
         @include flex(column, unset, unset, unset, unset);
+        margin-top: -75px;
 
         .contact-info:last-of-type {
             border-bottom: 1.5px solid $ink;
@@ -138,7 +132,7 @@
                 @include font(28px, 900, $font_sans, -0.5px, unset, unset);
             }
 
-            .is-close {
+            .is-closed {
                 color: $red;
             }
 
@@ -184,6 +178,7 @@
 
             input {
                 width: 100%;
+                min-height: 50px;
                 background-color: $paper;
                 border: 1.5px solid $ink;
                 padding: 10px 15px;
@@ -200,7 +195,7 @@
                 margin-bottom: 40px;
                 color: $ink;
                 background-color: $paper;
-                height: 100px;
+                height: 200px;
                 font-size: 16px;
             }
 

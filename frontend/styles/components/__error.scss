@@ -51,8 +51,9 @@
             padding-bottom: 8px;
             
             &__title {
-                @include font(clamp(56px, 6vw, 88px), 900, $font_sans_extra, -0.015em, uppercase, .86);
-                margin: 0;
+                // @include font(clamp(56px, 6vw, 88px), 900, $font_sans_extra, -0.015em, uppercase, .86);
+                // margin: 0;
+                @include title(clamp(56px, 6vw, 88px), 0.26, -0.015em);
             }
 
             &__desc {
