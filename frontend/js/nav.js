@@ -60,19 +60,6 @@ for(const item of links) {
     ul.appendChild(li)
 }
 
-// document.addEventListener("DOMContentLoaded", () => {
-//   const currentPath = window.location.pathname;
-//   const navLinks = document.querySelectorAll("nav a");
-
-//   navLinks.forEach(link => {
-//     // Matches the link's path with the current URL path
-//     if (link.getAttribute("href") === currentPath || link.href === window.location.href) {
-//       link.classList.add("active");
-//     }
-//   });
-// });
-
-
 const order = document.createElement('div')
 order.className = 'order-wrapper'
 
