@@ -1,0 +1,277 @@
+@use '../_variables' as *;
+@use '../_mixin' as *;
+
+.hero {
+    .subtitle {
+        @include subtitle;
+    }
+
+    .title {
+        @include title(clamp(76px, 11.7vw, 168px), .86, -0.2em);
+        margin-bottom: 20px;
+    }
+
+    .desc {
+        @include font(16px, unset, $font_sans, unset, unset, 1.5);
+        margin: 0;
+        color: $muted;
+    }
+}
+
+.location-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    border-block: 1.5px solid $ink;
+
+    &__aboutLocation {
+        flex: 1 1 520px;
+        max-width: 640px;
+        padding: 32px 40px 48px clamp(16px, 3.4vw, 48px);
+        box-sizing: border-box;
+        border-right: 2px solid $ink;
+
+        .location-main__aboutLocation__item-active {
+            background-color: $paper_deep;
+            border-left: 8px solid $red;
+        }
+
+        &__item {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            padding: 28px;
+            border-bottom: 0.5px solid $muted_on_ink;
+            
+
+            &__hero {
+                display: flex;
+                gap: 20px;
+                align-items: flex-start;
+
+                img {
+                    width: 148px;
+                    height: 110px;
+                    object-fit: cover;
+                    display: block;
+                }
+
+                &__txt {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8px;
+                    flex: 1;
+
+                    .item__hero__txt-subWrapper {
+                        display: flex;
+                        gap: 10px;
+                        align-items: center;
+
+                        .item__hero__txt-subtitle {
+                            font-family: 'JetBrains Mono',monospace;
+                            font-weight: 500;
+                            font-size: 12px;
+                            letter-spacing: .06em;
+                            text-transform: uppercase;
+                            line-height: 1.4;
+                            color: #C8321D;
+                        }
+
+                        .item__hero__txt-active {
+                            font-family: 'JetBrains Mono',monospace;
+                            font-weight: 500;
+                            letter-spacing: .06em;
+                            text-transform: uppercase;
+                            line-height: 1.4;
+                            background: #E9A823;
+                            padding: 3px 7px;
+                            font-size: 11px;
+                        }
+                    }
+
+                    .item__hero-title {
+                        @include title(56px, .86, unset);
+                        color: $ink;
+                        transition: all 0.2s;
+
+                        &:hover {
+                            color: $red;
+                        }
+                    }
+
+                    .item__hero-open {
+                        font-family: 'JetBrains Mono',monospace;
+                        font-weight: 500;
+                        font-size: 12px;
+                        letter-spacing: .06em;
+                        text-transform: uppercase;
+                        line-height: 1.4;
+                        display: flex;
+                        gap: 8px;
+                        align-items: center;
+                        color: $open;
+
+                        &::before {
+                            content: '';
+                            display: block;
+                            width: 8px;
+                            height: 8px;
+                            border-radius: 100%;
+                            background-color: $open;
+                        }
+                    }
+                }
+            }
+
+            &__contnet {
+                display: flex;
+                flex-wrap: wrap;
+                flex-direction: column;
+                gap: 16px 24px;
+
+                .item__contnet-title {
+                    font-family: 'Fira Sans',sans-serif;
+                    line-height: 1.5;
+                    margin: 0;
+                    font-size: 16px;
+                }
+
+                .item__contnet-desc {
+                    font-family: 'Fira Sans',sans-serif;
+                    line-height: 1.5;
+                    margin: 0;
+                    font-size: 14px;
+                    color: #6F635A;
+                }
+
+                .item__contnet-num {
+                    font-family: 'JetBrains Mono',monospace;
+                    font-weight: 500;
+                    text-transform: uppercase;
+                    line-height: 1.4;
+                    font-size: 13px;
+                    letter-spacing: 0;
+                    color: $ink;
+                    transition: all 0.2s;
+
+                    &:hover {
+                        color: $red;
+                    }
+                }
+
+                .item__content-timeWrapper {
+                    width: 190px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 6px;
+
+                    .item__content-timeWrapper-item {
+                        display: flex;
+                        justify-content: space-between;
+                        font-family: 'JetBrains Mono',monospace;
+                        font-weight: 500;
+                        font-size: 12px;
+                        letter-spacing: .06em;
+                        text-transform: uppercase;
+                        line-height: 1.4;
+
+                        span {
+                            font-family: 'JetBrains Mono',monospace;
+                            font-weight: 500;
+                            font-size: 12px;
+                            letter-spacing: .06em;
+                            text-transform: uppercase;
+                            line-height: 1.4;
+                            color: #6F635A;
+                        }
+                    }
+                }
+
+                .item__contnet-aditionals {
+                    display: flex;
+                    flex-wrap: wrap;
+                    flex-direction: row;
+                    gap: 8px;
+
+                    .item__contnet-aditionals-item {
+                        font-family: 'JetBrains Mono',monospace;
+                        font-weight: 500;
+                        letter-spacing: .06em;
+                        text-transform: uppercase;
+                        line-height: 1.4;
+                        border: 1px solid #CFC3B1;
+                        padding: 5px 10px;
+                        font-size: 11px;
+                        color: #6F635A;
+                    }
+                }
+            }
+
+            &__btn {
+                display: flex;
+                flex-wrap: wrap;
+                flex-direction: column;
+                gap: 12px;
+                align-items: start;
+
+                .btn__orderFrom-active {
+                    background-color: $red;
+                    color: $paper;
+                    border-color: transparent;
+
+                    &:hover {
+                        background-color: $red_deep;
+                    }
+                }
+                
+                &__orderFrom {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 14px;
+                    padding: 16px 24px 16px 28px;
+                    font-family: 'Fira Sans Extra Condensed', sans-serif;
+                    font-weight: 700;
+                    font-size: 22px;
+                    text-transform: uppercase;
+                    line-height: 1;
+                    // background-color: $red;
+                    border: 2px solid $ink;
+                    color: $ink;
+                    transition: all 0.2s;
+
+                    &:hover {
+                        background-color: $ink;
+                        color: $paper;
+                    }
+                }
+
+                &__dir {
+                    font-family: 'Fira Sans Extra Condensed',sans-serif;
+                    text-transform: uppercase;
+                    letter-spacing: -0.015em;
+                    margin: 0;
+                    font-weight: 700;
+                    font-size: 18px;
+                    line-height: 1;
+                    padding: 14px 8px;
+                    color: $ink;
+                    transition: all 0.2s;
+
+                    &:hover {
+                        color: $red;
+                    }
+                }
+            }
+        }
+    }
+
+    &__map {
+        flex: 999 1 480px;
+        min-width: 0;
+        min-height: 1100px;
+        position: relative;
+        background: #E7DCCB;
+        // border-left: 1.5px solid #17120F;
+        overflow: hidden;
+    }
+}
