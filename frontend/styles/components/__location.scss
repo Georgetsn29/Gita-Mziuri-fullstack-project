@@ -184,13 +184,7 @@
                 }
                 
                 &__orderFrom {
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 14px;
-                    padding: 16px 24px 16px 28px;
-                    @include font(22px, 700, $font_sans_extra, unset, uppercase, 1);
-                    border: 2px solid $ink;
-                    color: $ink;
+                    @include btn(14px, 16px 24px 16px 28px, 2px solid $ink, transparent, $ink, 22px);
                     transition: all 0.2s;
 
                     &:hover {
@@ -221,5 +215,78 @@
         position: relative;
         background: $paper_deep;
         overflow: hidden;
+    }
+}
+
+.location-footer {
+    padding: 36px clamp(16px, 3.4vw, 48px) clamp(80px, 8.3vw, 120px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(48px, 5.5vw, 80px);
+
+    &__header {
+        @include flex(column, unset, unset, unset, 16px);
+
+        &__subtitle {
+            @include subtitle;
+            color: $red;
+        }
+
+        &__title {
+            @include title(clamp(44px, 6vw, 88px), .88, unset);
+
+            span {
+               font-size: clamp(44px, 6vw, 88px); 
+            }
+        }
+    }
+
+    &__content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 40px;
+        // gap: 80px;
+        // justify-content: space-between;
+
+        &__item {
+            border-top: 1.5px solid $ink;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 24px 0;
+            // max-width: 800px;
+            // width: 100%;
+
+            &__subtitle {
+                @include subtitle;
+                color: $red;
+                margin-top: 20px;
+            }
+
+            &__title {
+                @include title(32px, .88, unset);
+            }
+
+            &__desc {
+                line-height: 1.5;
+                color: $muted;
+                font-family: $font_sans;
+            }
+        }
+    }
+}
+
+.plancha__desc {
+    @include font(17px, 500, $font_sans, .06em, unset, 1.5);
+    display: flex;
+    justify-content: space-between;
+
+    &__btn {
+        @include btn(14px, 16px 24px 16px 28px, 1.5px solid $paper, $red, $paper, 22px);
+
+        &:hover {
+            background-color: $paper;
+            color: $red;
+        }
     }
 }
