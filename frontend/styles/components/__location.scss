@@ -24,6 +24,11 @@
     align-items: stretch;
     border-block: 1.5px solid $ink;
 
+    .item-active {
+        background-color: $paper_deep;
+        border-left: 8px solid $red;
+    }
+
     &__aboutLocation {
         flex: 1 1 520px;
         max-width: 640px;
@@ -31,17 +36,15 @@
         box-sizing: border-box;
         border-right: 2px solid $ink;
 
-        .location-main__aboutLocation__item-active {
-            background-color: $paper_deep;
-            border-left: 8px solid $red;
-        }
-
         &__item {
             display: flex;
             flex-direction: column;
             gap: 18px;
             padding: 28px;
             border-bottom: 0.5px solid $muted_on_ink;
+            border-left: 8px solid transparent;
+            transition: all 0.3s;
+
             
 
             &__hero {
@@ -93,6 +96,9 @@
                         @include title(56px, .86, unset);
                         color: $ink;
                         transition: all 0.2s;
+                        border: none;
+                        text-align: start;
+                        background-color: transparent;
 
                         &:hover {
                             color: $red;
@@ -213,8 +219,9 @@
                 flex-direction: column;
                 gap: 12px;
                 align-items: start;
+                transition: all 0.3s;
 
-                .btn__orderFrom-active {
+                .btn-active {
                     background-color: $red;
                     color: $paper;
                     border-color: transparent;
