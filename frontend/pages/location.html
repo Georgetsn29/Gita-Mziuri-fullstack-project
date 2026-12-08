@@ -22,7 +22,7 @@
 
         <div class="location-main__aboutLocation">
 
-            <div class="location-main__aboutLocation__item  location-main__aboutLocation__item-active">
+            <!-- <div class="location-main__aboutLocation__item item-active" data-map-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d605.0275534666652!2d44.78230224971286!3d41.70712735526675!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sge!4v1796645615270!5m2!1sen!2sge">
                 <div class="location-main__aboutLocation__item__hero">
                     <img src="../assets/about-burger.webp" alt="" width="100%">
                     <div class="location-main__aboutLocation__item__hero__txt">
@@ -30,7 +30,7 @@
                             <p class="item__hero__txt-subtitle">01</p>
                             <p class="item__hero__txt-active">flagship</p>
                         </div>
-                        <a href="../pages/error.html" class="item__hero-title">vera</a>
+                        <button class="item__hero-title">vera</button>
                         <p class="item__hero-open">Open now · until 23:00</p>
                     </div>
                 </div>
@@ -51,20 +51,19 @@
                 </div>
 
                 <div class="location-main__aboutLocation__item__btn">
-                    <a href="../pages/error.html" class="location-main__aboutLocation__item__btn__orderFrom btn__orderFrom-active">order from vera →</a>
+                    <a href="../pages/error.html" class="location-main__aboutLocation__item__btn__orderFrom btn-active">order from vera →</a>
                     <a href="https://maps.app.goo.gl/LXHojUZUPa5BpNRWA" target="_blank" class="location-main__aboutLocation__item__btn__dir">directions →</a>
                 </div>
             </div>
 
-            <div class="location-main__aboutLocation__item">
+            <div class="location-main__aboutLocation__item" data-map-src="https://www.google.com/maps?q=49+Irakli+Abashidze+St,+Tbilisi&output=embed">
                 <div class="location-main__aboutLocation__item__hero">
                     <img src="../assets/about-burger.webp" alt="" width="100%">
                     <div class="location-main__aboutLocation__item__hero__txt">
                         <div class="item__hero__txt-subWrapper">
                             <p class="item__hero__txt-subtitle">02</p>
-                            <!-- <p class="item__hero__txt-active">flagship</p> -->
                         </div>
-                        <a href="../pages/error.html" class="item__hero-title">vake</a>
+                        <button class="item__hero-title">vake</button>
                         <p class="item__hero-open">Open now · until 23:30</p>
                     </div>
                 </div>
@@ -87,12 +86,21 @@
                     <a href="../pages/error.html" class="location-main__aboutLocation__item__btn__orderFrom">order from vake →</a>
                     <a href="" class="location-main__aboutLocation__item__btn__dir">directions →</a>
                 </div>
-            </div>
+            </div> -->
             
         </div>
 
         <div class="location-main__map">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d605.0275534666652!2d44.78230224971286!3d41.70712735526675!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sge!4v1796645615270!5m2!1sen!2sge" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <iframe
+        id="location-map"
+        src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d605.0275534666652!2d44.78230224971286!3d41.70712735526675!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sge!4v1796645615270!5m2!1sen!2sge"
+        width="100%"
+        height="100%"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+    ></iframe>
         </div>
     </section>
 
@@ -100,6 +108,7 @@
     <footer id="footer"></footer>
 
     <script src="../js/nav.js"></script>
+    <script src="../js/location.js"></script>
     <script src="../js/footer.js"></script>
     
 </body>
