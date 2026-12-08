@@ -19,9 +19,7 @@
 }
 
 .location-main {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: stretch;
+    @include flex(unset, wrap, unset, stretch, unset);
     border-block: 1.5px solid $ink;
 
     .item-active {
@@ -37,9 +35,7 @@
         border-right: 2px solid $ink;
 
         &__item {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
+            @include flex(column, unset, unset, unset, 18px);
             padding: 28px;
             border-bottom: 0.5px solid $muted_on_ink;
             border-left: 8px solid transparent;
@@ -48,9 +44,7 @@
             
 
             &__hero {
-                display: flex;
-                gap: 20px;
-                align-items: flex-start;
+                @include flex(unset, unset, unset, flex-start, 20px);
 
                 img {
                     width: 148px;
@@ -60,35 +54,21 @@
                 }
 
                 &__txt {
-                    display: flex;
-                    flex-direction: column;
-                    gap: 8px;
+                    @include flex(column, unset, unset, unset, 8px);
                     flex: 1;
 
                     .item__hero__txt-subWrapper {
-                        display: flex;
-                        gap: 10px;
-                        align-items: center;
+                        @include flex(unset, unset, unset, center, 10px);
 
                         .item__hero__txt-subtitle {
-                            font-family: 'JetBrains Mono',monospace;
-                            font-weight: 500;
-                            font-size: 12px;
-                            letter-spacing: .06em;
-                            text-transform: uppercase;
-                            line-height: 1.4;
-                            color: #C8321D;
+                            @include font(12PX, 500, $font_mono, .06em, uppercase, 1.4);
+                            color: $red;
                         }
 
                         .item__hero__txt-active {
-                            font-family: 'JetBrains Mono',monospace;
-                            font-weight: 500;
-                            letter-spacing: .06em;
-                            text-transform: uppercase;
-                            line-height: 1.4;
-                            background: #E9A823;
+                            @include font(11PX, 500, $font_mono, .06em, uppercase, 1.4);
+                            background: $mustard;
                             padding: 3px 7px;
-                            font-size: 11px;
                         }
                     }
 
@@ -106,57 +86,54 @@
                     }
 
                     .item__hero-open {
-                        font-family: 'JetBrains Mono',monospace;
-                        font-weight: 500;
-                        font-size: 12px;
-                        letter-spacing: .06em;
-                        text-transform: uppercase;
-                        line-height: 1.4;
-                        display: flex;
-                        gap: 8px;
-                        align-items: center;
-                        color: $open;
+                        @include font(12px, 500, $font_mono, .06em, uppercase, 1.4);
+                        @include flex(unset, unset, unset, center, 8px);                        
 
-                        &::before {
-                            content: '';
-                            display: block;
-                            width: 8px;
-                            height: 8px;
-                            border-radius: 100%;
-                            background-color: $open;
+                        &.open {
+                            color: $open;
+
+                            &::before {
+                                content: '';
+                                display: block;
+                                width: 8px;
+                                height: 8px;
+                                border-radius: 100%;
+                                background-color: $open;
+                            }
+                        }
+
+                        &.closed {
+                            color: $red;
+
+                            &::before {
+                                content: '';
+                                display: block;
+                                width: 8px;
+                                height: 8px;
+                                border-radius: 100%;
+                                background-color: $red;
+                            }
                         }
                     }
                 }
             }
 
             &__contnet {
-                display: flex;
-                flex-wrap: wrap;
-                flex-direction: column;
-                gap: 16px 24px;
+                @include flex(column, wrap, unset, unset, 16px 24px);
 
                 .item__contnet-title {
-                    font-family: 'Fira Sans',sans-serif;
-                    line-height: 1.5;
+                    @include font(16px, unset, $font_sans, unset, unset, 1.5);
                     margin: 0;
-                    font-size: 16px;
                 }
 
                 .item__contnet-desc {
-                    font-family: 'Fira Sans',sans-serif;
-                    line-height: 1.5;
+                    @include font(14px, unset, $font_sans, unset, unset, 1.5);
                     margin: 0;
-                    font-size: 14px;
-                    color: #6F635A;
+                    color: $muted;
                 }
 
                 .item__contnet-num {
-                    font-family: 'JetBrains Mono',monospace;
-                    font-weight: 500;
-                    text-transform: uppercase;
-                    line-height: 1.4;
-                    font-size: 13px;
-                    letter-spacing: 0;
+                    @include font(13px, 500, $font_mono, 0, uppercase, 1.4);
                     color: $ink;
                     transition: all 0.2s;
 
@@ -166,59 +143,34 @@
                 }
 
                 .item__content-timeWrapper {
+                    @include flex(column, unset, unset, unset, 6px);
                     width: 190px;
-                    display: flex;
-                    flex-direction: column;
-                    gap: 6px;
 
                     .item__content-timeWrapper-item {
-                        display: flex;
-                        justify-content: space-between;
-                        font-family: 'JetBrains Mono',monospace;
-                        font-weight: 500;
-                        font-size: 12px;
-                        letter-spacing: .06em;
-                        text-transform: uppercase;
-                        line-height: 1.4;
+                        @include flex(unset, unset, space-between, unset, unset);
+                        @include font(12px, 500, $font_mono, .06em, uppercase, 1.4);
 
                         span {
-                            font-family: 'JetBrains Mono',monospace;
-                            font-weight: 500;
-                            font-size: 12px;
-                            letter-spacing: .06em;
-                            text-transform: uppercase;
-                            line-height: 1.4;
-                            color: #6F635A;
+                            @include font(12px, 500, $font_mono, .06em, uppercase, 1.4);
+                            color: $muted;
                         }
                     }
                 }
 
                 .item__contnet-aditionals {
-                    display: flex;
-                    flex-wrap: wrap;
-                    flex-direction: row;
-                    gap: 8px;
+                    @include flex(row, wrap, unset, unset, 8px);
 
                     .item__contnet-aditionals-item {
-                        font-family: 'JetBrains Mono',monospace;
-                        font-weight: 500;
-                        letter-spacing: .06em;
-                        text-transform: uppercase;
-                        line-height: 1.4;
-                        border: 1px solid #CFC3B1;
+                        @include font(11px, 500, $font_mono, .06em, uppercase, 1.4);
+                        border: 1px solid $rule;
                         padding: 5px 10px;
-                        font-size: 11px;
-                        color: #6F635A;
+                        color: $muted;
                     }
                 }
             }
 
             &__btn {
-                display: flex;
-                flex-wrap: wrap;
-                flex-direction: column;
-                gap: 12px;
-                align-items: start;
+                @include flex(column, wrap, unset, start, 12px);
                 transition: all 0.3s;
 
                 .btn-active {
@@ -236,12 +188,7 @@
                     align-items: center;
                     gap: 14px;
                     padding: 16px 24px 16px 28px;
-                    font-family: 'Fira Sans Extra Condensed', sans-serif;
-                    font-weight: 700;
-                    font-size: 22px;
-                    text-transform: uppercase;
-                    line-height: 1;
-                    // background-color: $red;
+                    @include font(22px, 700, $font_sans_extra, unset, uppercase, 1);
                     border: 2px solid $ink;
                     color: $ink;
                     transition: all 0.2s;
@@ -253,13 +200,8 @@
                 }
 
                 &__dir {
-                    font-family: 'Fira Sans Extra Condensed',sans-serif;
-                    text-transform: uppercase;
-                    letter-spacing: -0.015em;
+                    @include font(18px, 700, $font_sans_extra, -0.015em, uppercase, 1);
                     margin: 0;
-                    font-weight: 700;
-                    font-size: 18px;
-                    line-height: 1;
                     padding: 14px 8px;
                     color: $ink;
                     transition: all 0.2s;
@@ -277,8 +219,7 @@
         min-width: 0;
         min-height: 1100px;
         position: relative;
-        background: #E7DCCB;
-        // border-left: 1.5px solid #17120F;
+        background: $paper_deep;
         overflow: hidden;
     }
 }
