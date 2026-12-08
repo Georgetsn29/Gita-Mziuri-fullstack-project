@@ -22,7 +22,7 @@ const locationsData = [
         number: '02',
         badge: null,
         name: 'vake',
-        image: '../assets/about-burger.webp',
+        image: '../assets/location-soho-cast-iron.jpg',
         address: '49 Irakli Abashidze St, Tbilisi 0162',
         directionsNote: 'Steps from Vake Park · Bus 301, 307, 345',
         phoneDisplay: '+995 32 255 0218',
@@ -79,7 +79,8 @@ function getKitchenStatus(schedule) {
     if (minutes >= openMins && minutes < closeMins) {
         return {
             isOpen: true,
-            text: `Open now · until ${todayHours.close}`
+            text: `Open now · until ${todayHours.close}`,
+            className: 'open'
         };
     }
 
@@ -90,10 +91,10 @@ function getKitchenStatus(schedule) {
 
     return {
         isOpen: false,
-        text: `Closed · opens ${nextOpenTime}`
+        text: `Closed · opens ${nextOpenTime}`,
+        className: 'closed'
     };
 }
-
 function createEl(tag, className, textContent) {
     const el = document.createElement(tag);
     if (className) el.className = className;
@@ -149,7 +150,9 @@ function renderLocations(locations) {
 
         const statusInfo = getKitchenStatus(loc.schedule);
         const openStatus = createEl('p', 'item__hero-open', statusInfo.text);
-        openStatus.classList.add(statusInfo.isOpen ? 'is-open' : 'is-closed');
+        if (statusInfo.className) {
+            openStatus.classList.add(statusInfo.className);
+        }
 
         heroTxt.append(subWrapper, titleBtn, openStatus);
         hero.append(img, heroTxt);
