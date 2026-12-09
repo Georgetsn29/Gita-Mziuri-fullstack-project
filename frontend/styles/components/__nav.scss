@@ -92,7 +92,7 @@
 
         .cart {
             @include flex(row, nowrap, unset, center, 8px);
-            @include font(15px, 500, unset, unset, unset, unset);
+            @include font(15px, 500, $font_sans, unset, unset, unset);
             padding: 10px 0;
             background-color: transparent;
             border: none;
