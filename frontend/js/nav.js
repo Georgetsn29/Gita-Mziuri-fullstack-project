@@ -1,6 +1,10 @@
+import { openCartSidebar } from "./cart.js";
+
 const header = document.querySelector('#header')
 
-const base = window.location.pathname.includes('/pages/') ? '../' : ''
+const inPagesDir = window.location.pathname.includes('/pages/')
+const base = inPagesDir ? '../' : '';
+const menuPath = 'pages/menu.html'
 
 const logo_wrapper = document.createElement('div')
 logo_wrapper.className = 'logo_wrapper'
@@ -24,23 +28,23 @@ ul.className = 'nav_link_ul'
 const links = [
     {
         text: 'Home',
-        href: 'index.html'
+        href: `${base}index.html`
     },
     {
         text: 'Menu',
-        href: 'pages/menu.html'
+        href: `${base}pages/menu.html`
     },
     {
         text: 'Location',
-        href: 'pages/location.html'
+        href: `${base}pages/location.html`
     },
     {
         text: 'Our Kitchen',
-        href: 'pages/ourKitchen.html'
+        href: `${base}pages/ourKitchen.html`
     },
     {
         text: 'Contact',
-        href: 'pages/contact.html'
+        href: `${base}pages/contact.html`
     },
 ]
 
@@ -49,7 +53,7 @@ for(const item of links) {
     const a = document.createElement('a')
 
     a.textContent = item.text
-    a.href = base + item.href
+    a.href = item.href
     a.setAttribute('class', 'nav_link__a')
 
     if (a.href === window.location.href) {
@@ -66,9 +70,16 @@ order.className = 'order-wrapper'
 const cart = document.createElement('button')
 cart.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16l-1.2 13H5.2L4 7Z" stroke="currentColor" stroke-width="1.75"></path><path d="M8.5 7V5.5a3.5 3.5 0 0 1 7 0V7" stroke="currentColor" stroke-width="1.75"></path></svg> cart <span class="cart-count">0</span>'
 cart.setAttribute('class', 'cart')
+cart.type = 'button'
+
+if (cart) {
+    cart.addEventListener("click", () => {
+        openCartSidebar();
+    })
+}
 
 const oredr_btn = document.createElement('a')
-oredr_btn.setAttribute('href', '#')
+oredr_btn.href = base + menuPath
 oredr_btn.setAttribute('class', 'order-btn')
 oredr_btn.innerHTML = 'order now <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg>'
 

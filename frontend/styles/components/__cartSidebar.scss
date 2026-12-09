@@ -1,0 +1,120 @@
+@use '../_variables' as *;
+@use '../_mixin' as *;
+
+.cart-sidebar {
+    width: 100%;
+    max-width: 500px;
+    transform: translateX(100%);
+    transition: transform 0.28s ease;
+    z-index: 1000;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background: #F2EBDF;
+    border-left: 1.5px solid #17120F;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-sidebar.is-open {
+  transform: translateX(0);
+}
+
+.cartHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 28px 20px;
+    border-bottom: 1.5px solid #17120F;
+
+    .cartHeader-txt-wrapper {
+        display: flex;
+        gap: 12px;
+        align-items: baseline;
+    }
+
+    &__title {
+        font-family: 'Fira Sans Extra Condensed',sans-serif;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: -0.015em;
+        line-height: .86;
+        margin: 0;
+        font-size: 48px;
+    }
+
+    &__itemCount {
+        @include subtitle;
+    }
+}
+
+.close-cart-btn {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid $ink;
+    background-color: $paper;
+    color: $ink;
+}
+
+.close-cart-btn:hover {
+  background-color: $ink;
+  color: $paper;
+}
+
+.cart-sidebar__content {
+  // margin-top: 20px;
+  // flex: 1;
+  // overflow-y: auto;
+  height: 100%;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: 2rem 1rem;
+  text-align: center;
+  
+  &__icon {
+    color: $red;
+    background-color: $red_light;
+    width: 60px;
+    height: 60px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: .5em;
+  }
+
+  &__title {
+    @include font(1.25rem, 600, $font_sans_extra, .04em, uppercase, 1);
+  }
+
+  &__desc {
+    @include font(.875rem, 500, $font_sans_extra, .04em, unset, 1.5);
+    color: $muted;
+    max-width: 20rem;
+    margin: 0 0 .75rem;
+  }
+
+  &__browseBtn {
+    @include btn(.5rem, 0 1.5rem, none, $red, $paper, .78rem);
+    transition: all .2s;
+    min-height: 48px;
+    letter-spacing: .05rem;
+
+    &:hover {
+      background-color: $red_deep;
+    }
+  }
+}
+
+html.no-scroll,
+body.no-scroll {
+  overflow: hidden;
+  touch-action: none;
+}
