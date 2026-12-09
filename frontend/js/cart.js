@@ -1,3 +1,6 @@
+const overlay = document.createElement('div')
+overlay.className = 'cart-overlay'
+
 const sidebar = document.createElement("aside");
 sidebar.className = "cart-sidebar";
 sidebar.setAttribute("aria-hidden", "true");
@@ -50,6 +53,7 @@ function setPageScrollLocked(locked) {
 
 function closeCartSidebar() {
   sidebar.classList.remove("is-open");
+  overlay.classList.remove('is-open')
   sidebar.setAttribute("aria-hidden", "true");
   setPageScrollLocked(false);
 
@@ -57,15 +61,23 @@ function closeCartSidebar() {
 
 export function openCartSidebar() {
   sidebar.classList.add("is-open");
+  overlay.classList.add('is-open')
   sidebar.setAttribute("aria-hidden", "false");
   setPageScrollLocked(true);
 }
 
 closeBtn.addEventListener("click", closeCartSidebar);
+overlay.addEventListener('click', closeCartSidebar)
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && sidebar.classList.contains('is-open')) {
+    closeCartSidebar()
+  }
+})
 
 sidebar.append(cartHeader);
 cartHeader.append(cartheader_txt_wrapper, closeBtn);
 cartheader_txt_wrapper.append(cartHeader_title, cartHeader_itemCount)
 sidebar.appendChild(content);
 content.append(content_icon, content_title, content_desc, content_browseBtn)
-document.body.appendChild(sidebar);
+document.body.append(overlay, sidebar);

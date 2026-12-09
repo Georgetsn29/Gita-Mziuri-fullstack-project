@@ -7,7 +7,7 @@
     transform: translateX(100%);
     transition: transform 0.28s ease;
     z-index: 1000;
-    position: absolute;
+    position: fixed;
     top: 0;
     right: 0;
     bottom: 0;
@@ -117,4 +117,19 @@ html.no-scroll,
 body.no-scroll {
   overflow: hidden;
   touch-action: none;
+}
+
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 999;
+}
+
+.cart-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
 }
