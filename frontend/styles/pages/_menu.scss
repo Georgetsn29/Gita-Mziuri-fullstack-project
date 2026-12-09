@@ -1,0 +1,681 @@
+// Converted from the BUN & PATTY reference design (ShopView.module.scss).
+// Class names are prefixed with "shop-" so they never clash with other pages.
+@use '../abstracts' as *;
+
+.shop-shopWrapper {
+  background-color: $paper;
+  color: $ink;
+  font-family: $font-sans;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+// =============================================================================
+// Page header — "The menu." + order-type toggle
+// =============================================================================
+.shop-hero {
+  padding: 48px $gutter 40px;
+  border-bottom: $rule-strong;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 32px;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  @include respond-below('md') {
+    padding: 24px $mobile-pad 24px;
+    align-items: stretch;
+  }
+}
+
+.shop-heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shop-kicker {
+  @include mono(12px);
+  color: $muted;
+}
+
+.shop-heroTitle {
+  @include display(clamp(64px, 11vw, 160px));
+  margin: 0;
+}
+
+.shop-heroDot {
+  color: $red;
+}
+
+.shop-heroSide {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+
+  @include respond-below('md') {
+    width: 100%;
+    align-items: stretch;
+  }
+}
+
+.shop-modeToggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: $rule-strong;
+}
+
+.shop-modeBtn {
+  @include button-reset;
+  padding: 12px 22px;
+  @include display(18px, 700);
+  line-height: 1;
+  text-align: center;
+  color: $ink;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background: $paper-deep;
+  }
+}
+
+.shop-modeBtnActive {
+  background: $ink;
+  color: $paper;
+
+  &:hover {
+    background: $ink;
+  }
+}
+
+.shop-heroNote {
+  @include mono(12px);
+  color: $red;
+}
+
+// =============================================================================
+// Sticky Combined Toolbar: Categories, Search, and Sort
+// Placed directly below the site header with zero gap or overlap
+// =============================================================================
+.shop-stickyToolbar {
+  position: sticky;
+  top: var(--header-h, 62px);
+  z-index: $z-category; // 90
+  background-color: rgba($paper, 0.94);
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  border-bottom: $rule-strong;
+  padding: 12px 0;
+  width: 100%;
+  box-sizing: border-box;
+
+}
+
+// Aligned to exactly the same left and right edges as the item grid (1120px max-width)
+.shop-toolbarContainer {
+  max-width: none;
+  margin: 0 auto;
+  padding: 0 $gutter;
+  width: 100%;
+  box-sizing: border-box;
+
+  @include respond-below('sm') {
+    padding: 0 16px;
+  }
+}
+
+.shop-toolbarMainRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 16px;
+}
+
+// Category Chips Scroll Area
+.shop-chipsScrollArea {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  flex: 1;
+  min-width: 0;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// Category Chips: Pill-shaped, 40px high, 16px horizontal padding, 8px between chips
+.shop-categoryChip {
+  @include button-reset;
+  position: relative;
+  isolation: isolate;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: transparent;
+  border: $rule-strong;
+  color: $ink;
+  font-family: $font-display;
+  text-transform: uppercase;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+
+  &:hover {
+    background-color: rgba(23, 18, 15, 0.08);
+    color: #17120F;
+    border-color: rgba(23, 18, 15, 0.22);
+  }
+
+  &.shop-chipActive {
+    background-color: transparent;
+    color: #F2EBDF;
+    font-weight: 700;
+    border-color: transparent;
+    text-decoration: none;
+
+    .shop-chipCount {
+      color: $muted-on-ink;
+      font-weight: 700;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid #C8321D;
+    outline-offset: 2px;
+  }
+}
+
+.shop-chipPill {
+  position: absolute;
+  inset: -1.5px;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: $ink;
+}
+
+.shop-chipText {
+  line-height: 1;
+}
+
+.shop-chipCount {
+  font-family: $font-mono;
+  font-size: 11px;
+  color: $muted;
+  font-weight: 500;
+  line-height: 1;
+  transition: color 200ms ease;
+}
+
+// Desktop Controls (>= 1024px): Search (~280px wide) and Sort on right
+.shop-desktopControls {
+  display: none;
+
+  @include respond-to('lg') {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+}
+
+// Responsive Controls Row (< 1024px): Search and Sort in a second row
+.shop-responsiveControlsRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 10px;
+
+  @include respond-to('lg') {
+    display: none;
+  }
+}
+
+// Search Box styling
+.shop-searchBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  border: $rule-strong;
+  box-sizing: border-box;
+  transition: border-color 200ms ease, background-color 200ms ease;
+
+  // On desktop: 40px high, ~280px wide
+  @include respond-to('lg') {
+    width: 280px;
+    height: 40px;
+    border-radius: 0;
+    padding: 0 14px;
+  }
+
+  // On tablet: 44px high, fills width
+  @include respond-between('sm', 'lg') {
+    flex: 1;
+    height: 44px;
+    border-radius: 0;
+    padding: 0 14px;
+  }
+
+  // On phone (< 640px): 44px high, fills width beside sort button
+  @include respond-below('sm') {
+    flex: 1;
+    height: 44px;
+    border-radius: 0;
+    padding: 0 12px;
+  }
+
+  &:focus-within {
+    border-color: rgba(200, 50, 29, 0.6);
+    background-color: rgba(23, 18, 15, 0.08);
+    box-shadow: 0 0 0 3px rgba(200, 50, 29, 0.15);
+  }
+}
+
+.shop-searchIcon {
+  color: #6F635A;
+  flex-shrink: 0;
+}
+
+.shop-searchInput {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #17120F;
+  font-size: 13px;
+  font-family: $font-fira;
+  width: 100%;
+  padding: 0;
+  line-height: 1.4;
+
+  &::placeholder {
+    color: #6F635A;
+    opacity: 0.9;
+  }
+}
+
+// =============================================================================
+// Main Content Area & Unified Item Grid
+// =============================================================================
+.shop-mainContent {
+  max-width: none;
+  margin: 0 auto;
+  padding: 48px $gutter 120px;
+  width: 100%;
+  box-sizing: border-box;
+
+  @include respond-below('sm') {
+    padding: 28px $mobile-pad 64px;
+  }
+}
+
+.shop-menuSection {
+  margin-bottom: $mobile-section-spacing; // 48px
+  scroll-margin-top: 180px;
+
+  @include respond-between('md', 'lg') {
+    scroll-margin-top: 200px;
+  }
+
+  @include respond-to('lg') {
+    margin-bottom: 56px;
+    scroll-margin-top: 150px;
+  }
+}
+
+.shop-categoryHeader {
+  display: flex;
+  align-items: flex-end;
+  gap: $space-4;
+  margin-bottom: 24px;
+}
+
+.shop-categoryIndex {
+  @include mono(12px);
+  color: $red;
+  padding-bottom: 6px;
+}
+
+.shop-categoryTitle {
+  flex: 1;
+  min-width: 0;
+  @include display(clamp(48px, 5vw, 72px));
+  margin: 0;
+  color: $ink;
+}
+
+.shop-categoryCount {
+  @include mono(12px);
+  color: $muted;
+  white-space: nowrap;
+  padding-bottom: 6px;
+}
+
+// -----------------------------------------------------------------------------
+// Unified Item Grid for EVERY category (including sauces and drinks)
+// - Desktop, 1024px and wider: 3 items per row (repeat(3, minmax(0, 1fr)), gap 24px)
+// - Tablet, 640-1023px: 2 items per row (repeat(2, minmax(0, 1fr)), gap 20px)
+// - Phone, below 640px: 1 item per row (1fr, gap 16px)
+// - Cards same height, buttons aligned at bottom, incomplete last rows left-aligned
+// -----------------------------------------------------------------------------
+.shop-productGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  width: 100%;
+  justify-content: start; // Left-align incomplete last rows
+
+  @include respond-to('sm') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  @include respond-to('lg') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  @include respond-to(1400px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+// Empty State
+.shop-emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-2;
+  text-align: center;
+  padding: $space-12 $space-6;
+  border-radius: 0;
+  border: 1px dashed rgba(23, 18, 15, 0.15);
+  background: rgba($color-bg-alt, 0.6);
+  color: #6F635A;
+}
+
+.shop-emptyIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: $space-2;
+  background: $color-accent-light;
+  color: $color-accent;
+}
+
+.shop-emptyStateTitle {
+  font-family: $font-serif;
+  text-transform: uppercase;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #17120F;
+}
+
+.shop-emptyStateDesc {
+  font-size: 0.9rem;
+  margin-bottom: $space-3;
+}
+
+.shop-emptyClearBtn {
+  @include button-reset;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 $space-5;
+  border-radius: 0;
+  background: $color-accent;
+  color: $color-on-accent;
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background: $color-tomato-hover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+}
+
+// =============================================================================
+// Wide screens (≥ 1180px): category column · menu · "Your order" panel
+// (canvas Menu board). Narrower screens keep the sticky chip toolbar.
+// =============================================================================
+$menu-wide: 1180px;
+
+.shop-sideNav,
+.shop-cartCol {
+  display: none;
+}
+
+@include respond-to($menu-wide) {
+  .shop-menuLayout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 360px;
+    gap: 40px;
+    padding: 40px $gutter 120px;
+    align-items: start;
+  }
+
+  .shop-stickyToolbar {
+    display: none;
+  }
+
+  .shop-sideNav,
+  .shop-cartCol {
+    display: block;
+    align-self: stretch;
+  }
+
+  .shop-sideSticky {
+    position: sticky;
+    top: calc(var(--header-h, 80px) + 24px);
+  }
+
+  .shop-mainContent {
+    padding: 0;
+  }
+
+  .shop-productGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shop-categoryHeader {
+    margin-bottom: 24px;
+  }
+}
+
+@include respond-to(1500px) {
+  .shop-productGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.shop-sideLink {
+  @include button-reset;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: $rule-soft;
+  color: $muted;
+  transition: color 0.15s ease;
+
+  &:first-child {
+    border-top: $rule-strong;
+  }
+
+  &:hover {
+    color: $ink;
+  }
+}
+
+.shop-sideLinkActive {
+  color: $ink;
+  box-shadow: inset 4px 0 0 $red;
+  padding-left: 14px;
+}
+
+.shop-sideLabel {
+  @include display(24px, 700);
+  line-height: 1;
+}
+
+.shop-sideCount {
+  @include mono(12px);
+}
+
+.shop-sideSearch {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 28px;
+}
+
+.shop-sideSearchLabel {
+  @include mono(12px);
+  color: $muted;
+}
+
+.shop-sideSearchInput {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: $rule-strong;
+  border-radius: 0;
+  background: $paper;
+  color: $ink;
+  font-size: 14px;
+
+  &:focus {
+    outline: none;
+    border-color: $red;
+  }
+}
+
+/* Phones: compact app header + underline category tabs (canvas App-Menu) */
+@include respond-below('md') {
+  .shop-hero {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 16px $mobile-pad 14px;
+    border-bottom: 0;
+  }
+
+  .shop-heroText {
+    gap: 0;
+  }
+
+  .shop-heroText .shop-kicker {
+    display: none;
+  }
+
+  .shop-heroTitle {
+    font-size: 52px;
+  }
+
+  .shop-heroSide {
+    width: auto;
+    align-items: flex-end;
+  }
+
+  .shop-modeToggle {
+    display: none;
+  }
+
+  .shop-heroNote {
+    color: $muted;
+    text-align: right;
+    padding-bottom: 4px;
+  }
+
+  .shop-stickyToolbar {
+    padding: 0 0 0;
+    border-top: 0;
+  }
+
+  .shop-chipsScrollArea {
+    gap: 22px;
+  }
+
+  .shop-categoryChip {
+    height: auto;
+    padding: 4px 0 12px;
+    border: 0;
+    font-size: 19px;
+    color: $muted;
+    background: transparent;
+
+    &:hover {
+      background: transparent;
+    }
+
+    &.shop-chipActive {
+      color: $ink;
+      box-shadow: inset 0 -3px 0 $red;
+
+      .shop-chipCount {
+        color: $ink;
+      }
+    }
+  }
+
+  .shop-chipPill {
+    display: none;
+  }
+
+  .shop-categoryHeader {
+    margin-bottom: 0;
+    padding-bottom: 8px;
+    border-bottom: $rule-strong;
+  }
+
+  .shop-categoryTitle {
+    font-size: 40px;
+  }
+
+  .shop-productGrid {
+    gap: 0;
+  }
+
+  .shop-menuSection {
+    margin-bottom: 36px;
+  }
+}
+
+// Only the active chip shows its red pill
+.shop-categoryChip .shop-chipPill {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.shop-categoryChip.shop-chipActive .shop-chipPill {
+  opacity: 1;
+}

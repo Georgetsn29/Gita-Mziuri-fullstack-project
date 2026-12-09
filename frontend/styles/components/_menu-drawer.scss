@@ -1,0 +1,470 @@
+// Converted from the BUN & PATTY reference design (MobileMenu.module.scss).
+// Class names are prefixed with "drawer-" so they never clash with other pages.
+@use '../abstracts' as *;
+
+$radius: 16px;
+$hairline: rgba($color-text, 0.1);
+$green: #2E7A44;
+
+// =============================================================================
+// Shell — phones: bottom sheet · tablet: right-hand drawer
+// =============================================================================
+.drawer-overlayRoot {
+  position: fixed;
+  inset: 0;
+  z-index: $z-menu;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  @include respond-to('md') {
+    align-items: stretch;
+    justify-content: flex-end;
+  }
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background-color: rgba(5, 10, 11, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.drawer-drawer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: $color-bg;
+  color: $color-text;
+  font-family: $font-sans;
+  border-top: 1px solid $color-border-strong;
+  border-radius: 0;
+  box-shadow: 0 -20px 50px rgba(23, 18, 15, 0.21);
+  overflow: hidden;
+
+  @include respond-to('md') {
+    width: 100%;
+    max-width: 380px;
+    height: 100dvh;
+    max-height: none;
+    border-top: none;
+    border-left: 1px solid $color-border-strong;
+    border-radius: 0;
+    box-shadow: -20px 0 50px rgba(23, 18, 15, 0.17);
+  }
+}
+
+// =============================================================================
+// Header
+// =============================================================================
+.drawer-topRow {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: $space-2 $space-4 $space-3;
+  border-bottom: 1px solid $hairline;
+  touch-action: pan-x;
+
+  @include respond-to('md') {
+    padding: $space-4 $space-5;
+    touch-action: auto;
+  }
+}
+
+.drawer-dragHandle {
+  align-self: center;
+  width: 40px;
+  height: 4px;
+  border-radius: 0;
+  background-color: rgba(23, 18, 15, 0.25);
+  margin-bottom: $space-2;
+
+  @include respond-to('md') {
+    display: none;
+  }
+}
+
+.drawer-topInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawer-logoBtn {
+  @include button-reset;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+    border-radius: 0;
+  }
+}
+
+.drawer-logoText {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.drawer-logoAmp {
+  color: $color-accent;
+}
+
+.drawer-closeBtn {
+  @include button-reset;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(23, 18, 15, 0.06);
+  border: 1px solid $hairline;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: rgba(23, 18, 15, 0.12);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+}
+
+// =============================================================================
+// Content
+// =============================================================================
+.drawer-scrollContent {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  padding: $space-4;
+
+  @include respond-to('md') {
+    padding: $space-5;
+  }
+}
+
+@keyframes drawer-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.8; }
+}
+
+// Page links (About, Contact)
+.drawer-linkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  border: 1px solid $hairline;
+  background: $color-bg-alt;
+  overflow: hidden;
+
+  li + li {
+    border-top: 1px solid $hairline;
+  }
+}
+
+.drawer-linkRow {
+  @include button-reset;
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: 0 $space-4;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: rgba(23, 18, 15, 0.03);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: -2px;
+  }
+}
+
+.drawer-linkActive {
+  color: $color-accent;
+}
+
+.drawer-linkIcon {
+  color: $color-accent;
+}
+
+.drawer-linkChevron {
+  margin-left: auto;
+  color: $color-text-subtle;
+}
+
+// Order CTA
+.drawer-orderNowBtn {
+  @include button-reset;
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  min-height: 52px;
+  padding: 0 $space-5;
+  border-radius: 0;
+  background: $color-accent;
+  color: $color-on-accent;
+  font-family: $font-mono;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background: $color-tomato-hover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-text;
+    outline-offset: 2px;
+  }
+}
+
+.drawer-orderNowSub {
+  margin-left: auto;
+  font-weight: 500;
+  opacity: 0.7;
+  text-transform: none;
+}
+
+// Kitchens
+.drawer-section {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.drawer-sectionTitle {
+  margin: 0;
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: $color-accent;
+
+}
+
+.drawer-kitchenList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  border: 1px solid $hairline;
+  background: $color-bg-alt;
+  overflow: hidden;
+
+  li + li {
+    border-top: 1px solid $hairline;
+  }
+}
+
+.drawer-kitchenRow {
+  @include button-reset;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  min-height: 56px;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: rgba(23, 18, 15, 0.03);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: -2px;
+  }
+}
+
+.drawer-kitchenInfo {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.drawer-kitchenName {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.drawer-kitchenMeta {
+  font-size: 0.72rem;
+  color: $color-text-muted;
+  @include truncate;
+}
+
+.drawer-status {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 0;
+  font-family: $font-mono;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.drawer-statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.drawer-statusOpen {
+  color: $green;
+  background: rgba($green, 0.12);
+}
+
+.drawer-statusClosed {
+  color: $color-text-muted;
+  background: $color-sage-light;
+}
+
+// Quick actions
+.drawer-quickRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-2;
+}
+
+.drawer-quickBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  min-height: 48px;
+  border-radius: 0;
+  border: 1px solid $color-border-strong;
+  color: $color-text;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  svg {
+    color: $color-accent;
+  }
+
+  &:hover {
+    border-color: $color-text;
+    background: rgba(23, 18, 15, 0.04);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+}
+
+// =============================================================================
+// Redesign layer: square, ink-ruled menu drawer
+// =============================================================================
+.drawer-backdrop {
+  background: rgba($ink, 0.6);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.drawer-drawer {
+  background: $paper;
+
+  @include respond-to('md') {
+    border-left: $rule-strong;
+    box-shadow: none;
+  }
+}
+
+.drawer-topRow {
+  border-bottom: $rule-strong;
+}
+
+.drawer-logoText {
+  @include display(26px);
+  line-height: 1;
+}
+
+.drawer-logoAmp {
+  color: $logo-orange;
+}
+
+.drawer-closeBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 0;
+  border: $rule-strong;
+  background: transparent;
+  color: $ink;
+}
+
+.drawer-linkRow {
+  border-radius: 0;
+  background: transparent;
+  border-bottom: $rule-strong;
+  @include display(32px, 800);
+  line-height: 1;
+}
+
+.drawer-linkActive {
+  color: $red;
+  background: transparent;
+}
+
+.drawer-linkIcon {
+  display: none;
+}
+
+.drawer-orderNowBtn {
+  @include btn-red;
+}
+
+.drawer-sectionTitle {
+  @include mono(12px);
+  color: $muted;
+}
+
+.drawer-kitchenRow {
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-top: $rule-soft;
+}
+
+.drawer-kitchenName {
+  @include display(22px, 800);
+  line-height: 1;
+}
+
+.drawer-quickBtn {
+  border-radius: 0;
+  border: $rule-strong;
+  background: transparent;
+}

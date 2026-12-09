@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#F2EBDF" />
+        <title>Checkout | BUN &amp; PATTY</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@700;800;900&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;700&text=%E2%82%BE&display=swap" />
+        <link rel="stylesheet" href="../styles/style.css" />
+    </head>
+    <body data-page="checkout">
+        <div class="page-pageWrapper">
+            <div id="site-header"></div>
+
+            <main id="main-content" class="page-mainContent">
+                <div id="checkout">
+                    <div class="checkout-checkout">
+                        <header class="checkout-header">
+                            <a href="menu.html" class="checkout-backLink">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m12 19-7-7 7-7" />
+                                    <path d="M19 12H5" />
+                                </svg>
+                                Back to the menu
+                            </a>
+                            <h1 class="checkout-title">
+                                Checkout<span class="checkout-titleDot">.</span>
+                            </h1>
+                            <p class="checkout-secureNote">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="18" height="11" x="3" y="11" rx="2" />
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                </svg>
+                                Secure checkout · VAT included
+                            </p>
+                        </header>
+
+                        <section class="checkout-mobileSummary">
+                            <button type="button" id="summary-toggle" class="checkout-mobileSummaryToggle">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M4 7h16l-1.2 13H5.2L4 7Z" />
+                                    <path d="M8.5 7V5.5a3.5 3.5 0 0 1 7 0V7" />
+                                </svg>
+                                <span id="summary-toggle-text">Show order summary</span>
+                                <svg class="checkout-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m6 9 6 6 6-6" />
+                                </svg>
+                                <strong class="checkout-mobileSummaryTotal" data-total></strong>
+                            </button>
+                            <div class="checkout-mobileSummaryBody" id="summary-mobile" hidden>
+                                <div class="checkout-mobileSummaryInner" data-summary></div>
+                            </div>
+                        </section>
+
+                        <div class="checkout-grid">
+                            <form id="checkout-form" class="checkout-formCol" novalidate>
+                                <section class="checkout-step">
+                                    <h2 class="checkout-stepTitle">
+                                        <span class="checkout-stepNum">01</span>
+                                        How do you want it?
+                                    </h2>
+                                    <div class="checkout-typeGrid" id="checkout-types">
+                                        <button type="button" data-type="delivery" class="checkout-typeCard">
+                                            <span class="checkout-typeIcon">
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                                                    <circle cx="17" cy="18" r="2" />
+                                                    <circle cx="7" cy="18" r="2" />
+                                                </svg>
+                                            </span>
+                                            <span class="checkout-typeText">
+                                                <span class="checkout-typeTitle">Delivery</span>
+                                                <span class="checkout-typeSub">25–40 min · free over 50&nbsp;₾</span>
+                                            </span>
+                                            <span class="checkout-radio"></span>
+                                        </button>
+                                        <button type="button" data-type="pickup" class="checkout-typeCard">
+                                            <span class="checkout-typeIcon">
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <path d="m2 7 4.4-4.4A2 2 0 0 1 7.8 2h8.4a2 2 0 0 1 1.4.6L22 7M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M2 7h20v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7Z" />
+                                                </svg>
+                                            </span>
+                                            <span class="checkout-typeText">
+                                                <span class="checkout-typeTitle">Pickup</span>
+                                                <span class="checkout-typeSub">15–20 min · always free</span>
+                                            </span>
+                                            <span class="checkout-radio"></span>
+                                        </button>
+                                    </div>
+                                </section>
+
+                                <section class="checkout-step">
+                                    <h2 class="checkout-stepTitle">
+                                        <span class="checkout-stepNum">02</span>
+                                        Your details
+                                    </h2>
+                                    <div class="checkout-fields">
+                                        <div class="checkout-formGroup">
+                                            <label for="checkout-fullName" class="checkout-formLabel">Full name *</label>
+                                            <input id="checkout-fullName" name="fullName" type="text" placeholder="Giorgi Beridze" class="checkout-input" />
+                                            <p class="checkout-errorText" hidden></p>
+                                        </div>
+                                        <div class="checkout-formRow">
+                                            <div class="checkout-formGroup">
+                                                <label for="checkout-phone" class="checkout-formLabel">Phone *</label>
+                                                <input id="checkout-phone" name="phone" type="tel" placeholder="+995 599 00 00 00" class="checkout-input" />
+                                                <p class="checkout-errorText" hidden></p>
+                                            </div>
+                                            <div class="checkout-formGroup">
+                                                <label for="checkout-email" class="checkout-formLabel">Email *</label>
+                                                <input id="checkout-email" name="email" type="email" placeholder="giorgi@domain.ge" class="checkout-input" />
+                                                <p class="checkout-errorText" hidden></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <section class="checkout-step">
+                                    <h2 class="checkout-stepTitle">
+                                        <span class="checkout-stepNum">03</span>
+                                        <span id="step-three-title">Delivery address</span>
+                                    </h2>
+
+                                    <div class="checkout-fields" id="delivery-fields">
+                                        <div class="checkout-formRow3">
+                                            <div class="checkout-formGroup checkout-span2">
+                                                <label for="checkout-address" class="checkout-formLabel">Street &amp; number *</label>
+                                                <input id="checkout-address" name="address" type="text" placeholder="24 Barnovi St" class="checkout-input" />
+                                                <p class="checkout-errorText" hidden></p>
+                                            </div>
+                                            <div class="checkout-formGroup">
+                                                <label for="checkout-apt" class="checkout-formLabel">Apt / floor</label>
+                                                <input id="checkout-apt" name="apt" type="text" placeholder="Apt 14" class="checkout-input" />
+                                                <p class="checkout-errorText" hidden></p>
+                                            </div>
+                                        </div>
+                                        <div class="checkout-formGroup">
+                                            <label for="checkout-instructions" class="checkout-formLabel">Notes for the courier</label>
+                                            <input id="checkout-instructions" name="instructions" type="text" placeholder="Gate code, floor, landmarks…" class="checkout-input" />
+                                            <p class="checkout-errorText" hidden></p>
+                                        </div>
+                                    </div>
+
+                                    <div class="checkout-pickupList" id="pickup-list" hidden></div>
+                                </section>
+
+                                <section class="checkout-step">
+                                    <h2 class="checkout-stepTitle">
+                                        <span class="checkout-stepNum">04</span>
+                                        Payment
+                                    </h2>
+                                    <ul class="checkout-infoList">
+                                        <li>
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <rect width="20" height="12" x="2" y="6" rx="2" />
+                                                <circle cx="12" cy="12" r="2" />
+                                                <path d="M6 12h.01M18 12h.01" />
+                                            </svg>
+                                            <span>
+                                                <strong>Cash or card on arrival</strong>
+                                                Pay cash, or by card on our couriers’ and counters’ POS terminals.
+                                            </span>
+                                        </li>
+                                        <li>
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <rect width="20" height="14" x="2" y="5" rx="2" />
+                                                <line x1="2" x2="22" y1="10" y2="10" />
+                                            </svg>
+                                            <span>
+                                                <strong>Online Visa / Mastercard</strong>
+                                                18% VAT is included in all prices.
+                                            </span>
+                                        </li>
+                                        <li>
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                                                <path d="m9 12 2 2 4-4" />
+                                            </svg>
+                                            <span>
+                                                <strong>Plancha guarantee</strong>
+                                                Not made the way you asked? We recook it or refund you in full.
+                                            </span>
+                                        </li>
+                                    </ul>
+                                    <p class="checkout-sandbox">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M10 2v7.5a2 2 0 0 1-.2.9L4.7 20.5a1 1 0 0 0 .9 1.5h12.8a1 1 0 0 0 .9-1.5l-5.1-10.1a2 2 0 0 1-.2-.9V2M8.5 2h7M7 16h10" />
+                                        </svg>
+                                        Test mode: no real payment is processed.
+                                    </p>
+                                </section>
+
+                                <button type="submit" class="checkout-submitBtn checkout-desktopSubmit">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect width="18" height="11" x="3" y="11" rx="2" />
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                    </svg>
+                                    <span>Place order</span>
+                                    <span class="checkout-submitTotal" data-total></span>
+                                </button>
+                            </form>
+
+                            <aside class="checkout-summaryCol">
+                                <h2 class="checkout-summaryTitle">Order summary</h2>
+                                <div data-summary></div>
+                            </aside>
+                        </div>
+
+                        <div class="checkout-mobileBar">
+                            <div class="checkout-mobileBarTotal">
+                                <span class="checkout-mobileBarLabel">Total</span>
+                                <strong data-total></strong>
+                            </div>
+                            <button type="submit" form="checkout-form" class="checkout-submitBtn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="18" height="11" x="3" y="11" rx="2" />
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                </svg>
+                                <span>Place order</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <div id="site-footer"></div>
+        </div>
+
+        <script type="module" src="../js/layout.js"></script>
+        <script type="module" src="../js/checkout.js"></script>
+    </body>
+</html>

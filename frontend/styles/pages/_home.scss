@@ -1,0 +1,820 @@
+
+@use '../abstracts' as *;
+
+.home-home {
+  background: $paper;
+  color: $ink;
+}
+
+.home-dot {
+  color: $red;
+}
+
+.home-btnRed {
+  @include btn-red;
+}
+
+.home-btnOutline {
+  @include btn-outline;
+  white-space: nowrap;
+}
+
+/* ── Hero ───────────────────────────────────────────── */
+.home-hero {
+  padding: 36px $gutter 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  @include respond-below('md') {
+    padding: 20px $mobile-pad 48px;
+    gap: 16px;
+  }
+}
+
+.home-heroMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  justify-content: space-between;
+  @include mono(12px);
+  color: $muted;
+
+  @include respond-below('md') {
+    span:not(:first-child) {
+      display: none;
+    }
+  }
+}
+
+.home-headline {
+  @include display(clamp(64px, 13.9vw, 200px));
+  line-height: 0.82;
+  margin: 0;
+
+}
+
+.home-heroGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding-top: 24px;
+  align-items: stretch;
+
+  @include respond-below('md') {
+    gap: 24px;
+    padding-top: 8px;
+  }
+}
+
+.home-heroMedia {
+  flex: 999 1 560px;
+  min-width: 0;
+  position: relative;
+  height: clamp(280px, 39vw, 560px);
+}
+
+.home-heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-sticker {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  width: 152px;
+  height: 152px;
+  border-radius: 50%;
+  background: $mustard;
+  color: $ink;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: rotate(-8deg);
+  @include display(24px, 700);
+  line-height: 1.05;
+
+  @include respond-below('md') {
+    top: 12px;
+    right: 12px;
+    width: 96px;
+    height: 96px;
+    font-size: 16px;
+  }
+}
+
+.home-heroSide {
+  flex: 1 1 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-width: 0;
+}
+
+.home-heroCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.home-lead {
+  font-size: 20px;
+  line-height: 1.5;
+
+  @include respond-below('md') {
+    font-size: 17px;
+  }
+}
+
+.home-heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  @include respond-below('sm') {
+    > * {
+      flex: 1 1 100%;
+    }
+  }
+}
+
+.home-facts {
+  margin: 0;
+}
+
+.home-fact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: $rule-strong;
+  padding: 14px 0;
+
+  dt {
+    @include mono(12px);
+    color: $muted;
+  }
+
+  dd {
+    margin: 0;
+    @include display(28px, 800);
+    line-height: 1;
+  }
+}
+
+/* ── Marquee ────────────────────────────────────────── */
+.home-marquee {
+  background: $red;
+  color: $paper;
+  padding: 20px 0;
+  overflow: hidden;
+  white-space: nowrap;
+
+  @include respond-below('md') {
+    padding: 14px 0;
+  }
+}
+
+.home-marqueeTrack {
+  display: inline-flex;
+  align-items: center;
+  gap: 36px;
+  padding-right: 36px;
+  animation: home-marquee 32s linear infinite;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+.home-marqueeWord {
+  @include display(56px);
+  line-height: 1;
+
+  @include respond-below('md') {
+    font-size: 36px;
+  }
+}
+
+.home-marqueeStar {
+  flex: none;
+  color: $mustard;
+}
+
+@keyframes home-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ── Sections ───────────────────────────────────────── */
+.home-section {
+  padding: clamp(64px, 8.3vw, 120px) $gutter;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+
+  @include respond-below('md') {
+    padding: 56px $mobile-pad;
+    gap: 32px;
+  }
+}
+
+.home-inkSection {
+  background: $ink;
+  color: $paper;
+  gap: 72px;
+
+  @include respond-below('md') {
+    gap: 40px;
+  }
+}
+
+.home-sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  @include respond-below('md') {
+    gap: 20px;
+    align-items: flex-start;
+  }
+}
+
+.home-sectionTitleWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.home-kicker {
+  @include mono(12px);
+  color: $red;
+}
+
+.home-kickerMustard {
+  color: $mustard;
+}
+
+.home-sectionTitle {
+  @include display(clamp(52px, 8.3vw, 120px));
+  margin: 0;
+
+}
+
+.home-asideText {
+  font-size: 16px;
+  line-height: 1.5;
+  color: $muted;
+}
+
+.home-asideLarge {
+  width: 440px;
+  max-width: 100%;
+  font-size: 20px;
+  color: $muted-on-ink;
+
+  @include respond-below('md') {
+    font-size: 17px;
+  }
+}
+
+.home-textLink {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  border-bottom: 2px solid currentColor;
+  padding-bottom: 6px;
+  @include display(22px, 700);
+  line-height: 1;
+  color: $ink;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: $red;
+  }
+}
+
+/* Kitchen standards */
+.home-kitchenGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 72px;
+  align-items: flex-start;
+
+  @include respond-below('md') {
+    gap: 32px;
+  }
+}
+
+.home-kitchenImage {
+  flex: 1 1 420px;
+  min-width: 0;
+  max-width: 600px;
+  height: clamp(320px, 48vw, 700px);
+  object-fit: cover;
+  display: block;
+}
+
+.home-standards {
+  flex: 999 1 480px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1.5px solid $rule-on-ink;
+}
+
+.home-standard {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  padding: 36px 0;
+  border-top: 1.5px solid $rule-on-ink;
+
+  @include respond-below('md') {
+    gap: 16px;
+    padding: 24px 0;
+    flex-wrap: wrap;
+  }
+}
+
+.home-standardNum {
+  @include mono(12px);
+  color: #E0563F;
+  width: 40px;
+  flex: none;
+
+  @include respond-below('md') {
+    width: 24px;
+  }
+}
+
+.home-standardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+
+  p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: $muted-on-ink;
+  }
+}
+
+.home-standardTitle {
+  @include display(48px);
+  margin: 0;
+
+  @include respond-below('md') {
+    font-size: 36px;
+  }
+}
+
+.home-standardKey {
+  @include mono(16px);
+  letter-spacing: 0;
+  color: $mustard;
+  white-space: nowrap;
+
+  @include respond-below('md') {
+    padding-left: 40px;
+    font-size: 14px;
+  }
+}
+
+/* Locations list */
+.home-locationList {
+  border-bottom: $rule-strong;
+}
+
+.home-locationRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  align-items: center;
+  padding: 28px 0;
+  border-top: $rule-strong;
+
+  @include respond-below('md') {
+    gap: 16px;
+    padding: 24px 0;
+  }
+}
+
+.home-locationImage {
+  width: 240px;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+
+  @include respond-below('md') {
+    width: 100%;
+    height: 180px;
+  }
+}
+
+.home-locationName {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+
+  h3 {
+    @include display(72px);
+    margin: 0;
+
+    @include respond-below('md') {
+      font-size: 52px;
+    }
+  }
+
+  a {
+    color: $ink;
+
+    &:hover {
+      color: $red;
+    }
+  }
+
+  @include respond-below('lg') {
+    width: auto;
+  }
+}
+
+.home-flagTag {
+  background: $mustard;
+  padding: 4px 8px;
+  @include mono(12px);
+}
+
+.home-locationAddr {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.home-addr {
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.home-note {
+  font-size: 14px;
+  color: $muted;
+}
+
+.home-locationHours {
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  @include mono(12px);
+  color: $muted;
+}
+
+.home-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-statusOpen {
+  color: $open-green;
+}
+
+.home-statusClosed {
+  color: $red;
+}
+
+.home-statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+/* Quote */
+.home-quoteSection {
+  background: $paper-deep;
+  padding: clamp(72px, 8.9vw, 128px) $gutter;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  align-items: center;
+  text-align: center;
+}
+
+.home-quote {
+  margin: 0;
+  max-width: 1100px;
+  font-family: $font-quote;
+  font-style: italic;
+  font-size: clamp(30px, 4.7vw, 68px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.home-quoteMeta {
+  @include mono(12px);
+  color: $muted;
+}
+
+/* ══════════════════════════════════════════════════════
+   Phone app home (canvas App-Home). Desktop page hides
+   below 768px and this block shows instead.
+   ══════════════════════════════════════════════════════ */
+.home-appHome {
+  display: none;
+}
+
+@include respond-below('md') {
+  .home-desktopHome {
+    display: none;
+  }
+
+  .home-appHome {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 0 28px;
+  }
+}
+
+.home-appModes {
+  margin: 0 $mobile-pad 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: $rule-strong;
+}
+
+.home-appMode {
+  @include button-reset;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  color: $ink;
+}
+
+.home-appModeOn {
+  background: $ink;
+  color: $paper;
+}
+
+.home-appModeLabel {
+  @include display(18px, 700);
+  line-height: 1;
+}
+
+.home-appModeEta {
+  @include mono(11px);
+  opacity: 0.85;
+}
+
+.home-appPromo {
+  @include button-reset;
+  display: block;
+  margin: 0 $mobile-pad 24px;
+  border: $rule-strong;
+  color: $ink;
+  text-align: left;
+}
+
+.home-appPromoMedia {
+  display: block;
+  position: relative;
+  height: 210px;
+  border-bottom: $rule-strong;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.home-appSticker {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: $mustard;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: rotate(-8deg);
+  padding: 8px;
+  @include display(15px, 700);
+  line-height: 1.05;
+}
+
+.home-appPromoBody {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.home-appPromoText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.home-appPromoTitle {
+  @include display(34px);
+}
+
+.home-appPromoSub {
+  font-size: 13px;
+  color: $muted;
+}
+
+.home-appPromoArrow {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $red;
+  color: $paper;
+}
+
+.home-appChips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 0 $mobile-pad 28px;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.home-appChip {
+  flex: none;
+  padding: 12px 16px;
+  border: $rule-strong;
+  white-space: nowrap;
+  @include display(17px, 700);
+  line-height: 1;
+  color: $ink;
+}
+
+.home-appRowHead {
+  padding: 0 $mobile-pad 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.home-appH2 {
+  @include display(30px);
+  margin: 0;
+}
+
+.home-appSeeAll {
+  @include mono(11px);
+  border-bottom: 1px solid $ink;
+  padding: 6px 0 2px;
+  color: $ink;
+}
+
+.home-appPopular {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 0 $mobile-pad 28px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.home-appTile {
+  flex: none;
+  width: 210px;
+  border: $rule-strong;
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+}
+
+.home-appTileImg {
+  @include button-reset;
+  display: block;
+  height: 140px;
+  border-bottom: $rule-strong;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.home-appTileBody {
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.home-appTileText {
+  @include button-reset;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  color: $ink;
+}
+
+.home-appTileName {
+  @include display(20px, 800);
+  line-height: 1;
+}
+
+.home-appTilePrice {
+  @include mono(13px);
+  letter-spacing: 0;
+}
+
+.home-appPlus {
+  @include button-reset;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $ink;
+  color: $paper;
+  font-size: 22px;
+  line-height: 1;
+
+  &:active {
+    background: $red;
+  }
+}
+
+.home-appKitchens {
+  padding: 0 $mobile-pad;
+
+  .home-appH2 {
+    padding-bottom: 8px;
+  }
+}
+
+.home-appKitchen {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: $rule-soft;
+  color: $ink;
+}
+
+.home-appKitchenText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.home-appKitchenName {
+  @include display(24px, 800);
+  line-height: 1;
+}
+
+.home-appKitchenAddr {
+  font-size: 13px;
+  color: $muted;
+}
+
+.home-appKitchen .home-status {
+  @include mono(11px);
+  flex: none;
+}

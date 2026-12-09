@@ -1,0 +1,60 @@
+// Open / close animations for the overlays (navigation drawer, cart, product modal,
+// phone sort sheet). js/lib/overlay.js removes the "hidden" attribute, then adds
+// "is-open" on the next frame so these transitions can run both ways.
+@use '../abstracts' as *;
+
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+// Backdrops fade
+.drawer-backdrop,
+.cart-backdrop,
+.modal-backdrop {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+// Panels slide up from the bottom on phones…
+.drawer-drawer,
+.cart-drawer,
+.modal-dialog {
+  transform: translateY(100%);
+  transition: transform 0.34s $ease-out;
+}
+
+// …and in from the right (drawers) or up a little (modal) on larger screens
+@include respond-to('md') {
+  .drawer-drawer,
+  .cart-drawer {
+    transform: translateX(100%);
+  }
+
+  .modal-dialog {
+    transform: translateY(24px);
+    opacity: 0;
+    transition: transform 0.3s $ease-out, opacity 0.2s ease;
+  }
+}
+
+.is-open {
+  .drawer-backdrop,
+  .cart-backdrop,
+  .modal-backdrop {
+    opacity: 1;
+  }
+
+  .drawer-drawer,
+  .cart-drawer,
+  .modal-dialog {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@include reduced-motion {
+  .drawer-drawer,
+  .cart-drawer,
+  .modal-dialog {
+    transform: none !important;
+    transition: opacity 0.15s linear;
+  }
+}

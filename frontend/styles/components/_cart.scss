@@ -1,0 +1,647 @@
+// Converted from the BUN & PATTY reference design (CartDrawer.module.scss).
+// Class names are prefixed with "cart-" so they never clash with other pages.
+@use '../abstracts' as *;
+
+$radius: 16px;
+$hairline: rgba($color-text, 0.1);
+$green: #2E7A44;
+$red: #C8321D;
+
+// =============================================================================
+// Shell — phones: bottom sheet · tablet/desktop: right-hand panel
+// =============================================================================
+.cart-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: $z-drawer;
+  background-color: rgba(5, 10, 11, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.cart-drawer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: $z-drawer + 1;
+  height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: $color-bg;
+  color: $color-text;
+  font-family: $font-sans;
+  border-top: 1px solid $color-border-strong;
+  border-radius: 0;
+  box-shadow: 0 -20px 50px rgba(23, 18, 15, 0.21);
+  overflow: hidden;
+  outline: none;
+
+  @include respond-to('md') {
+    top: 0;
+    left: auto;
+    height: 100dvh;
+    width: 100%;
+    max-width: 440px;
+    border-top: none;
+    border-left: 1px solid $color-border-strong;
+    border-radius: 0;
+    box-shadow: -20px 0 50px rgba(23, 18, 15, 0.17);
+  }
+}
+
+// =============================================================================
+// Header
+// =============================================================================
+.cart-header {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  padding: $space-2 $space-4 $space-4;
+  border-bottom: 1px solid $hairline;
+  touch-action: pan-x; // the vertical drag is ours (swipe to close)
+
+  @include respond-to('md') {
+    padding: $space-5 $space-6 $space-4;
+    touch-action: auto;
+  }
+}
+
+.cart-dragHandle {
+  align-self: center;
+  width: 40px;
+  height: 4px;
+  border-radius: 0;
+  background-color: rgba(23, 18, 15, 0.25);
+  margin-bottom: $space-1;
+
+  @include respond-to('md') {
+    display: none;
+  }
+}
+
+.cart-headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+}
+
+.cart-heading {
+  margin: 0;
+  font-family: $font-serif;
+  text-transform: uppercase;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.cart-subheading {
+  margin: 2px 0 0;
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  color: $color-text-muted;
+}
+
+.cart-closeButton {
+  @include button-reset;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(23, 18, 15, 0.06);
+  border: 1px solid $hairline;
+  color: $color-text;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: rgba(23, 18, 15, 0.12);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+}
+
+// Delivery / pickup segmented control
+.cart-segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 0;
+  background: $color-bg-alt;
+  border: 1px solid $hairline;
+}
+
+.cart-segment {
+  @include button-reset;
+  position: relative;
+  isolation: isolate;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: $color-text-muted;
+  transition: color 0.2s ease;
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 1px;
+  }
+}
+
+.cart-segmentActive {
+  color: $color-on-accent;
+
+  .cart-segmentTime {
+    color: rgba($color-on-accent, 0.7);
+  }
+}
+
+.cart-segmentPill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: $color-accent;
+}
+
+.cart-segmentTime {
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: $color-text-subtle;
+}
+
+// Free-delivery progress
+.cart-freeBar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cart-freeText {
+  margin: 0;
+  font-size: 0.8rem;
+  color: $color-text-muted;
+
+  strong {
+    color: $color-text;
+    font-weight: 600;
+  }
+}
+
+.cart-freeDone {
+  color: $green !important;
+}
+
+.cart-freeTrack {
+  height: 4px;
+  border-radius: 0;
+  background: rgba(23, 18, 15, 0.08);
+  overflow: hidden;
+}
+
+.cart-freeFill {
+  height: 100%;
+  border-radius: inherit;
+  background: $color-accent;
+  transform-origin: left center;
+}
+
+.cart-freeFillDone {
+  background: $green;
+}
+
+// =============================================================================
+// Items
+// =============================================================================
+.cart-itemList {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: $space-3 $space-4;
+
+  @include respond-to('md') {
+    padding: $space-4 $space-6;
+  }
+}
+
+.cart-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.cart-itemRow {
+  display: flex;
+  gap: $space-3;
+  padding: $space-3;
+  border-radius: 0;
+  background: $color-bg-alt;
+  border: 1px solid $hairline;
+}
+
+.cart-thumb {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border-radius: 0;
+  object-fit: cover;
+  background: $color-bg-dark;
+}
+
+.cart-itemBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cart-itemTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $space-2;
+}
+
+.cart-itemName {
+  margin: 0;
+  min-width: 0;
+  font-family: $font-serif;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.cart-itemTotalPrice {
+  font-family: $font-mono;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: $color-accent;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-itemActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-2;
+  margin-top: 2px;
+}
+
+.cart-qtyControl {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 0;
+  background: $paper;
+  border: 1px solid $hairline;
+}
+
+.cart-qtyButton {
+  @include button-reset;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-text;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background: rgba(23, 18, 15, 0.08);
+    color: $color-accent;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 1px;
+  }
+}
+
+.cart-qtyRemove {
+  color: $red;
+
+  &:hover {
+    color: $red;
+    background: rgba($red, 0.12);
+  }
+}
+
+.cart-qtyDisplay {
+  min-width: 22px;
+  text-align: center;
+  font-family: $font-mono;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+// Empty
+.cart-emptyState {
+  height: 100%;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  padding: $space-8 $space-4;
+  text-align: center;
+}
+
+.cart-emptyIcon {
+  width: 60px;
+  height: 60px;
+  border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: $space-2;
+  background: $color-accent-light;
+  color: $color-accent;
+}
+
+.cart-emptyTitle {
+  margin: 0;
+  font-family: $font-serif;
+  text-transform: uppercase;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.cart-emptyDesc {
+  margin: 0 0 $space-3;
+  max-width: 20rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: $color-text-muted;
+}
+
+.cart-browseButton {
+  @include button-reset;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  min-height: 48px;
+  padding: 0 $space-6;
+  border-radius: 0;
+  background: $color-accent;
+  color: $color-on-accent;
+  font-family: $font-mono;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background: $color-tomato-hover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-text;
+    outline-offset: 2px;
+  }
+}
+
+// =============================================================================
+// Footer
+// =============================================================================
+.cart-footer {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  padding-bottom: calc(#{$space-3} + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid $hairline;
+  background: $paper;
+
+  @include respond-to('md') {
+    padding: $space-4 $space-6 $space-5;
+  }
+}
+
+.cart-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+
+.cart-breakdownRow {
+  display: flex;
+  justify-content: space-between;
+  gap: $space-3;
+  font-size: 0.85rem;
+  color: $color-text-muted;
+
+  dt,
+  dd {
+    margin: 0;
+  }
+
+  dd {
+    font-family: $font-mono;
+    font-variant-numeric: tabular-nums;
+    color: $color-text;
+  }
+}
+
+.cart-freeValue {
+  color: $green !important;
+}
+
+.cart-checkoutButton {
+  @include button-reset;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  min-height: 56px;
+  padding: 0 $space-5;
+  border-radius: 0;
+  background: $color-accent;
+  color: $color-on-accent;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+
+  &:hover {
+    background: $color-tomato-hover;
+  }
+
+  &:active {
+    transform: scale(0.99);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-text;
+    outline-offset: 2px;
+  }
+}
+
+.cart-checkoutLabel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: $font-mono;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+
+}
+
+.cart-checkoutSub {
+  font-family: $font-sans;
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  opacity: 0.7;
+}
+
+.cart-checkoutTotal {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  font-family: $font-mono;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+// =============================================================================
+// Redesign layer (canvas "Cart — drawer open")
+// =============================================================================
+.cart-backdrop {
+  background: rgba($ink, 0.6);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.cart-drawer {
+  background: $paper;
+
+  @include respond-to('md') {
+    width: 500px;
+    max-width: 100%;
+    border-left: $rule-strong;
+    box-shadow: none;
+  }
+}
+
+.cart-header {
+  border-bottom: $rule-strong;
+}
+
+.cart-heading {
+  @include display(48px);
+  line-height: 0.9;
+}
+
+.cart-subheading {
+  @include mono(12px);
+  color: $muted;
+}
+
+.cart-closeButton {
+  width: 44px;
+  height: 44px;
+  border-radius: 0;
+  border: $rule-strong;
+  background: transparent;
+  color: $ink;
+
+  &:hover {
+    background: $ink;
+    color: $paper;
+  }
+}
+
+.cart-segmented {
+  border: $rule-strong;
+  background: transparent;
+  padding: 0;
+}
+
+.cart-segmentPill {
+  inset: 0;
+  background: $ink;
+}
+
+.cart-segment {
+  @include display(18px, 700);
+}
+
+.cart-segmentActive {
+  color: $paper;
+}
+
+.cart-freeTrack {
+  background: $rule;
+  height: 4px;
+}
+
+.cart-itemRow {
+  background: transparent;
+  border: 0;
+  border-bottom: $rule-soft;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.cart-itemName {
+  @include display(22px, 800);
+  line-height: 1;
+}
+
+.cart-itemTotalPrice {
+  @include mono(14px);
+  letter-spacing: 0;
+  color: $ink;
+}
+
+.cart-qtyControl {
+  border: $rule-strong;
+  background: transparent;
+}
+
+.cart-qtyButton {
+  border-radius: 0;
+  background: transparent;
+  color: $ink;
+
+  &:hover {
+    background: $paper-deep;
+  }
+}
+
+.cart-footer {
+  border-top: $rule-strong;
+}
+
+.cart-checkoutButton {
+  border-radius: 0;
+}
