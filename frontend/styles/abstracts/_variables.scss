@@ -1,0 +1,115 @@
+// ───────────────────────────────────────────────────────────────
+// BUN & PATTY — brand tokens (redesign, Nov 2026)
+// Warm paper + ink, one tomato red, square corners, 1.5px ink rules.
+// Source of truth: the "Bun & Patty — Website Redesign" canvas (Foundations board).
+// ───────────────────────────────────────────────────────────────
+
+// Core palette
+$paper: #F2EBDF;
+$paper-deep: #E7DCCB;
+$ink: #17120F;
+$muted: #6F635A;
+$muted-on-ink: #A79A8F;
+$rule: #CFC3B1;
+$rule-on-ink: #3A302A;
+$red: #C8321D;
+$red-deep: #A22612;
+$logo-orange: #E8601C;
+$mustard: #E9A823;
+$open-green: #2E7A44;
+
+// Semantic aliases (names kept from the previous system so every module re-skins)
+$color-bg: $paper;
+$color-bg-alt: $paper-deep;
+$color-bg-dark: $ink;          // solid ink surfaces and backdrop overlays
+$color-on-accent: $paper;      // text sitting on red / ink fills
+
+$color-text: $ink;
+$color-text-light: $paper;
+$color-text-muted: $muted;
+$color-text-subtle: #8A7D72;
+
+$color-accent: $red;
+$color-accent-light: rgba($red, 0.1);
+$color-sage: $muted;
+$color-sage-light: rgba($ink, 0.06);
+$color-butter: $mustard;
+$color-butter-light: rgba($mustard, 0.18);
+
+$color-tomato: $red;
+$color-tomato-hover: $red-deep;
+$color-success: $open-green;
+
+$color-border: $rule;
+$color-border-dark: $rule;
+$color-border-strong: $ink;
+
+$color-menu-bg: $paper;
+$color-menu-surface: $paper-deep;
+$color-menu-text: $ink;
+$color-menu-muted: $muted;
+$color-menu-border: $rule;
+$color-menu-accent: $red;
+$color-menu-accent-hover: $red-deep;
+
+// Rules
+$rule-strong: 1.5px solid $ink;
+$rule-soft: 1px solid $rule;
+
+// Typography
+// Display: Fira Sans Extra Condensed (uppercase, 800–900). Georgian falls back to FiraGO.
+$font-display: 'Fira Sans Extra Condensed', 'FiraGO', 'Noto Sans Georgian', sans-serif;
+$font-serif: $font-display; // legacy name: every heading in the modules uses it
+$font-sans: 'Fira Sans', 'FiraGO', 'Noto Sans Georgian', sans-serif;
+$font-fira: $font-sans;
+$font-mono: 'JetBrains Mono', 'FiraGO', 'Noto Sans Georgian', monospace;
+$font-quote: 'Instrument Serif', Georgia, serif;
+
+// Spacing scale
+$space-1: 0.25rem;   // 4px
+$space-2: 0.5rem;    // 8px
+$space-3: 0.75rem;   // 12px
+$space-4: 1rem;      // 16px
+$space-5: 1.25rem;   // 20px
+$space-6: 1.5rem;    // 24px
+$space-8: 2rem;      // 32px
+$space-10: 2.5rem;   // 40px
+$space-12: 3rem;     // 48px
+$space-16: 4rem;     // 64px
+$space-20: 5rem;     // 80px
+$space-24: 6rem;     // 96px
+$space-32: 8rem;     // 128px
+
+// Page gutter used by the redesign: 16px on phones → 48px on wide screens
+$gutter: clamp(16px, 3.4vw, 48px);
+
+// Breakpoints
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+// Z-Indices
+$z-negative: -1;
+$z-base: 0;
+$z-page: 1;
+$z-category: 90;
+$z-header: 100;
+$z-drawer: 300;
+$z-menu: 300;
+$z-modal: 400;
+$z-toast: 500;
+
+// Mobile foundations (< 768px) — square corners everywhere
+$mobile-pad: 20px;
+$mobile-section-spacing: 48px;
+$mobile-title: 40px;
+$mobile-section-title: 28px;
+$mobile-body: 16px;
+$mobile-small: 14px;
+$mobile-control-min-height: 48px;
+$mobile-radius: 0;
+$mobile-header-height: 60px;
+
+// Container
+$max-width-site: 1440px;

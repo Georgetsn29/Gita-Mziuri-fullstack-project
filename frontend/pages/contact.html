@@ -1,36 +1,160 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../styles/style.css">
-    <title>BUN & PATTY | CONTACT</title>
-</head>
-<body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#F2EBDF" />
+        <title>Contact | BUN &amp; PATTY</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@700;800;900&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;700&text=%E2%82%BE&display=swap" />
+        <link rel="stylesheet" href="../styles/style.css" />
+    </head>
+    <body data-page="contact">
+        <div class="page-pageWrapper">
+            <div id="site-header"></div>
 
-    <header id="header"></header>
+            <main id="main-content" class="page-mainContent">
+                <div class="contact-contact">
+                    <section class="contact-hero">
+                        <div class="contact-heroText">
+                            <span class="contact-kicker">Contact · We reply within a day</span>
+                            <h1 class="contact-title">
+                                Say hello<span class="contact-dot">.</span>
+                            </h1>
+                        </div>
+                        <p class="contact-lead">For an order in progress, call the kitchen directly — it’s faster than email. For everything else, write to us.</p>
+                    </section>
 
-    <section class="hero">
-        <p class="hero_subtitle">Contact · We reply within a day</p>
-        <div class="hero-content_wrapper">
-            <p class="hero-content_title">say hello<span>.</span></p>
-            <p class="hero-content_desc">For an order in progress, call the kitchen <br> directly — it's faster than email. For everything <br> else, write to us.</p>
+                    <div class="contact-body">
+                        <div class="contact-left">
+                            <div class="contact-channels">
+                                <a href="tel:+995322550194" class="contact-channel">
+                                    <span class="contact-channelMeta">
+                                        <span class="contact-channelLabel contact-channelLabelRed">Call the kitchen</span>
+                                        <span class="contact-channelSub">Orders in progress · fastest</span>
+                                    </span>
+                                    <span class="contact-channelValue">+995 32 255 0194</span>
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" />
+                                    </svg>
+                                </a>
+                                <a href="mailto:hello@bunandpatty.ge" class="contact-channel">
+                                    <span class="contact-channelMeta">
+                                        <span class="contact-channelLabel">General</span>
+                                        <span class="contact-channelSub">Feedback, questions, allergies</span>
+                                    </span>
+                                    <span class="contact-channelValue">hello@bunandpatty.ge</span>
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" />
+                                    </svg>
+                                </a>
+                                <a href="mailto:events@bunandpatty.ge" class="contact-channel">
+                                    <span class="contact-channelMeta">
+                                        <span class="contact-channelLabel">Events &amp; catering</span>
+                                        <span class="contact-channelSub">Buyouts, office lunches, parties</span>
+                                    </span>
+                                    <span class="contact-channelValue">events@bunandpatty.ge</span>
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" />
+                                    </svg>
+                                </a>
+                                <a href="mailto:press@bunandpatty.ge" class="contact-channel">
+                                    <span class="contact-channelMeta">
+                                        <span class="contact-channelLabel">Press</span>
+                                        <span class="contact-channelSub">Interviews and images</span>
+                                    </span>
+                                    <span class="contact-channelValue">press@bunandpatty.ge</span>
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" />
+                                    </svg>
+                                </a>
+                            </div>
+
+                            <div class="contact-hours">
+                                <h2 class="contact-hoursTitle">Kitchen hours</h2>
+                                <table class="contact-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Kitchen</th>
+                                            <th>Mon–Thu</th>
+                                            <th>Fri–Sun</th>
+                                            <th aria-label="Status"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="contact-hours"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="contact-formPanel">
+                            <form class="contact-form" id="contact-form" novalidate>
+                                <div class="contact-formHead">
+                                    <h2 class="contact-formTitle">Send us a note</h2>
+                                    <p class="contact-muted">Read daily by our kitchen and floor managers.</p>
+                                </div>
+                                <div class="contact-row">
+                                    <label class="contact-field">
+                                        <span class="contact-label">Full name</span>
+                                        <input type="text" name="name" placeholder="Giorgi Beridze" class="contact-input" />
+                                        <span class="contact-error" hidden></span>
+                                    </label>
+                                    <label class="contact-field">
+                                        <span class="contact-label">Email</span>
+                                        <input type="email" name="email" placeholder="giorgi@domain.ge" class="contact-input" />
+                                        <span class="contact-error" hidden></span>
+                                    </label>
+                                </div>
+                                <label class="contact-field">
+                                    <span class="contact-label">Phone (optional)</span>
+                                    <input type="tel" name="phone" placeholder="+995 599 00 00 00" class="contact-input" />
+                                    <span class="contact-error" hidden></span>
+                                </label>
+                                <label class="contact-field">
+                                    <span class="contact-label">Subject</span>
+                                    <select name="topic" class="contact-input">
+                                        <option>General question</option>
+                                        <option>Events &amp; catering</option>
+                                        <option>Dietary &amp; sourcing</option>
+                                        <option>Press</option>
+                                    </select>
+                                </label>
+                                <label class="contact-field">
+                                    <span class="contact-label">Message</span>
+                                    <textarea name="message" rows="6" placeholder="Party size, date, any dietary notes…" class="contact-input contact-textarea"></textarea>
+                                    <span class="contact-error" hidden></span>
+                                </label>
+                                <button type="submit" class="contact-submit">
+                                    <span>Send message</span>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" />
+                                    </svg>
+                                </button>
+                            </form>
+
+                            <div class="contact-sent" id="contact-sent" hidden>
+                                <span class="contact-sentLabel">Message sent</span>
+                                <h2 class="contact-formTitle">
+                                    Thanks — we’ll
+                                    <br />
+                                    be in touch<span class="contact-dot">.</span>
+                                </h2>
+                                <p class="contact-muted">A manager reads every note. Expect a reply within one working day.</p>
+                                <button type="button" id="contact-again" class="contact-btnOutline">Send another</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <div id="site-footer"></div>
         </div>
-    </section>
 
-    <section class="contact">
-        <div class="contact_left">
-            <div class="kitchen-hours"></div>
-        </div>
-        <div class="contact_right"></div>
-    </section>
-
-
-    <footer id="footer"></footer>
-
-    <script type="module" src="../js/nav.js"></script>
-    <script src="../js/contact.js"></script>
-    <script src="../js/footer.js"></script>
-    
-</body>
+        <script type="module" src="../js/layout.js"></script>
+        <script type="module" src="../js/contact.js"></script>
+    </body>
 </html>

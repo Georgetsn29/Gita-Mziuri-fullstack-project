@@ -1,51 +1,284 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles/style.css">
-    <title>BUN & PATTY</title>
-</head>
-<body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#F2EBDF" />
+        <title>BUN &amp; PATTY | Smash Burgers in Tbilisi</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@700;800;900&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;700&text=%E2%82%BE&display=swap" />
+        <link rel="stylesheet" href="styles/style.css" />
+    </head>
+    <body data-page="home">
+        <div class="page-pageWrapper">
+            <div id="site-header"></div>
 
-    <header id="header"></header>
+            <main id="main-content" class="page-mainContent">
+                <div class="home-home">
+                    <div class="home-appHome">
+                        <div class="home-appModes" id="home-modes"></div>
 
-    <section class="hero">
-        <div class="hero-subtitle-container">
-            <p>smash burgers - Tbilisi, Georgia</p>
-            <p>Vera · Vake</p>
-            <p>open daily from 11:30</p>
-        </div>
+                        <a href="pages/menu.html" class="home-appPromo">
+                            <span class="home-appPromoMedia">
+                                <img src="assets/images/hero-burger-table.jpg" alt="" />
+                                <span class="home-appSticker">
+                                    28-day
+                                    <br />
+                                    dry-aged
+                                </span>
+                            </span>
+                            <span class="home-appPromoBody">
+                                <span class="home-appPromoText">
+                                    <span class="home-appPromoTitle">
+                                        Smashed thin<span class="home-dot">.</span>
+                                    </span>
+                                    <span class="home-appPromoSub">Try the Classic Double Cheeseburger — 22.90 ₾</span>
+                                </span>
+                                <span class="home-appPromoArrow">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" />
+                                    </svg>
+                                </span>
+                            </span>
+                        </a>
 
-        <p class="hero__title">smashed thin<span>.</span><br>served loud<span>.</span></p>
+                        <div class="home-appChips">
+                            <a href="pages/menu.html#section-burgers" class="home-appChip">Burgers</a>
+                            <a href="pages/menu.html#section-side-dishes" class="home-appChip">Side Dishes</a>
+                            <a href="pages/menu.html#section-sauces" class="home-appChip">Sauces</a>
+                            <a href="pages/menu.html#section-desserts" class="home-appChip">Desserts</a>
+                            <a href="pages/menu.html#section-drinks" class="home-appChip">Drinks</a>
+                        </div>
 
-        <div class="hero-content">
-            <div class="hero-content__img">
-                <img src="./assets/home-hero.jpg" alt="">
-            </div>
-            <div class="hero-content__right">
-                <div class="hero-content__right__about">
-                    <p class="hero-content__right__about__desc">Two patties of dry-aged chuck, smashed paper-thin on a 260°C plancha until the edges go lacy and dark — then stacked into potato-milk brioche we bake every morning.</p>
-                    <div class="hero-content__right__about__btn-wrapper">
-                        <a href="./pages/menu.html" class="right-about-btn">order for pickup <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></a>
-                        <a href="./pages/menu.html" class="right-about-btn"> see the menu</a>
+                        <div class="home-appRowHead">
+                            <h2 class="home-appH2">Popular now</h2>
+                            <a href="pages/menu.html" class="home-appSeeAll">See all</a>
+                        </div>
+                        <div class="home-appPopular" id="home-popular"></div>
+
+                        <div class="home-appKitchens">
+                            <h2 class="home-appH2">Kitchens near you</h2>
+                            <div id="home-app-kitchens"></div>
+                        </div>
+                    </div>
+
+                    <div class="home-desktopHome">
+                        <section class="home-hero">
+                            <div class="home-heroMeta">
+                                <span>Smash burgers — Tbilisi, Georgia</span>
+                                <span>Vera · Vake · Sololaki · Nutsubidze</span>
+                                <span>Open daily from 11:30</span>
+                            </div>
+
+                            <h1 class="home-headline">
+                                Smashed thin<span class="home-dot">.</span>
+                                <br />
+                                Served loud<span class="home-dot">.</span>
+                            </h1>
+
+                            <div class="home-heroGrid">
+                                <div class="home-heroMedia">
+                                    <img src="assets/images/hero-burger-table.jpg" alt="Double smash cheeseburger with fries on a wooden table" class="home-heroImage" />
+                                    <span class="home-sticker" aria-hidden="true">
+                                        28-day
+                                        <br />
+                                        dry-aged
+                                        <br />
+                                        beef
+                                    </span>
+                                </div>
+
+                                <div class="home-heroSide">
+                                    <div class="home-heroCopy">
+                                        <p class="home-lead">Two patties of dry-aged chuck, smashed paper-thin on a 260°C plancha until the edges go lacy and dark — then stacked into potato-milk brioche we bake every morning.</p>
+                                        <div class="home-heroActions">
+                                            <a href="pages/menu.html" class="home-btnRed">
+                                                Order for pickup
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                                    <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" />
+                                                </svg>
+                                            </a>
+                                            <a href="pages/menu.html" class="home-btnOutline">See the menu</a>
+                                        </div>
+                                    </div>
+
+                                    <dl class="home-facts">
+                                        <div class="home-fact">
+                                            <dt>Pickup</dt>
+                                            <dd>~20 min</dd>
+                                        </div>
+                                        <div class="home-fact">
+                                            <dt>Courier</dt>
+                                            <dd>25–40 min</dd>
+                                        </div>
+                                        <div class="home-fact">
+                                            <dt>Kitchens</dt>
+                                            <dd>4 in Tbilisi</dd>
+                                        </div>
+                                    </dl>
+                                </div>
+                            </div>
+                        </section>
+
+                        <div class="home-marquee" aria-hidden="true">
+                            <div class="home-marqueeTrack">
+                                <span class="home-marqueeWord">Smash</span>
+                                <svg class="home-marqueeStar" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.6h7.6z" fill="currentColor" />
+                                </svg>
+                                <span class="home-marqueeWord">Stack</span>
+                                <svg class="home-marqueeStar" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.6h7.6z" fill="currentColor" />
+                                </svg>
+                                <span class="home-marqueeWord">Sauce</span>
+                                <svg class="home-marqueeStar" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.6h7.6z" fill="currentColor" />
+                                </svg>
+                                <span class="home-marqueeWord">Pickup in 20 min</span>
+                                <svg class="home-marqueeStar" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.6h7.6z" fill="currentColor" />
+                                </svg>
+                                <span class="home-marqueeWord">Vera</span>
+                                <svg class="home-marqueeStar" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.6h7.6z" fill="currentColor" />
+                                </svg>
+                                <span class="home-marqueeWord">Vake</span>
+                                <svg class="home-marqueeStar" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.6h7.6z" fill="currentColor" />
+                                </svg>
+                                <span class="home-marqueeWord">Sololaki</span>
+                                <svg class="home-marqueeStar" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.6h7.6z" fill="currentColor" />
+                                </svg>
+                                <span class="home-marqueeWord">Nutsubidze</span>
+                                <svg class="home-marqueeStar" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.6h7.6z" fill="currentColor" />
+                                </svg>
+                                <span class="home-marqueeWord">Smash</span>
+                                <svg class="home-marqueeStar" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.6h7.6z" fill="currentColor" />
+                                </svg>
+                                <span class="home-marqueeWord">Stack</span>
+                                <svg class="home-marqueeStar" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.6h7.6z" fill="currentColor" />
+                                </svg>
+                                <span class="home-marqueeWord">Sauce</span>
+                                <svg class="home-marqueeStar" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.6h7.6z" fill="currentColor" />
+                                </svg>
+                                <span class="home-marqueeWord">Pickup in 20 min</span>
+                                <svg class="home-marqueeStar" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.6h7.6z" fill="currentColor" />
+                                </svg>
+                                <span class="home-marqueeWord">Vera</span>
+                                <svg class="home-marqueeStar" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.6h7.6z" fill="currentColor" />
+                                </svg>
+                                <span class="home-marqueeWord">Vake</span>
+                                <svg class="home-marqueeStar" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.6h7.6z" fill="currentColor" />
+                                </svg>
+                                <span class="home-marqueeWord">Sololaki</span>
+                                <svg class="home-marqueeStar" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.6h7.6z" fill="currentColor" />
+                                </svg>
+                                <span class="home-marqueeWord">Nutsubidze</span>
+                                <svg class="home-marqueeStar" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.6h7.6z" fill="currentColor" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <section class="home-section home-inkSection">
+                            <div class="home-sectionHead">
+                                <div class="home-sectionTitleWrap">
+                                    <span class="home-kicker home-kickerMustard">01 — The kitchen</span>
+                                    <h2 class="home-sectionTitle">
+                                        No shortcuts<span class="home-dot">.</span>
+                                        <br />
+                                        No heat lamps<span class="home-dot">.</span>
+                                    </h2>
+                                </div>
+                                <p class="home-asideText home-asideLarge">Every burger is smashed to order. Nothing sits under a lamp, nothing is pre-formed, and the sauces are cooked in our own kitchen in Vera.</p>
+                            </div>
+
+                            <div class="home-kitchenGrid">
+                                <img src="assets/images/menu/the-big-one.jpg" alt="A tall stack of smashed patties and melted cheddar" class="home-kitchenImage" loading="lazy" />
+                                <ol class="home-standards">
+                                    <li class="home-standard">
+                                        <span class="home-standardNum">01</span>
+                                        <div class="home-standardBody">
+                                            <h3 class="home-standardTitle">Beef</h3>
+                                            <p>28-day dry-aged chuck, brisket and short rib, ground fresh twice a day. Never frozen.</p>
+                                        </div>
+                                        <span class="home-standardKey">80 / 20</span>
+                                    </li>
+                                    <li class="home-standard">
+                                        <span class="home-standardNum">02</span>
+                                        <div class="home-standardBody">
+                                            <h3 class="home-standardTitle">Heat</h3>
+                                            <p>A 260°C carbon-steel plancha. One hard smash in the first fifteen seconds builds the crust.</p>
+                                        </div>
+                                        <span class="home-standardKey">260°C</span>
+                                    </li>
+                                    <li class="home-standard">
+                                        <span class="home-standardNum">03</span>
+                                        <div class="home-standardBody">
+                                            <h3 class="home-standardTitle">Bread</h3>
+                                            <p>Potato-milk brioche, cold-fermented for eighteen hours and griddled in clarified butter.</p>
+                                        </div>
+                                        <span class="home-standardKey">18 h</span>
+                                    </li>
+                                    <li class="home-standard">
+                                        <span class="home-standardNum">04</span>
+                                        <div class="home-standardBody">
+                                            <h3 class="home-standardTitle">Sauce</h3>
+                                            <p>Bacon jam, Saperavi onions and house sauce — simmered from scratch, no pre-mixes.</p>
+                                        </div>
+                                        <span class="home-standardKey">In-house</span>
+                                    </li>
+                                </ol>
+                            </div>
+                        </section>
+
+                        <section class="home-section">
+                            <div class="home-sectionHead">
+                                <div class="home-sectionTitleWrap">
+                                    <span class="home-kicker">02 — Locations</span>
+                                    <h2 class="home-sectionTitle">
+                                        Four kitchens
+                                        <br />
+                                        across Tbilisi
+                                    </h2>
+                                </div>
+                                <a href="pages/location.html" class="home-textLink">
+                                    Open the map
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" />
+                                    </svg>
+                                </a>
+                            </div>
+                            <div class="home-locationList" id="home-locations"></div>
+                        </section>
+
+                        <section class="home-quoteSection">
+                            <span class="home-kicker">What people say</span>
+                            <blockquote class="home-quote">“One of the very few modern smash joints where the side dishes receive as much kitchen discipline as the beef.”</blockquote>
+                            <span class="home-quoteMeta">Dining Notes · Winter 2026</span>
+                        </section>
                     </div>
                 </div>
-                <div class="hero-content__right__asset">
-                    <p class="hero-content__right__asset__item"><span>pickup</span> ~20 min</p>
-                    <p class="hero-content__right__asset__item"><span>pickup</span> ~20 min</p>
-                    <p class="hero-content__right__asset__item"><span>pickup</span> ~20 min</p>
-                </div>
-            </div>
+            </main>
+
+            <div id="site-footer"></div>
         </div>
 
-    </section>
-
-
-    <footer id="footer"></footer>
-
-    <script type="module" src="js/nav.js"></script>
-    <script src="js/footer.js"></script>
-    
-</body>
+        <script type="module" src="js/layout.js"></script>
+        <script type="module" src="js/home.js"></script>
+    </body>
 </html>

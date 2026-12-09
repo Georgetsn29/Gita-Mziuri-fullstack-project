@@ -1,0 +1,324 @@
+// Converted from the BUN & PATTY reference design (ContactView.module.scss).
+// Class names are prefixed with "contact-" so they never clash with other pages.
+@use '../abstracts' as *;
+
+
+.contact-contact {
+  background: $paper;
+  color: $ink;
+}
+
+.contact-kicker {
+  @include mono(12px);
+  color: $muted;
+}
+
+.contact-dot {
+  color: $red;
+}
+
+.contact-muted {
+  font-size: 14px;
+  line-height: 1.5;
+  color: $muted;
+}
+
+.contact-hero {
+  padding: 56px $gutter;
+  border-bottom: $rule-strong;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  @include respond-below('md') {
+    padding: 28px $mobile-pad 32px;
+    gap: 20px;
+  }
+}
+
+.contact-heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-title {
+  @include display(clamp(64px, 11.7vw, 168px));
+  margin: 0;
+
+}
+
+.contact-lead {
+  width: 420px;
+  max-width: 100%;
+  font-size: 20px;
+  line-height: 1.5;
+
+  @include respond-below('md') {
+    font-size: 17px;
+  }
+}
+
+.contact-body {
+  padding: 72px $gutter 120px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 64px 80px;
+  align-items: flex-start;
+
+  @include respond-below('md') {
+    padding: 32px $mobile-pad 64px;
+    gap: 48px;
+  }
+}
+
+.contact-left {
+  flex: 999 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.contact-channels {
+  border-bottom: $rule-strong;
+}
+
+.contact-channel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  padding: 28px 0;
+  border-top: $rule-strong;
+  color: $ink;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: $red;
+  }
+
+  > svg {
+    flex: none;
+  }
+
+  @include respond-below('md') {
+    padding: 20px 0;
+
+    > svg {
+      display: none;
+    }
+  }
+}
+
+.contact-channelMeta {
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact-channelLabel {
+  @include mono(12px);
+  color: $muted;
+}
+
+.contact-channelLabelRed {
+  color: $red;
+}
+
+.contact-channelSub {
+  font-size: 14px;
+  color: $muted;
+}
+
+.contact-channelValue {
+  flex: 1 1 300px;
+  min-width: 0;
+  font-family: $font-display;
+  font-weight: 900;
+  font-size: clamp(26px, 3vw, 44px);
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.contact-hours {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-hoursTitle {
+  @include display(32px, 800);
+  line-height: 1;
+  margin: 0;
+}
+
+.contact-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    @include mono(12px);
+    color: $muted;
+    font-weight: 500;
+    text-align: left;
+    padding: 0 8px 10px 0;
+    border-bottom: $rule-strong;
+  }
+
+  td {
+    @include mono(15px);
+    letter-spacing: 0;
+    padding: 14px 8px 14px 0;
+    border-bottom: $rule-soft;
+
+    @include respond-below('md') {
+      font-size: 12px;
+    }
+  }
+}
+
+.contact-kitchenCell {
+  a {
+    @include display(22px, 700);
+    color: $ink;
+
+    &:hover {
+      color: $red;
+    }
+  }
+}
+
+.contact-open {
+  color: $open-green;
+}
+
+.contact-closed {
+  color: $red;
+}
+
+.contact-formPanel {
+  flex: 1 1 400px;
+  max-width: 560px;
+  background: $paper-deep;
+  border: $rule-strong;
+  padding: 36px;
+
+  @include respond-below('md') {
+    max-width: none;
+    padding: 24px 20px;
+  }
+}
+
+.contact-form,
+.contact-sent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contact-sent {
+  align-items: flex-start;
+}
+
+.contact-sentLabel {
+  @include mono(12px);
+  color: $open-green;
+}
+
+.contact-formHead {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-formTitle {
+  @include display(48px);
+  margin: 0;
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  > * {
+    flex: 1 1 200px;
+  }
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-label {
+  @include mono(12px);
+  color: $muted;
+}
+
+.contact-input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 14px;
+  border: $rule-strong;
+  border-radius: 0;
+  background: $paper;
+  color: $ink;
+  font-size: 16px;
+
+  &::placeholder {
+    color: $color-text-subtle;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $red;
+    box-shadow: inset 0 0 0 1px $red;
+  }
+}
+
+select.input {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, $ink 50%), linear-gradient(135deg, $ink 50%, transparent 50%);
+  background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 40px;
+}
+
+.contact-textarea {
+  padding: 12px 14px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.contact-inputError {
+  border-color: $red;
+}
+
+.contact-error {
+  font-size: 13px;
+  color: $red;
+}
+
+.contact-submit {
+  @include btn-red;
+  justify-content: space-between;
+  padding: 18px 20px;
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+}
+
+.contact-btnOutline {
+  @include btn-outline;
+  font-size: 20px;
+  padding: 14px 20px;
+}

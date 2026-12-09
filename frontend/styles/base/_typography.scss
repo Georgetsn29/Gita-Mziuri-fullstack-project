@@ -1,0 +1,31 @@
+@use '../abstracts/variables' as *;
+
+// Fonts are loaded once with a <link> in every HTML page (faster than a CSS @import).
+
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family: $font-sans;
+}
+
+h1, h2, h3 {
+  font-family: $font-display;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 0.9;
+}
+
+body {
+  color: $color-text;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono {
+  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
+}

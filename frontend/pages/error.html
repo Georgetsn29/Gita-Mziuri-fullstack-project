@@ -1,41 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../styles/style.css">
-    <title>BUN & PATTY | 404</title>
-</head>
-<body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#F2EBDF" />
+        <title>Page not found | BUN &amp; PATTY</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@700;800;900&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;700&text=%E2%82%BE&display=swap" />
+        <link rel="stylesheet" href="../styles/style.css" />
+    </head>
+    <body data-page="error">
+        <div class="page-pageWrapper">
+            <div id="site-header"></div>
 
-    <header id="header"></header>
-
-    <section class="error-section">
-        <div class="error-hero">
-            <p class="error-hero__left">error 404 - page not found</p>
-            <p class="error-hero__right">bunandpatty.ge/burgers/the-big-one</p>
-        </div>
-
-        <div class="error-main">
-            <p class="error-main__left">4<span>0</span>4</p>
-            <div class="error-main__right">
-                <p class="error-main__right__title">this page got eaten<span>.</span></p>
-                <p class="error-main__right__desc">The link is broken or the page has moved. The burgers didn't go anywhere — head back home or straight to the menu.</p>
-                <div class="error-main-btn-wrapper">
-                    <a href="../index.html" class="error-main-btn-wrapper__btn error-main-btn-wrapper__left">back to home <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"></path></svg></a>
-                    <a href="./menu.html" class="error-main-btn-wrapper__btn error-main-btn-wrapper__right">see the menu</a>
+            <main id="main-content" class="page-mainContent">
+                <div class="notfound-notFound">
+                    <div style="display: flex; flex-direction: column; gap: 8px">
+                        <span class="notfound-kicker">Error 404</span>
+                        <h1 class="notfound-title">Page Not Found</h1>
+                        <p class="notfound-subtext">The page you are looking for does not exist or has been moved.</p>
+                    </div>
+                    <div class="notfound-actionRow">
+                        <a href="../index.html" class="notfound-primaryBtn">Return to Home</a>
+                        <a href="menu.html" class="notfound-secondaryBtn">Menu</a>
+                    </div>
                 </div>
-            </div>
+            </main>
+
+            <div id="site-footer"></div>
         </div>
 
-        <div class="error-links"></div>
-    </section>
-
-    <footer id="footer"></footer>
-
-    <script type="module" src="../js/nav.js"></script>
-    <script src="../js/error.js"></script>
-    <script src="../js/footer.js"></script>
-    
-</body>
+        <script type="module" src="../js/layout.js"></script>
+    </body>
 </html>

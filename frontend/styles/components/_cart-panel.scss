@@ -1,0 +1,131 @@
+// Converted from the BUN & PATTY reference design (MenuCartPanel.module.scss).
+// Class names are prefixed with "panel-" so they never clash with other pages.
+@use '../abstracts' as *;
+
+.panel-panel {
+  border: $rule-strong;
+  background: $paper;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--header-h, 80px) - 48px);
+}
+
+.panel-head {
+  background: $ink;
+  color: $paper;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 20px 16px;
+}
+
+.panel-title {
+  @include display(26px, 800);
+  line-height: 1;
+  margin: 0;
+}
+
+.panel-count {
+  @include mono(12px);
+  color: $muted-on-ink;
+}
+
+.panel-empty {
+  padding: 28px 20px;
+  font-size: 14px;
+  color: $muted;
+}
+
+.panel-lines {
+  padding: 4px 20px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.panel-line {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 0;
+  border-bottom: $rule-soft;
+}
+
+.panel-lineTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.panel-lineName {
+  @include display(20px, 700);
+  line-height: 1.05;
+}
+
+.panel-lineTotal {
+  @include mono(14px);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.panel-qty {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  border: 1px solid $ink;
+
+  button {
+    @include button-reset;
+    width: 36px;
+    height: 32px;
+    text-align: center;
+    font-family: $font-mono;
+    font-size: 15px;
+
+    &:hover {
+      background: $paper-deep;
+    }
+  }
+
+  span {
+    @include mono(14px);
+    min-width: 24px;
+    text-align: center;
+  }
+}
+
+.panel-totals {
+  border-top: $rule-strong;
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.panel-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: $muted;
+}
+
+.panel-num {
+  @include mono(14px);
+  letter-spacing: 0;
+  color: $ink;
+}
+
+.panel-grand {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0 10px;
+  @include display(28px, 800);
+  line-height: 1;
+}
+
+.panel-checkout {
+  @include btn-red;
+  justify-content: space-between;
+  padding: 16px 20px;
+}

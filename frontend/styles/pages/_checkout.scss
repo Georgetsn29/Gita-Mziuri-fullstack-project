@@ -1,0 +1,1002 @@
+// Converted from the BUN & PATTY reference design (CheckoutView.module.scss).
+// Class names are prefixed with "checkout-" so they never clash with other pages.
+@use '../abstracts' as *;
+
+$radius: 16px;
+$hairline: rgba($color-text, 0.1);
+$green: #2E7A44;
+$red: #C8321D;
+$soft-red: #C8321D;
+
+.checkout-checkout {
+  @include container;
+  padding-top: $space-6;
+  padding-bottom: $space-12;
+  color: $color-text;
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+
+  @include respond-to('md') {
+    padding-top: $space-12;
+    padding-bottom: $space-24;
+    gap: $space-8;
+  }
+}
+
+// ---------- Header ----------
+.checkout-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-2;
+}
+
+.checkout-backLink {
+  @include button-reset;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: $color-text-muted;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $color-accent;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+    border-radius: 0;
+  }
+}
+
+.checkout-title {
+  font-family: $font-serif;
+  text-transform: uppercase;
+  font-size: 2.25rem;
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+
+  @include respond-to('md') {
+    font-size: 3.25rem;
+  }
+}
+
+.checkout-secureNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  color: $color-text-muted;
+
+  svg {
+    color: $green;
+  }
+}
+
+// ---------- Layout ----------
+.checkout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $space-6;
+  align-items: start;
+
+  @include respond-to('lg') {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: $space-8;
+  }
+}
+
+.checkout-formCol {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  min-width: 0;
+
+  @include respond-to('md') {
+    gap: $space-5;
+  }
+}
+
+// ---------- Steps ----------
+.checkout-step {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  padding: $space-5 $space-4;
+  border-radius: 0;
+  border: 1px solid $hairline;
+  background: $color-bg-alt;
+
+  @include respond-to('sm') {
+    padding: $space-6;
+  }
+}
+
+.checkout-stepTitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: $space-3;
+  margin: 0;
+  font-family: $font-serif;
+  text-transform: uppercase;
+  font-size: 1.15rem;
+  font-weight: 600;
+
+  @include respond-to('md') {
+    font-size: 1.25rem;
+  }
+}
+
+.checkout-stepNum {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-accent-light;
+  color: $color-accent;
+  font-family: $font-mono;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+// Option cards (delivery / pickup, pickup location)
+.checkout-typeGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $space-2;
+
+  @include respond-to('sm') {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.checkout-typeCard,
+.checkout-pickupCard {
+  -webkit-tap-highlight-color: transparent;
+  @include button-reset;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  min-height: 64px;
+  padding: $space-3 $space-4;
+  border-radius: 0;
+  border: 1px solid $hairline;
+  background: $paper;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    border-color: rgba(23, 18, 15, 0.22);
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px rgba($color-accent, 0.35);
+  }
+}
+
+.checkout-typeCardActive {
+  border-color: $color-accent !important;
+  background: rgba($color-accent, 0.08);
+
+  .checkout-typeIcon {
+    background: $color-accent;
+    color: $color-on-accent;
+  }
+}
+
+.checkout-typeIcon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-accent-light;
+  color: $color-accent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.checkout-typeText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.checkout-typeTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-2;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.checkout-typeSub {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: $color-text-muted;
+  overflow-wrap: break-word;
+}
+
+.checkout-radio {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(23, 18, 15, 0.3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-on-accent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.checkout-radioOn {
+  border-color: $color-accent;
+  background: $color-accent;
+}
+
+.checkout-pickupList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.checkout-status {
+  padding: 1px 8px;
+  border-radius: 0;
+  font-family: $font-mono;
+  font-size: 0.6rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.checkout-statusOpen {
+  color: $green;
+  background: rgba($green, 0.12);
+}
+
+.checkout-statusClosed {
+  color: $color-text-muted;
+  background: $color-sage-light;
+}
+
+// ---------- Form fields ----------
+.checkout-fields {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.checkout-formRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+
+  @include respond-to('sm') {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.checkout-formRow3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+
+  @include respond-to('sm') {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.checkout-span2 {
+  min-width: 0;
+}
+
+.checkout-formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.checkout-formLabel {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: $color-text-muted;
+}
+
+.checkout-input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 $space-4;
+  border-radius: 0;
+  border: 1px solid $color-border-strong;
+  background: $paper;
+  color: $color-text;
+  font-family: $font-sans;
+  font-size: 1rem; // ≥16px avoids iOS zoom
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &::placeholder {
+    color: $color-text-subtle;
+  }
+
+  &:hover {
+    border-color: rgba($color-text, 0.35);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $color-accent;
+    box-shadow: 0 0 0 3px rgba($color-accent, 0.2);
+  }
+}
+
+.checkout-inputError {
+  border-color: rgba($red, 0.7);
+
+  &:focus {
+    border-color: $red;
+    box-shadow: 0 0 0 3px rgba($red, 0.2);
+  }
+}
+
+.checkout-errorText {
+  margin: 0;
+  font-size: 0.78rem;
+  color: $red;
+}
+
+// ---------- Payment info ----------
+.checkout-infoList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+
+  li {
+    display: flex;
+    gap: $space-3;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: $color-text-muted;
+  }
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: $color-accent;
+  }
+
+  strong {
+    display: block;
+    color: $color-text;
+    font-weight: 600;
+  }
+}
+
+.checkout-sandbox {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  margin: 0;
+  padding: $space-2 $space-3;
+  border-radius: 0;
+  background: rgba(#E9A823, 0.08);
+  border: 1px solid rgba(#E9A823, 0.2);
+  font-size: 0.75rem;
+  color: $color-text-muted;
+
+  svg {
+    flex-shrink: 0;
+    color: #E9A823;
+  }
+}
+
+// ---------- Submit ----------
+.checkout-submitBtn {
+  @include button-reset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  min-height: 56px;
+  padding: 0 $space-6;
+  border-radius: 0;
+  background: $color-accent;
+  color: $color-on-accent;
+  font-family: $font-mono;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: background-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: $color-tomato-hover;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.99);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-text;
+    outline-offset: 2px;
+  }
+}
+
+.checkout-desktopSubmit {
+  display: none;
+
+  @include respond-to('md') {
+    display: flex;
+  }
+}
+
+.checkout-submitTotal {
+  margin-left: auto;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes checkout-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Mobile sticky bar (the bottom tab bar is hidden on this page)
+.checkout-mobileBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: $z-header + 50;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  padding-bottom: calc(#{$space-3} + env(safe-area-inset-bottom, 0px));
+  background: rgba($paper, 0.96);
+  backdrop-filter: saturate(140%) blur(16px);
+  -webkit-backdrop-filter: saturate(140%) blur(16px);
+  border-top: 1px solid $hairline;
+  box-shadow: 0 -8px 24px rgba(23, 18, 15, 0.12);
+
+  .checkout-submitBtn {
+    flex: 1;
+    min-height: 52px;
+  }
+
+  @include respond-to('md') {
+    display: none;
+  }
+}
+
+.checkout-mobileBarTotal {
+  flex-shrink: 0;
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+
+  strong {
+    font-family: $font-mono;
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.checkout-mobileBarLabel {
+  font-size: 0.68rem;
+  color: $color-text-muted;
+}
+
+// ---------- Summary ----------
+.checkout-mobileSummary {
+  border-radius: 0;
+  border: 1px solid $hairline;
+  background: $color-bg-alt;
+  overflow: hidden;
+
+  @include respond-to('lg') {
+    display: none;
+  }
+}
+
+.checkout-mobileSummaryToggle {
+  @include button-reset;
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: 0 $space-4;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $color-accent;
+
+  > span {
+    text-align: left;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: -2px;
+  }
+}
+
+.checkout-chevron {
+  transition: transform 0.2s ease;
+}
+
+.checkout-chevronOpen {
+  transform: rotate(180deg);
+}
+
+.checkout-mobileSummaryTotal {
+  margin-left: auto;
+  white-space: nowrap;
+  font-family: $font-mono;
+  font-size: 1rem;
+  color: $color-text;
+  font-variant-numeric: tabular-nums;
+}
+
+.checkout-mobileSummaryBody {
+  overflow: hidden;
+}
+
+.checkout-mobileSummaryInner {
+  padding: 0 $space-4 $space-4;
+  border-top: 1px solid $hairline;
+}
+
+.checkout-summaryCol {
+  display: none;
+
+  @include respond-to('lg') {
+    display: block;
+    position: sticky;
+    top: 96px;
+    padding: $space-6;
+    border-radius: 0;
+    border: 1px solid $hairline;
+    background: $color-bg-alt;
+  }
+}
+
+.checkout-summaryTitle {
+  margin: 0 0 $space-2;
+  font-family: $font-serif;
+  text-transform: uppercase;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.checkout-summaryItems {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li + li {
+    border-top: 1px solid $hairline;
+  }
+}
+
+.checkout-summaryItem {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-3;
+  padding: $space-3 0;
+}
+
+.checkout-summaryThumbWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.checkout-summaryThumb {
+  display: block;
+  width: 52px;
+  height: 52px;
+  border-radius: 0;
+  object-fit: cover;
+  background: $color-bg-dark;
+}
+
+.checkout-summaryQty {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 0;
+  background: $color-text;
+  color: $color-on-accent;
+  font-family: $font-mono;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+.checkout-summaryInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.checkout-summaryName {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.checkout-summaryPrice {
+  font-family: $font-mono;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.checkout-totals {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: $space-2 0 0;
+  padding-top: $space-4;
+  border-top: 1px solid $hairline;
+}
+
+.checkout-totalLine {
+  display: flex;
+  justify-content: space-between;
+  gap: $space-3;
+  font-size: 0.85rem;
+  color: $color-text-muted;
+
+  dt,
+  dd {
+    margin: 0;
+  }
+
+  dd {
+    font-family: $font-mono;
+    color: $color-text;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.checkout-freeValue {
+  color: $green !important;
+}
+
+.checkout-grandTotalLine {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: $space-3;
+  margin-top: $space-2;
+  padding-top: $space-3;
+  border-top: 1px solid $hairline;
+
+  dt,
+  dd {
+    margin: 0;
+  }
+
+  dt {
+    display: flex;
+    flex-direction: column;
+    font-weight: 600;
+  }
+
+  dd {
+    font-family: $font-mono;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $color-accent;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.checkout-vatNote {
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: $color-text-subtle;
+}
+
+// ---------- Empty ----------
+.checkout-emptyState {
+  @include container;
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  padding-top: $space-16;
+  padding-bottom: $space-16;
+  text-align: center;
+}
+
+.checkout-emptyIcon {
+  width: 60px;
+  height: 60px;
+  border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: $space-2;
+  background: $color-accent-light;
+  color: $color-accent;
+}
+
+.checkout-emptyTitle {
+  margin: 0;
+  font-family: $font-serif;
+  text-transform: uppercase;
+  font-size: 1.75rem;
+  font-weight: 500;
+}
+
+.checkout-emptyDesc {
+  margin: 0 0 $space-4;
+  max-width: 24rem;
+  font-size: 0.9rem;
+  color: $color-text-muted;
+}
+
+.checkout-primaryBtn {
+  @include button-reset;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  min-height: 48px;
+  padding: 0 $space-6;
+  border-radius: 0;
+  background: $color-accent;
+  color: $color-on-accent;
+  font-family: $font-mono;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+
+  &:hover {
+    background: $color-tomato-hover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-text;
+    outline-offset: 2px;
+  }
+}
+
+// Phones: the app bar's back button replaces the in-page "Back to menu" link
+@include respond-below('md') {
+  .checkout-backLink {
+    display: none;
+  }
+}
+
+// =============================================================================
+// Redesign layer (canvas "Checkout"): open sections divided by ink rules,
+// numbered mono steps, square radio rows, segmented tip control.
+// =============================================================================
+.checkout-checkout {
+  max-width: none;
+  padding: 48px $gutter 120px;
+  gap: 32px;
+
+  @include respond-below('md') {
+    padding: 20px $mobile-pad 120px;
+    gap: 20px;
+  }
+}
+
+.checkout-header {
+  gap: 12px;
+}
+
+.checkout-title {
+  @include display(clamp(60px, 8.3vw, 120px));
+  margin: 0;
+}
+
+.checkout-titleDot {
+  color: $red;
+}
+
+.checkout-grid {
+  @include respond-to('lg') {
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 440px);
+    gap: 64px;
+  }
+}
+
+.checkout-formCol {
+  gap: 0;
+  border-bottom: $rule-strong;
+}
+
+.checkout-step {
+  gap: 20px;
+  padding: 32px 0;
+  border: 0;
+  border-top: $rule-strong;
+  background: transparent;
+
+  @include respond-to('sm') {
+    padding: 32px 0;
+  }
+}
+
+.checkout-stepTitle {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  @include display(32px, 800);
+  line-height: 1;
+  margin: 0;
+}
+
+.checkout-stepNum {
+  width: auto;
+  height: auto;
+  background: none;
+  border: 0;
+  @include mono(12px);
+  color: $red;
+}
+
+.checkout-typeIcon {
+  display: none;
+}
+
+.checkout-typeCard,
+.checkout-pickupCard {
+  border: $rule-strong;
+  background: transparent;
+  padding: 18px 20px;
+
+  &:hover {
+    background: $paper-deep;
+  }
+}
+
+.checkout-typeCardActive {
+  background: $paper-deep;
+  border-width: 2px;
+  border-color: $ink;
+  box-shadow: inset 6px 0 0 $red;
+}
+
+.checkout-typeTitle {
+  @include display(22px, 700);
+  line-height: 1;
+}
+
+.checkout-radio {
+  border-radius: 50%;
+  border: 1.5px solid $ink;
+  background: transparent;
+  color: transparent;
+}
+
+.checkout-radioOn {
+  background: $ink;
+  border-color: $ink;
+  color: $paper;
+}
+
+.checkout-formLabel {
+  @include mono(12px);
+  color: $muted;
+}
+
+.checkout-input {
+  border: $rule-strong;
+  min-height: 52px;
+}
+
+.checkout-submitBtn {
+  @include btn-red;
+  width: 100%;
+  justify-content: space-between;
+  padding: 20px 24px;
+}
+
+.checkout-desktopSubmit {
+  margin-top: 32px;
+}
+
+.checkout-submitTotal {
+  @include mono(16px);
+  letter-spacing: 0;
+}
+
+.checkout-summaryCol {
+  @include respond-to('lg') {
+    top: calc(var(--header-h, 80px) + 24px);
+    padding: 28px;
+    border: $rule-strong;
+    background: $paper;
+  }
+}
+
+.checkout-summaryTitle {
+  @include display(32px, 800);
+  line-height: 1;
+}
+
+.checkout-mobileSummary {
+  border: $rule-strong;
+  background: $paper;
+}
+
+.checkout-grandTotalLine {
+  border-top: $rule-strong;
+
+  dt,
+  dd {
+    @include display(28px, 800);
+    color: $ink;
+  }
+}
+
+.checkout-sandbox {
+  border: 1px dashed $muted;
+  background: transparent;
+}
+
+.checkout-mobileBar {
+  border-top: $rule-strong;
+}
+
+.checkout-typeCard.typeCardActive,
+.checkout-pickupCard.typeCardActive {
+  border-color: $ink;
+}
+
+.checkout-grandTotalLine .checkout-vatNote {
+  display: block;
+  margin-top: 4px;
+  @include mono(10px);
+  color: $muted;
+}

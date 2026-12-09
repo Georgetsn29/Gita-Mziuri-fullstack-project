@@ -1,0 +1,354 @@
+// Converted from the BUN & PATTY reference design (Header.module.scss).
+// Class names are prefixed with "header-" so they never clash with other pages.
+@use '../abstracts' as *;
+
+$full-nav: 1180px; // below this the desktop link row collapses into the drawer
+
+/* ── 1. Announcement bar ─────────────────────────────── */
+.header-announcementBar {
+  display: none;
+
+  @include respond-to('md') {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px $gutter;
+    background: $ink;
+    color: $paper;
+    @include mono(12px);
+  }
+}
+
+.header-openStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 14ch;
+}
+
+.header-statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5CC778;
+  flex: none;
+}
+
+.header-statusDotClosed {
+  background: $red;
+}
+
+.header-announcementMuted {
+  color: $muted-on-ink;
+
+  @include respond-below('lg') {
+    display: none;
+  }
+}
+
+/* ── 2. Header shell ─────────────────────────────────── */
+.header-header {
+  position: sticky;
+  top: 0;
+  z-index: $z-header;
+  background: $paper;
+  border-bottom: $rule-strong;
+  transition: box-shadow 0.2s ease;
+  @include safe-area-top;
+}
+
+.header-scrolled {
+  box-shadow: 0 6px 20px rgba($ink, 0.08);
+}
+
+.header-logoAmp {
+  color: $logo-orange;
+}
+
+/* Mobile app bar */
+.header-appBar {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 12px;
+  height: $mobile-header-height;
+  padding: 0 $mobile-pad;
+
+  @include respond-to('md') {
+    display: none;
+  }
+}
+
+.header-appBarIconBtn {
+  @include button-reset;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: $rule-strong;
+  color: $ink;
+}
+
+.header-appBarBadge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 20px;
+  padding: 1px 5px;
+  background: $red;
+  color: $paper;
+  text-align: center;
+  @include mono(11px);
+  letter-spacing: 0;
+}
+
+.header-appBarLogo {
+  @include button-reset;
+  justify-self: center;
+  @include display(24px);
+  line-height: 1;
+  white-space: nowrap;
+  color: $ink;
+}
+
+/* Desktop bar */
+.header-inner {
+  display: none;
+
+  @include respond-to('md') {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+    padding: 14px $gutter;
+  }
+}
+
+.header-logoButton {
+  @include button-reset;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+  color: $ink;
+}
+
+.header-logoText {
+  @include display(34px);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.header-logoTagline {
+  @include mono(10px);
+  line-height: 1.3;
+  color: $muted;
+
+  @include respond-below('lg') {
+    display: none;
+  }
+}
+
+.header-navCenter {
+  display: none;
+
+  @include respond-to($full-nav) {
+    display: flex;
+    align-items: center;
+    gap: 8px 36px;
+  }
+}
+
+.header-navLink {
+  @include button-reset;
+  position: relative;
+  padding: 12px 0;
+  font-family: $font-sans;
+  font-weight: 500;
+  font-size: 15px;
+  color: $ink;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: $red;
+  }
+
+  &[aria-current='page'] {
+    color: $ink;
+  }
+}
+
+.header-navUnderline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 2px;
+  background: $red;
+}
+
+.header-actionsRight {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex: none;
+}
+
+.header-cartButton {
+  @include button-reset;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  font-weight: 500;
+  font-size: 15px;
+  color: $ink;
+  white-space: nowrap;
+
+  &:hover {
+    color: $red;
+  }
+}
+
+.header-cartBadge {
+  min-width: 22px;
+  padding: 2px 6px;
+  background: $red;
+  color: $paper;
+  text-align: center;
+  @include mono(11px);
+  letter-spacing: 0;
+}
+
+.header-orderButton {
+  @include btn-red;
+  font-size: 20px;
+  padding: 14px 20px 14px 24px;
+  white-space: nowrap;
+}
+
+.header-menuToggle {
+  @include button-reset;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: $rule-strong;
+  color: $ink;
+
+  @include respond-to($full-nav) {
+    display: none;
+  }
+}
+
+/* ── 3. Mobile tab bar ───────────────────────────────── */
+.header-bottomNav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: $z-header;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: $paper;
+  border-top: $rule-strong;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  transition: transform 0.25s ease;
+
+  @include respond-to('md') {
+    display: none;
+  }
+}
+
+.header-bottomNavHidden {
+  transform: translateY(110%);
+}
+
+.header-tab {
+  @include button-reset;
+  position: relative;
+  min-height: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: $muted;
+  text-align: center;
+  transition: color 0.15s ease;
+}
+
+.header-tabActive {
+  color: $red;
+  box-shadow: inset 0 3px 0 $red;
+}
+
+.header-tabLabel {
+  @include mono(10px);
+}
+
+@keyframes header-badgePop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+@keyframes header-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* ── 3b. Floating cart bar (phones) ─────────────────── */
+.header-cartBar {
+  @include button-reset;
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  z-index: $z-header;
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 0 16px;
+  background: $ink;
+  color: $paper;
+  box-shadow: 0 8px 24px rgba($ink, 0.25);
+
+  @include respond-to('md') {
+    display: none;
+  }
+}
+
+.header-cartBarInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.header-cartBarMeta {
+  @include mono(11px);
+  color: $muted-on-ink;
+}
+
+.header-cartBarTotal {
+  @include display(22px, 800);
+  line-height: 1;
+}
+
+.header-cartBarCta {
+  background: $red;
+  padding: 13px 14px;
+  @include display(17px, 700);
+  line-height: 1;
+  white-space: nowrap;
+}

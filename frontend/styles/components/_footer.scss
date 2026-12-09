@@ -1,0 +1,120 @@
+// Converted from the BUN & PATTY reference design (Footer.module.scss).
+// Class names are prefixed with "footer-" so they never clash with other pages.
+@use '../abstracts' as *;
+
+.footer-footer {
+  background: $ink;
+  color: $paper;
+  padding: clamp(64px, 8vw, 112px) $gutter 36px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(48px, 7vw, 96px);
+  overflow: hidden;
+
+  a {
+    color: $paper;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: $mustard;
+    }
+  }
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.footer-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.footer-ctaTitle {
+  @include display(clamp(56px, 8.4vw, 120px));
+  margin: 0;
+  color: $paper;
+}
+
+.footer-dot {
+  color: $red;
+}
+
+.footer-ctaButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-btnRed {
+  @include btn-red;
+
+  &:hover {
+    color: $paper !important;
+  }
+}
+
+.footer-btnOutline {
+  @include btn-outline(true);
+
+  &:hover {
+    color: $ink !important;
+  }
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+  font-size: 16px;
+
+  @include respond-to('lg') {
+    display: flex;
+    gap: 32px 72px;
+  }
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+
+  a {
+    overflow-wrap: anywhere;
+  }
+}
+
+.footer-colLabel {
+  @include mono(12px);
+  color: $muted-on-ink;
+}
+
+.footer-wordmark {
+  @include display(clamp(56px, 9vw, 150px));
+  letter-spacing: -0.02em;
+  line-height: 0.85;
+  white-space: nowrap;
+  color: $paper;
+  text-align: center;
+}
+
+.footer-amp {
+  color: $logo-orange;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  justify-content: space-between;
+  border-top: 1px solid $rule-on-ink;
+  padding-top: 24px;
+  @include mono(12px);
+  color: $muted-on-ink;
+}

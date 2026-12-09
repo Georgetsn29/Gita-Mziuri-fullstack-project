@@ -1,0 +1,123 @@
+@use '../abstracts' as *;
+
+html {
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: $color-bg;
+  color: $color-text;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+::selection {
+  background-color: $red;
+  color: $paper;
+}
+
+:focus-visible {
+  outline: 2px solid $red;
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: $color-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $rule;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: $muted;
+}
+
+// Global utility classes for simple structure
+.container {
+  width: 100%;
+  max-width: $max-width-site;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $gutter;
+  padding-right: $gutter;
+}
+
+// Brand utilities shared by the redesigned views
+.display {
+  font-family: $font-display;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 0.88;
+}
+
+.mono-label {
+  font-family: $font-mono;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.red-dot {
+  color: $red;
+}
+
+// Intro cover: lock page scroll while it is on screen (set before first paint)
+html[data-intro='on'],
+html[data-intro='on'] body {
+  overflow: hidden;
+}
+
+// Main content receives programmatic focus after the intro cover; no visible ring needed
+#main-content:focus {
+  outline: none;
+}
+
+// App-like touch behaviour on phones: no 300ms double-tap delay, no accidental
+// text selection or long-press callouts on controls.
+@include respond-below('md') {
+  button,
+  a,
+  [role='button'],
+  [role='tab'],
+  [role='radio'] {
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  img {
+    -webkit-touch-callout: none;
+  }
+}
+
+// Visually hidden but announced by screen readers
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Elements hidden with the "hidden" attribute stay hidden even when a class sets display
+[hidden] {
+  display: none !important;
+}

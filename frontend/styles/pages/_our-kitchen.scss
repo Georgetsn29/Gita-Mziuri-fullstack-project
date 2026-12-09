@@ -1,0 +1,308 @@
+@use '../abstracts' as *;
+
+.about-about {
+  background: $paper;
+  color: $ink;
+}
+
+.about-kicker {
+  @include mono(12px);
+  color: $muted;
+}
+
+.about-kickerRed {
+  @include mono(12px);
+  color: $red;
+}
+
+.about-dot {
+  color: $red;
+}
+
+.about-btnRed {
+  @include btn-red;
+  align-self: flex-start;
+}
+
+.about-hero {
+  padding: 56px $gutter;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  @include respond-below('md') {
+    padding: 28px $mobile-pad 32px;
+    gap: 20px;
+  }
+}
+
+.about-heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about-title {
+  @include display(clamp(60px, 11.7vw, 168px));
+  line-height: 0.84;
+  margin: 0;
+
+}
+
+.about-lead {
+  width: 420px;
+  max-width: 100%;
+  font-size: 20px;
+  line-height: 1.5;
+
+  @include respond-below('md') {
+    font-size: 17px;
+  }
+}
+
+.about-wideImage {
+  width: 100%;
+  height: clamp(280px, 44vw, 640px);
+  object-fit: cover;
+  display: block;
+}
+
+.about-caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  justify-content: space-between;
+  padding: 14px $gutter;
+  border-bottom: $rule-strong;
+  @include mono(12px);
+  color: $muted;
+
+  @include respond-below('md') {
+    padding: 12px $mobile-pad;
+  }
+}
+
+.about-story {
+  padding: clamp(64px, 8.3vw, 120px) $gutter;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+
+  > .about-kickerRed {
+    flex: 1 1 280px;
+    max-width: 380px;
+  }
+
+  @include respond-below('md') {
+    padding: 48px $mobile-pad;
+  }
+}
+
+.about-storyBody {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.about-pull {
+  font-family: $font-quote;
+  font-style: italic;
+  font-size: clamp(28px, 3.3vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.about-storyCols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+
+  p {
+    flex: 1 1 280px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: $muted;
+  }
+}
+
+.about-numbersWrap {
+  padding: 0 $gutter;
+
+  @include respond-below('md') {
+    padding: 0 $mobile-pad;
+  }
+}
+
+.about-numbers {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  border-top: $rule-strong;
+  border-bottom: $rule-strong;
+
+  @include respond-below('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.about-number {
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 8px;
+  border-left: $rule-strong;
+
+  &:first-child {
+    border-left: 0;
+  }
+
+  dt {
+    @include mono(12px);
+    color: $muted;
+  }
+
+  dd {
+    margin: 0;
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+  }
+
+  @include respond-below('md') {
+    padding: 24px 16px;
+
+    &:nth-child(odd) {
+      border-left: 0;
+    }
+
+    &:nth-child(n + 3) {
+      border-top: $rule-strong;
+    }
+  }
+}
+
+.about-numberValue {
+  @include display(120px);
+
+  @include respond-below('md') {
+    font-size: 64px;
+  }
+}
+
+.about-numberUnit {
+  @include display(36px, 800);
+  color: $red;
+
+  @include respond-below('md') {
+    font-size: 24px;
+  }
+}
+
+.about-pillarsSection {
+  padding: clamp(64px, 8.3vw, 120px) $gutter;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+
+  @include respond-below('md') {
+    padding: 48px $mobile-pad;
+    gap: 32px;
+  }
+}
+
+.about-sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 32px;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.about-sectionTitleWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about-sectionTitle {
+  @include display(clamp(52px, 8.3vw, 120px));
+  margin: 0;
+
+}
+
+.about-aside {
+  width: 320px;
+  max-width: 100%;
+  font-size: 16px;
+  color: $muted;
+}
+
+.about-pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+
+  @include respond-below('md') {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+.about-pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: $muted;
+  }
+}
+
+.about-pillarImage {
+  width: 100%;
+  height: clamp(280px, 36vw, 520px);
+  object-fit: cover;
+  display: block;
+}
+
+.about-pillarHead {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding-top: 8px;
+
+  h3 {
+    @include display(48px);
+    margin: 0;
+  }
+}
+
+.about-guarantee {
+  background: $red;
+  color: $paper;
+  padding: 96px $gutter;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  @include respond-below('md') {
+    padding: 56px $mobile-pad;
+  }
+}
+
+.about-guaranteeLabel {
+  @include mono(12px);
+}
+
+.about-guaranteeText {
+  @include display(clamp(40px, 5.6vw, 80px));
+  max-width: 1200px;
+
+}
