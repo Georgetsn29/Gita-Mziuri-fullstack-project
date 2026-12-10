@@ -1,6 +1,3 @@
-// Our kitchens in Tbilisi.
-// map: Google Maps embed link (Google Maps → Share → "Embed a map" → copy the src="" link).
-
 export const locations = [
   {
     id: 'vera',
@@ -11,7 +8,7 @@ export const locations = [
     hoursWeekday: '11:30 – 23:00',
     hoursWeekend: '11:00 – 00:00',
     transit: '5 min walk from Rustaveli Metro Station',
-    image: 'images/location-vera.jpg',
+    image: 'images/menu/burgers/golden-double-classic.webp',
     map: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d989.7741620001191!2d44.78142606899984!3d41.70748282474324!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40440d0070e9377d%3A0xe7f3740ba30518c8!2sMITI%20Greek%20Taverna!5e0!3m2!1sen!2sge!4v1796714405797!5m2!1sen!2sge',
   },
   {
@@ -35,7 +32,7 @@ export const locations = [
     hoursWeekday: '11:30 – 22:30',
     hoursWeekend: '11:00 – 23:00',
     transit: '3 min walk from Liberty Square Metro Station',
-    image: 'images/location-sololaki.jpg',
+    image: 'images/menu/burgers/buttermilk-crispy-chicken.webp',
     map: 'https://maps.google.com/maps?q=41.6912,44.8015&z=16&output=embed',
   },
   {
@@ -47,7 +44,7 @@ export const locations = [
     hoursWeekday: '12:00 – 22:30',
     hoursWeekend: '11:30 – 00:00',
     transit: 'Nutsubidze Slope, Vake district',
-    image: 'images/location-nutsubidze.jpg',
+    image: 'images/menu/burgers/bun-patty-signature.webp',
     map: 'https://maps.google.com/maps?q=41.72575,44.71826&z=16&output=embed',
   },
 ];

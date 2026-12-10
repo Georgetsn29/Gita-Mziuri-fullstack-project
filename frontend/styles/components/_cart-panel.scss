@@ -1,21 +1,16 @@
-// Converted from the BUN & PATTY reference design (MenuCartPanel.module.scss).
-// Class names are prefixed with "panel-" so they never clash with other pages.
 @use '../abstracts' as *;
 
 .panel-panel {
   border: $rule-strong;
   background: $paper;
-  display: flex;
-  flex-direction: column;
+  @include flex(flex, column, unset, unset, unset, unset);
   max-height: calc(100vh - var(--header-h, 80px) - 48px);
 }
 
 .panel-head {
   background: $ink;
   color: $paper;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  @include flex(flex, unset, unset, space-between, center, unset);
   padding: 20px 20px 16px;
 }
 
@@ -43,18 +38,13 @@
 }
 
 .panel-line {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  @include flex(flex, column, unset, unset, unset, 10px);
   padding: 16px 0;
   border-bottom: $rule-soft;
 }
 
 .panel-lineTop {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  align-items: flex-start;
+  @include flex(flex, unset, unset, space-between, flex-start, 12px);
 }
 
 .panel-lineName {
@@ -69,9 +59,8 @@
 }
 
 .panel-qty {
-  display: inline-flex;
+  @include flex(inline-flex, unset, unset, unset, center, unset);
   align-self: flex-start;
-  align-items: center;
   border: 1px solid $ink;
 
   button {
@@ -97,14 +86,11 @@
 .panel-totals {
   border-top: $rule-strong;
   padding: 16px 20px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  @include flex(flex, column, unset, unset, unset, 8px);
 }
 
 .panel-row {
-  display: flex;
-  justify-content: space-between;
+  @include flex(flex, unset, unset, space-between, unset, unset);
   font-size: 14px;
   color: $muted;
 }
@@ -116,9 +102,7 @@
 }
 
 .panel-grand {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  @include flex(flex, unset, unset, space-between, center, unset);
   padding: 6px 0 10px;
   @include display(28px, 800);
   line-height: 1;

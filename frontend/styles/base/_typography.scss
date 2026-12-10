@@ -1,7 +1,5 @@
 @use '../abstracts/variables' as *;
 
-// Fonts are loaded once with a <link> in every HTML page (faster than a CSS @import).
-
 html,
 body,
 button,
@@ -12,11 +10,7 @@ textarea {
 }
 
 h1, h2, h3 {
-  font-family: $font-display;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: -0.015em;
-  line-height: 0.9;
+  @include font(unset, 900, $font-display, uppercase, -.015em, 0.9);
 }
 
 body {

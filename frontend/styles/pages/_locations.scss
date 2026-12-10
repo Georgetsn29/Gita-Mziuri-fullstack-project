@@ -1,5 +1,3 @@
-// Converted from the BUN & PATTY reference design (LocationsView.module.scss).
-// Class names are prefixed with "locations-" so they never clash with other pages.
 @use '../abstracts' as *;
 
 .locations-locations {
@@ -7,15 +5,10 @@
   color: $ink;
 }
 
-/* ── Hero ───────────────────────────────────────────── */
 .locations-hero {
   padding: 56px $gutter 48px;
   border-bottom: $rule-strong;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 32px;
-  justify-content: space-between;
-  align-items: flex-end;
+  @include flex(flex, unset, wrap, space-between, flex-end, 32px);
 
   @include respond-below('md') {
     padding: 24px $mobile-pad 24px;
@@ -25,9 +18,7 @@
 }
 
 .locations-heroText {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  @include flex(flex, column, unset, unset, unset, 16px);
 }
 
 .locations-kicker {
@@ -46,10 +37,7 @@
 }
 
 .locations-heroSide {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  align-items: flex-start;
+  @include flex(flex, column, unset, unset, flex-start, 16px);
 
   @include respond-below('md') {
     align-items: stretch;
@@ -96,19 +84,15 @@
   color: $muted;
 }
 
-/* ── List + map ─────────────────────────────────────── */
 .locations-split {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
+  @include flex(flex, unset, wrap, unset, stretch, unset);
 }
 
 .locations-list {
   flex: 1 1 520px;
   max-width: 680px;
   padding: 32px 40px 56px $gutter;
-  display: flex;
-  flex-direction: column;
+  @include flex(flex, column, unset, unset, unset, unset);
 
   @include respond-below('lg') {
     max-width: none;
@@ -126,9 +110,7 @@
 }
 
 .locations-card {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  @include flex(flex, column, unset, unset, unset, 18px);
   padding: 28px;
   border-bottom: $rule-soft;
   border-left: 6px solid transparent;
@@ -150,9 +132,7 @@
 }
 
 .locations-cardTop {
-  display: flex;
-  gap: 20px;
-  align-items: flex-start;
+  @include flex(flex, unset, unset, unset, flex-start, 20px);
 }
 
 .locations-cardImage {
@@ -169,17 +149,13 @@
 }
 
 .locations-cardHead {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  @include flex(flex, column, unset, unset, unset, 8px);
   flex: 1;
   min-width: 0;
 }
 
 .locations-cardMeta {
-  display: flex;
-  gap: 10px;
-  align-items: center;
+  @include flex(flex, unset, unset, unset, center, 10px);
 }
 
 .locations-locationIndex {
@@ -198,6 +174,7 @@
   @include display(56px);
   text-align: left;
   color: $ink;
+  transition: all 0.2s;
 
   &:hover {
     color: $red;
@@ -209,9 +186,7 @@
 }
 
 .locations-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  @include flex(unset, unset, unset, center, 8px);
   @include mono(12px);
   color: $muted;
 }
@@ -233,16 +208,12 @@
 }
 
 .locations-cardDetails {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 24px;
+  @include flex(flex, unset, wrap, unset, unset, 16px 24px);
 }
 
 .locations-addrBlock {
   flex: 1 1 220px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  @include flex(flex, column, unset, unset, unset, 6px);
 }
 
 .locations-detailPrimary {
@@ -277,10 +248,7 @@
 }
 
 .locations-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  align-items: center;
+  @include flex(flex, unset, wrap, unset, center, 8px 20px);
 }
 
 .locations-primaryBtn {
@@ -302,9 +270,7 @@
 }
 
 .locations-textBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  @include flex(inline-flex, unset, unset, unset, center, 8px);
   padding: 12px 4px;
   @include display(18px, 700);
   line-height: 1;
@@ -315,7 +281,6 @@
   }
 }
 
-/* Map */
 .locations-mapPane {
   flex: 999 1 480px;
   min-width: 0;
@@ -352,17 +317,13 @@
   height: 100%;
   border: 0;
   display: block;
-  // Same warm tint as the canvas map so Google's colours sit on paper
   filter: saturate(0.45) sepia(0.22);
 }
 
-/* ── Delivery details ───────────────────────────────── */
 .locations-deliveryInfoSection {
   padding: clamp(64px, 8vw, 112px) $gutter;
   border-top: $rule-strong;
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
+  @include flex(flex, column, unset, unset, unset, 40px);
 
   @include respond-below('md') {
     padding: 48px $mobile-pad;
@@ -371,9 +332,7 @@
 }
 
 .locations-deliverySectionHeader {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  @include flex(flex, column, unset, unset, unset, 16px);
 
   .locations-kicker {
     color: $red;
@@ -394,9 +353,7 @@
 
 .locations-deliveryCard {
   counter-increment: delivery;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  @include flex(flex, column, unset, unset, unset, 12px);
   padding: 24px 0;
   border-top: $rule-strong;
 
@@ -418,16 +375,11 @@
   color: $muted;
 }
 
-/* ── Catering ───────────────────────────────────────── */
 .locations-cateringBox {
   background: $red;
   color: $paper;
   padding: clamp(48px, 6vw, 80px) $gutter;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 32px;
-  justify-content: space-between;
-  align-items: flex-end;
+  @include flex(flex, unset, wrap, space-between, flex-end, 32px);
 
   .locations-kicker {
     color: $paper;
@@ -440,9 +392,7 @@
 }
 
 .locations-cateringText {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  @include flex(flex, column, unset, unset, unset, 14px);
   max-width: 760px;
 }
 
@@ -465,10 +415,6 @@
   }
 }
 
-// =============================================================================
-// Store-locator layout v2: list + map share exactly one screen height on wide
-// screens. The list scrolls inside; the map always fills its side.
-// =============================================================================
 @include respond-to('lg') {
   .locations-split {
     flex-wrap: nowrap;
@@ -503,7 +449,6 @@
   border-top: 0;
 }
 
-// "Show on map" is a <button>, so remove the browser's button look
 button.locations-textBtn {
   background: none;
   border: none;

@@ -86,6 +86,24 @@ window.addEventListener('scroll', () => {
   if (current !== activeCategory) setActive(current);
 });
 
+function renderItems(items) {
+  const groups = [...new Set(items.map((item) => item.group).filter(Boolean))];
+  if (groups.length === 0) {
+    return `<div class="shop-productGrid">${items.map(productCard).join('')}</div>`;
+  }
+
+  return groups
+    .map((group) => {
+      const groupItems = items.filter((item) => item.group === group);
+      return `
+        <div class="shop-subGroup">
+          <h3 class="shop-subGroupTitle"><span>${group}</span></h3>
+          <div class="shop-productGrid">${groupItems.map(productCard).join('')}</div>
+        </div>`;
+    })
+    .join('');
+}
+
 function renderSections() {
   let items = menuItems.filter((item) => (item.name + ' ' + item.description).toLowerCase().includes(searchText));
 
@@ -116,7 +134,7 @@ function renderSections() {
             <h2 class="shop-categoryTitle">${category}</h2>
             <span class="shop-categoryCount">${categoryItems.length} ${categoryItems.length === 1 ? 'item' : 'items'}</span>
           </div>
-          <div class="shop-productGrid">${categoryItems.map(productCard).join('')}</div>
+          ${renderItems(categoryItems)}
         </section>`;
     })
     .join('');

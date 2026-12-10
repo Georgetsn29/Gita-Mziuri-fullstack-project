@@ -1,21 +1,14 @@
-// Converted from the BUN & PATTY reference design (MobileMenu.module.scss).
-// Class names are prefixed with "drawer-" so they never clash with other pages.
 @use '../abstracts' as *;
 
 $radius: 16px;
 $hairline: rgba($color-text, 0.1);
 $green: #2E7A44;
 
-// =============================================================================
-// Shell — phones: bottom sheet · tablet: right-hand drawer
-// =============================================================================
 .drawer-overlayRoot {
   position: fixed;
   inset: 0;
   z-index: $z-menu;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  @include flex(flex, unset, unset, center, flex-end, unset);
 
   @include respond-to('md') {
     align-items: stretch;
@@ -37,8 +30,7 @@ $green: #2E7A44;
   z-index: 2;
   width: 100%;
   max-height: 88dvh;
-  display: flex;
-  flex-direction: column;
+  @include flex(flex, column, unset, unset, unset, unset);
   background-color: $color-bg;
   color: $color-text;
   font-family: $font-sans;
@@ -59,13 +51,9 @@ $green: #2E7A44;
   }
 }
 
-// =============================================================================
-// Header
-// =============================================================================
 .drawer-topRow {
   flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
+  @include flex(flex, column, unset, unset, unset, unset);
   padding: $space-2 $space-4 $space-3;
   border-bottom: 1px solid $hairline;
   touch-action: pan-x;
@@ -90,9 +78,7 @@ $green: #2E7A44;
 }
 
 .drawer-topInner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  @include flex(flex, unset, unset, space-between, center, unset);
 }
 
 .drawer-logoBtn {
@@ -123,9 +109,7 @@ $green: #2E7A44;
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  @include flex(inline-flex, unset, unset, center, center, unset);
   background: rgba(23, 18, 15, 0.06);
   border: 1px solid $hairline;
   transition: background-color 0.15s ease;
@@ -140,17 +124,12 @@ $green: #2E7A44;
   }
 }
 
-// =============================================================================
-// Content
-// =============================================================================
 .drawer-scrollContent {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  display: flex;
-  flex-direction: column;
-  gap: $space-4;
+  @include flex(flex, column, unset, unset, unset, $space-4);
   padding: $space-4;
 
   @include respond-to('md') {
@@ -163,7 +142,6 @@ $green: #2E7A44;
   50% { transform: scale(1.25); opacity: 0.8; }
 }
 
-// Page links (About, Contact)
 .drawer-linkList {
   list-style: none;
   margin: 0;
@@ -182,9 +160,7 @@ $green: #2E7A44;
   @include button-reset;
   width: 100%;
   min-height: 52px;
-  display: flex;
-  align-items: center;
-  gap: $space-3;
+  @include flex(flex, unset, unset, unset, center, $space-3);
   padding: 0 $space-4;
   font-size: 0.95rem;
   font-weight: 500;
@@ -213,22 +189,15 @@ $green: #2E7A44;
   color: $color-text-subtle;
 }
 
-// Order CTA
 .drawer-orderNowBtn {
   @include button-reset;
-  display: flex;
-  align-items: center;
-  gap: $space-2;
+  @include flex(flex, unset, unset, unset, center, $space-2);
   min-height: 52px;
   padding: 0 $space-5;
   border-radius: 0;
   background: $color-accent;
   color: $color-on-accent;
-  font-family: $font-mono;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  @include font(.85rem, 700, $font-mono, uppercase, .05em, unset);
   transition: background-color 0.2s ease;
 
   &:hover {
@@ -248,18 +217,13 @@ $green: #2E7A44;
   text-transform: none;
 }
 
-// Kitchens
 .drawer-section {
-  display: flex;
-  flex-direction: column;
-  gap: $space-2;
+  @include flex(flex, column, unset, unset, unset, $space-2);
 }
 
 .drawer-sectionTitle {
   margin: 0;
-  font-family: $font-mono;
-  font-size: 0.7rem;
-  font-weight: 500;
+  @include font(.7rem, 500, $font-mono, unset, unset, unset);
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: $color-accent;
@@ -283,10 +247,7 @@ $green: #2E7A44;
 .drawer-kitchenRow {
   @include button-reset;
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: $space-3;
+  @include flex(felx, unset, unset, space-between, center, $space-3);
   padding: $space-3 $space-4;
   min-height: 56px;
   transition: background-color 0.15s ease;
@@ -303,9 +264,7 @@ $green: #2E7A44;
 
 .drawer-kitchenInfo {
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  @include flex(flex, column, unset, unset, unset, 2px);
   text-align: left;
 }
 
@@ -322,9 +281,7 @@ $green: #2E7A44;
 
 .drawer-status {
   flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
+  @include flex(inline-flex, unset, unset, unset, center, 5px);
   padding: 3px 9px;
   border-radius: 0;
   font-family: $font-mono;
@@ -350,7 +307,6 @@ $green: #2E7A44;
   background: $color-sage-light;
 }
 
-// Quick actions
 .drawer-quickRow {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -358,10 +314,7 @@ $green: #2E7A44;
 }
 
 .drawer-quickBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: $space-2;
+  @include flex(inline-flex, unset, unset, center, center, $space-2);
   min-height: 48px;
   border-radius: 0;
   border: 1px solid $color-border-strong;
@@ -385,9 +338,6 @@ $green: #2E7A44;
   }
 }
 
-// =============================================================================
-// Redesign layer: square, ink-ruled menu drawer
-// =============================================================================
 .drawer-backdrop {
   background: rgba($ink, 0.6);
   backdrop-filter: none;

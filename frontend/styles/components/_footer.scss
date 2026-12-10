@@ -1,14 +1,10 @@
-// Converted from the BUN & PATTY reference design (Footer.module.scss).
-// Class names are prefixed with "footer-" so they never clash with other pages.
 @use '../abstracts' as *;
 
 .footer-footer {
   background: $ink;
   color: $paper;
   padding: clamp(64px, 8vw, 112px) $gutter 36px;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(48px, 7vw, 96px);
+  @include flex(flex, column, unset, unset, unset, clamp(48px, 7vw, 96px));
   overflow: hidden;
 
   a {
@@ -22,17 +18,11 @@
 }
 
 .footer-top {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 48px;
-  justify-content: space-between;
-  align-items: flex-start;
+  @include flex(flex, unset, wrap, space-between, flex-start, 48px);
 }
 
 .footer-cta {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
+  @include flex(flex, column, unset, unset, unset, 32px);
 }
 
 .footer-ctaTitle {
@@ -46,9 +36,7 @@
 }
 
 .footer-ctaButtons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  @include flex(flex, unset, wrap, unset, unset, 12px);
 }
 
 .footer-btnRed {
@@ -80,9 +68,7 @@
 }
 
 .footer-col {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  @include flex(flex, column, unset, unset, unset, 14px);
   min-width: 0;
 
   a {
@@ -109,10 +95,7 @@
 }
 
 .footer-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  justify-content: space-between;
+  @include flex(flex, unset, wrap, space-between, unset, 12px 24px);
   border-top: 1px solid $rule-on-ink;
   padding-top: 24px;
   @include mono(12px);
