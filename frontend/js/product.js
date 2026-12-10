@@ -21,7 +21,7 @@ export function productCard(item) {
 
         <div class="card-actionsRow">
           <span class="card-meta">
-            <span class="card-metaWide">${item.category}</span>
+            <span class="card-metaWide">${item.size || item.category}</span>
             <span class="card-metaPhone">${formatPrice(item.price)}</span>
           </span>
           <div class="card-actionBtns">

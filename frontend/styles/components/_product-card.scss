@@ -1,10 +1,7 @@
-// Converted from the BUN & PATTY reference design (ProductCard.module.scss).
-// Class names are prefixed with "card-" so they never clash with other pages.
 @use '../abstracts' as *;
 
 .card-card {
-  display: flex;
-  flex-direction: column;
+  @include flex(flex, column, unset, unset, unset, unset);
   border: $rule-strong;
   background: $paper;
   min-width: 0;
@@ -43,9 +40,7 @@
 }
 
 .card-infoWrap {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  @include flex(flex, column, unset, unset, unset, 10px);
   padding: 18px 20px 20px;
   flex: 1;
 
@@ -56,10 +51,7 @@
 }
 
 .card-namePriceLine {
-  display: flex;
-  gap: 12px;
-  justify-content: space-between;
-  align-items: flex-start;
+  @include flex(flex, unset, unset, space-between, flex-start, 12px);
 }
 
 .card-title {
@@ -99,10 +91,7 @@
 }
 
 .card-actionsRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
+  @include flex(flex, unset, unset, space-between, center, 8px);
   padding-top: 6px;
 }
 
@@ -114,25 +103,18 @@
 }
 
 .card-actionBtns {
-  display: flex;
-  gap: 6px;
+  @include flex(flex, unset, unset, unset, unset, 6px);
   flex: none;
 }
 
 .card-addBtn {
   @include button-reset;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  @include flex(inline-flex, unset, unset, unset, center, 6px);
   min-height: 40px;
   padding: 10px 12px 10px 14px;
   background: $ink;
   color: $paper;
-  font-family: $font-display;
-  font-weight: 700;
-  font-size: 16px;
-  text-transform: uppercase;
-  line-height: 1;
+  @include font(16px, 700, $font-display, uppercase, unset, 1);
   white-space: nowrap;
   transition: background-color 0.15s ease;
 
@@ -149,8 +131,6 @@
   }
 }
 
-/* Phones: compact list row (canvas App-Menu) — 104px photo, name, 2-line
-   description, price and a square "+" button. */
 @include respond-below('md') {
   .card-card {
     display: grid;

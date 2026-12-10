@@ -42,7 +42,6 @@ body {
   background: $muted;
 }
 
-// Global utility classes for simple structure
 .container {
   width: 100%;
   max-width: $max-width-site;
@@ -52,41 +51,27 @@ body {
   padding-right: $gutter;
 }
 
-// Brand utilities shared by the redesigned views
 .display {
-  font-family: $font-display;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: -0.015em;
-  line-height: 0.88;
+  @include font(unset, 900, $font-display, uppercase, -.015em, 0.88);
 }
 
 .mono-label {
-  font-family: $font-mono;
-  font-weight: 500;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  line-height: 1.4;
+  @include font(12px, 500, $font-mono, uppercase, .06em, 1.4);
 }
 
 .red-dot {
   color: $red;
 }
 
-// Intro cover: lock page scroll while it is on screen (set before first paint)
 html[data-intro='on'],
 html[data-intro='on'] body {
   overflow: hidden;
 }
 
-// Main content receives programmatic focus after the intro cover; no visible ring needed
 #main-content:focus {
   outline: none;
 }
 
-// App-like touch behaviour on phones: no 300ms double-tap delay, no accidental
-// text selection or long-press callouts on controls.
 @include respond-below('md') {
   button,
   a,
@@ -104,7 +89,6 @@ html[data-intro='on'] body {
   }
 }
 
-// Visually hidden but announced by screen readers
 .sr-only {
   position: absolute;
   width: 1px;
@@ -117,7 +101,6 @@ html[data-intro='on'] body {
   border: 0;
 }
 
-// Elements hidden with the "hidden" attribute stay hidden even when a class sets display
 [hidden] {
   display: none !important;
 }

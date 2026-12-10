@@ -1,14 +1,10 @@
-// Converted from the BUN & PATTY reference design (ProductModal.module.scss).
-// Class names are prefixed with "modal-" so they never clash with other pages.
 @use '../abstracts' as *;
 
 .modal-overlay {
   position: fixed;
   inset: 0;
-  z-index: $z-modal; // 400 (well above sticky header at 100)
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  z-index: $z-modal; 
+  @include flex(flex, unset, unset, center, flex-end, unset);
   overflow: hidden;
 
   @include respond-to('md') {
@@ -27,8 +23,6 @@
   transition: opacity 0.25s ease;
 }
 
-// Mobile: Full-Screen Bottom Sheet (slides up, fills 100dvh)
-// Desktop: Centered modal card (max-width 44rem, 14px radius)
 .modal-dialog {
   position: relative;
   z-index: 10;
@@ -40,8 +34,7 @@
   border: none;
   border-radius: 0;
   box-shadow: 0 -10px 40px rgba(23, 18, 15, 0.22);
-  display: flex;
-  flex-direction: column;
+  @include flex(flex, column, unset, unset, unset, unset);
   overflow: hidden;
   font-family: $font-fira;
 
@@ -56,7 +49,6 @@
   }
 }
 
-// Centered grab handle for swipe down affordance on mobile
 .modal-dragIndicator {
   width: 36px;
   height: 4px;
@@ -74,9 +66,7 @@
   flex: 1;
   padding: 12px 16px 24px;
   overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  @include flex(flex, column, unset, unset, unset, 18px);
   scrollbar-width: thin;
   scrollbar-color: rgba(23, 18, 15, 0.2) transparent;
 
@@ -95,11 +85,10 @@
   }
 }
 
-// 1. Full-width Image Slot at top
 .modal-imageSlot {
   width: 100%;
   aspect-ratio: 16 / 10;
-  border-radius: 0; // 12px
+  border-radius: 0; 
   overflow: hidden;
   background-color: #E7DCCB;
   position: relative;
@@ -118,7 +107,6 @@
   display: block;
 }
 
-// 44px round close button over top-right of image on dark translucent background
 .modal-imageCloseButton {
   @include button-reset;
   position: absolute;
@@ -153,18 +141,12 @@
   }
 }
 
-// 2. Item Name and Price Header
 .modal-headerInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  @include flex(flex, column, unset, unset, unset, 4px);
 }
 
 .modal-titleRow {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+  @include flex(flex, unset, unset, space-between, baseline, 12px);
 }
 
 .modal-itemTitle {
@@ -188,12 +170,8 @@
   font-variant-numeric: tabular-nums;
 }
 
-// 4. Description with 3-line clamp and "Read more / Read less" toggle
 .modal-descWrap {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
+  @include flex(flex, column, unset, unset, flex-start, 4px);
 }
 
 .modal-description {
@@ -203,16 +181,13 @@
   margin: 0;
 }
 
-// Sticky Bottom Bar: Compact stepper + full-width "Add · 49.90 ₾" on ONE single line
 .modal-bottomBar {
   flex-shrink: 0;
   padding: 12px 16px;
   padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid $rule;
   background-color: #F2EBDF;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  @include flex(flex, unset, unset, unset, center, 12px);
 
   @include respond-to('md') {
     padding: 16px 20px;
@@ -220,8 +195,7 @@
 }
 
 .modal-mainQtyStepper {
-  display: flex;
-  align-items: center;
+  @include flex(flex, unset, unset, unset, center, unset);
   background-color: #E7DCCB;
   border: 1px solid $rule;
   border-radius: 0;
@@ -234,9 +208,7 @@
   @include button-reset;
   width: 36px;
   height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  @include flex(flex, unset, unset, center, center, unset);
   font-size: 1.2rem;
   font-weight: 700;
   color: #17120F;
@@ -271,9 +243,7 @@
   color: #17120F;
   cursor: pointer;
   transition: all 0.2s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  @include flex(flex, unset, unset, center, center, unset);
   white-space: nowrap;
 
   &:hover {
@@ -286,10 +256,6 @@
   }
 }
 
-// =============================================================================
-// Redesign layer (canvas "Add item — dialog")
-// Desktop: photo pinned left (440px), options scroll on the right.
-// =============================================================================
 .modal-backdrop {
   background-color: rgba($ink, 0.6);
   backdrop-filter: none;
@@ -369,10 +335,6 @@
   font-size: 20px;
 }
 
-// =============================================================================
-// Photo panel v2: framed square photo + category label + facts (desktop),
-// plain full-width photo on phones. Close button sits in the dialog corner.
-// =============================================================================
 .modal-imageCloseButton {
   position: absolute;
   top: 30px;
@@ -400,9 +362,7 @@
   .modal-imageSlot {
     background: $paper-deep;
     padding: 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+    @include flex(flex, column, unset, unset, unset, 16px);
     overflow-y: auto;
   }
 

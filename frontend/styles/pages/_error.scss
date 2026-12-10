@@ -1,17 +1,11 @@
-// Converted from the BUN & PATTY reference design (NotFoundView.module.scss).
-// Class names are prefixed with "notfound-" so they never clash with other pages.
 @use '../abstracts' as *;
 
 .notfound-notFound {
   min-height: 65vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  @include flex(flex, column, unset, center, center, $space-6);
   padding: 5rem $space-4;
   text-align: center;
   color: $color-text;
-  gap: $space-6;
 }
 
 .notfound-kicker {
@@ -24,11 +18,7 @@
 }
 
 .notfound-title {
-  font-family: $font-serif;
-  text-transform: uppercase;
-  font-size: 3rem;
-  font-weight: 400;
-  letter-spacing: -0.025em;
+  @include font(3rem, 400, $font-serif, uppercase, -.025em, unset);
 
   @include respond-to('sm') {
     font-size: 3.75rem;
@@ -46,9 +36,7 @@
 }
 
 .notfound-actionRow {
-  display: flex;
-  flex-direction: column;
-  gap: $space-3;
+  @include flex(flex, column, unset, unset, unset, $space-3);
   padding-top: $space-2;
   font-family: $font-mono;
   font-size: 0.75rem;

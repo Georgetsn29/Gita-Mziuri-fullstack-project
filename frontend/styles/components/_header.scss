@@ -1,19 +1,12 @@
-// Converted from the BUN & PATTY reference design (Header.module.scss).
-// Class names are prefixed with "header-" so they never clash with other pages.
 @use '../abstracts' as *;
 
-$full-nav: 1180px; // below this the desktop link row collapses into the drawer
+$full-nav: 1180px;
 
-/* ── 1. Announcement bar ─────────────────────────────── */
 .header-announcementBar {
   display: none;
 
   @include respond-to('md') {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 24px;
-    justify-content: space-between;
-    align-items: center;
+    @include flex(flex, unset, wrap, space-between, center, 6px 24px);
     padding: 8px $gutter;
     background: $ink;
     color: $paper;
@@ -22,9 +15,7 @@ $full-nav: 1180px; // below this the desktop link row collapses into the drawer
 }
 
 .header-openStatus {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  @include flex(inline-flex, unset, unset, unset, center, 8px);
   min-width: 14ch;
 }
 
@@ -48,7 +39,6 @@ $full-nav: 1180px; // below this the desktop link row collapses into the drawer
   }
 }
 
-/* ── 2. Header shell ─────────────────────────────────── */
 .header-header {
   position: sticky;
   top: 0;
@@ -67,7 +57,6 @@ $full-nav: 1180px; // below this the desktop link row collapses into the drawer
   color: $logo-orange;
 }
 
-/* Mobile app bar */
 .header-appBar {
   display: grid;
   grid-template-columns: 44px 1fr 44px;
@@ -86,9 +75,7 @@ $full-nav: 1180px; // below this the desktop link row collapses into the drawer
   position: relative;
   width: 44px;
   height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  @include flex(flex, unset, unset, center, center, unset);
   border: $rule-strong;
   color: $ink;
 }
@@ -115,25 +102,18 @@ $full-nav: 1180px; // below this the desktop link row collapses into the drawer
   color: $ink;
 }
 
-/* Desktop bar */
 .header-inner {
   display: none;
 
   @include respond-to('md') {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px 32px;
+  @include flex(flex, unset, unset, space-between, center, 16px 32px);
     padding: 14px $gutter;
   }
 }
 
 .header-logoButton {
   @include button-reset;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex: none;
+  @include flex(flex, unset, none, unset, center, 14px);
   color: $ink;
 }
 
@@ -158,9 +138,7 @@ $full-nav: 1180px; // below this the desktop link row collapses into the drawer
   display: none;
 
   @include respond-to($full-nav) {
-    display: flex;
-    align-items: center;
-    gap: 8px 36px;
+    @include flex(flex, unset, unset, unset, center, 8px 36px);
   }
 }
 
@@ -168,9 +146,7 @@ $full-nav: 1180px; // below this the desktop link row collapses into the drawer
   @include button-reset;
   position: relative;
   padding: 12px 0;
-  font-family: $font-sans;
-  font-weight: 500;
-  font-size: 15px;
+  @include font(15px, 500, $font-sans, unset, unset, unset);
   color: $ink;
   white-space: nowrap;
   transition: color 0.15s ease;
@@ -194,17 +170,12 @@ $full-nav: 1180px; // below this the desktop link row collapses into the drawer
 }
 
 .header-actionsRight {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  flex: none;
+  @include flex(flex, unset, none, unset, center, 24px);
 }
 
 .header-cartButton {
   @include button-reset;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  @include flex(inline-flex, unset, unset, unset, center, 8px);
   padding: 10px 0;
   font-weight: 500;
   font-size: 15px;
@@ -237,9 +208,7 @@ $full-nav: 1180px; // below this the desktop link row collapses into the drawer
   @include button-reset;
   width: 48px;
   height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  @include flex(flex, unset, unset, center, center, unset);
   border: $rule-strong;
   color: $ink;
 
@@ -248,7 +217,6 @@ $full-nav: 1180px; // below this the desktop link row collapses into the drawer
   }
 }
 
-/* ── 3. Mobile tab bar ───────────────────────────────── */
 .header-bottomNav {
   position: fixed;
   left: 0;
@@ -275,11 +243,7 @@ $full-nav: 1180px; // below this the desktop link row collapses into the drawer
   @include button-reset;
   position: relative;
   min-height: 64px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
+  @include flex(flex, column, unset, center, center, 4px);
   color: $muted;
   text-align: center;
   transition: color 0.15s ease;
@@ -305,7 +269,6 @@ $full-nav: 1180px; // below this the desktop link row collapses into the drawer
   50% { opacity: 0.35; }
 }
 
-/* ── 3b. Floating cart bar (phones) ─────────────────── */
 .header-cartBar {
   @include button-reset;
   position: fixed;
@@ -314,10 +277,7 @@ $full-nav: 1180px; // below this the desktop link row collapses into the drawer
   bottom: calc(76px + env(safe-area-inset-bottom, 0px));
   z-index: $z-header;
   height: 60px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
+  @include flex(flex, unset, unset, space-between, center, 12px);
   padding: 0 8px 0 16px;
   background: $ink;
   color: $paper;
@@ -329,9 +289,7 @@ $full-nav: 1180px; // below this the desktop link row collapses into the drawer
 }
 
 .header-cartBarInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  @include flex(flex, column, unset, unset, unset, 2px);
   text-align: left;
 }
 

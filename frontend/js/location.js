@@ -63,7 +63,7 @@ function renderList() {
 
           <div class="locations-actions">
             <a href="menu.html" class="locations-primaryBtn ${selected ? '' : 'locations-primaryBtnQuiet'}">Order from ${location.name} ${icon('arrow')}</a>
-            <button type="button" data-select="${location.id}" class="locations-textBtn">Show on map ${icon('arrow', 16)}</button>
+            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location.address)}" target="_blank" rel="noopener noreferrer" data-select="${location.id}" class="locations-textBtn">get directions ${icon('arrow', 16)}</a>
           </div>
         </article>`;
     })

@@ -2,11 +2,6 @@
 
 @use 'sass:map';
 
-// ---------------------------------------------------------------
-// Media queries
-// Names: 'sm' (640px) · 'md' (768px) · 'lg' (1024px) · 'xl' (1280px)
-// You can also pass a size, e.g. respond-to(1180px).
-// ---------------------------------------------------------------
 $breakpoints: (
   'sm': $bp-sm,
   'md': $bp-md,
@@ -14,7 +9,6 @@ $breakpoints: (
   'xl': $bp-xl,
 );
 
-// 'md' -> 768px, 1180px -> 1180px
 @function breakpoint($name) {
   @if map.has-key($breakpoints, $name) {
     @return map.get($breakpoints, $name);
@@ -22,42 +16,36 @@ $breakpoints: (
   @return $name;
 }
 
-// This size and BIGGER:   @include respond-to('md') { ... }
 @mixin respond-to($breakpoint) {
   @media (min-width: breakpoint($breakpoint)) {
     @content;
   }
 }
 
-// SMALLER than this size: @include respond-below('md') { ... }   (phones)
 @mixin respond-below($breakpoint) {
   @media (max-width: #{breakpoint($breakpoint) - 1px}) {
     @content;
   }
 }
 
-// From the first size up to (not including) the second: @include respond-between('md', 'lg') { ... }
 @mixin respond-between($min, $max) {
   @media (min-width: breakpoint($min)) and (max-width: #{breakpoint($max) - 1px}) {
     @content;
   }
 }
 
-// People who turned off animations in their system settings
 @mixin reduced-motion {
   @media (prefers-reduced-motion: reduce) {
     @content;
   }
 }
 
-// Only devices with a mouse (no sticky hover on phones)
 @mixin hover-only {
   @media (hover: hover) {
     @content;
   }
 }
 
-// Container
 @mixin container {
   width: 100%;
   max-width: $max-width-site;
@@ -67,27 +55,23 @@ $breakpoints: (
   padding-right: $gutter;
 }
 
-// Display heading: condensed, uppercase, tight
 @mixin display($size: 64px, $weight: 900) {
-  font-family: $font-display;
-  font-weight: $weight;
-  font-size: $size;
-  text-transform: uppercase;
-  letter-spacing: -0.015em;
-  line-height: 0.88;
+  @include font($size, $weight, $font-display, uppercase, -.015em, 0.88);
 }
 
-// Small uppercase monospace label
+@mixin font($fontSize, $fontWeight, $fontFamily, $textTransform, $letterSpacing, $lineHeight) {
+  font-size: $fontSize;
+  font-weight: $fontWeight;
+  font-family: $fontFamily;
+  text-transform: $textTransform;
+  letter-spacing: $letterSpacing;
+  line-height: $lineHeight;
+}
+
 @mixin mono($size: 12px) {
-  font-family: $font-mono;
-  font-weight: 500;
-  font-size: $size;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  line-height: 1.4;
+  @include font($size, 500, $font-mono, uppercase, .06em, 1.4);
 }
 
-// Primary red button with arrow slot
 @mixin btn-red {
   display: inline-flex;
   align-items: center;
@@ -97,11 +81,7 @@ $breakpoints: (
   background: $red;
   color: $paper;
   border: 1.5px solid $red;
-  font-family: $font-display;
-  font-weight: 700;
-  font-size: 22px;
-  text-transform: uppercase;
-  line-height: 1;
+  @include font(22px, 700, $font-display, uppercase, unset, 1);
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 
@@ -111,7 +91,6 @@ $breakpoints: (
   }
 }
 
-// Outlined ink button
 @mixin btn-outline($on-ink: false) {
   $fg: $ink;
   $bg: $paper;
@@ -119,19 +98,12 @@ $breakpoints: (
     $fg: $paper;
     $bg: $ink;
   }
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
+  @include flex(inline-flex, unset, unset, center, center, 14px);
   padding: 16px 24px 16px 28px;
   background: transparent;
   color: $fg;
   border: 1.5px solid $fg;
-  font-family: $font-display;
-  font-weight: 700;
-  font-size: 22px;
-  text-transform: uppercase;
-  line-height: 1;
+  @include font(22px, 700, $font-display, uppercase, unset, 1);
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 
@@ -141,10 +113,10 @@ $breakpoints: (
   }
 }
 
-// Flex layout helper
-@mixin flex($justify: flex-start, $align: stretch, $direction: row, $gap: 0) {
-  display: flex;
+@mixin flex($display, $direction: row, $flexWrap, $justify: flex-start, $align: stretch, $gap: 0) {
+  display: $display;
   flex-direction: $direction;
+  flex-wrap: $flexWrap;
   justify-content: $justify;
   align-items: $align;
   @if $gap != 0 {
@@ -152,7 +124,6 @@ $breakpoints: (
   }
 }
 
-// Button reset
 @mixin button-reset {
   background: none;
   border: none;
@@ -164,14 +135,12 @@ $breakpoints: (
   text-align: inherit;
 }
 
-// Single-line truncation
 @mixin truncate {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-// Multi-line line clamp
 @mixin line-clamp($lines: 2) {
   display: -webkit-box;
   -webkit-line-clamp: $lines;
@@ -179,7 +148,6 @@ $breakpoints: (
   overflow: hidden;
 }
 
-// Mobile-specific foundations
 @mixin mobile-container {
   width: 100%;
   padding-left: $mobile-pad;
@@ -189,9 +157,7 @@ $breakpoints: (
 
 @mixin mobile-tap-target {
   min-height: $mobile-control-min-height;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  @include flex(inline-flex, unset, unset, center, center, unset);
   box-sizing: border-box;
 }
 
@@ -208,9 +174,6 @@ $breakpoints: (
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-// Phones only: turn a grid of cards into a horizontal, snap-scrolling row
-// that bleeds to the screen edges. Children get a fixed share of the width
-// so the next card peeks in, hinting that the row scrolls.
 @mixin mobile-carousel($item-width: 80%) {
   @include respond-below('md') {
     display: flex;
@@ -238,7 +201,6 @@ $breakpoints: (
   }
 }
 
-// Phones only: four stat cells in a single compact row
 @mixin mobile-stat-row {
   @include respond-below('md') {
     grid-template-columns: repeat(4, minmax(0, 1fr));

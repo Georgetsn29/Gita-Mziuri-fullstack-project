@@ -1,10 +1,3 @@
-// ───────────────────────────────────────────────────────────────
-// BUN & PATTY — brand tokens (redesign, Nov 2026)
-// Warm paper + ink, one tomato red, square corners, 1.5px ink rules.
-// Source of truth: the "Bun & Patty — Website Redesign" canvas (Foundations board).
-// ───────────────────────────────────────────────────────────────
-
-// Core palette
 $paper: #F2EBDF;
 $paper-deep: #E7DCCB;
 $ink: #17120F;
@@ -18,11 +11,10 @@ $logo-orange: #E8601C;
 $mustard: #E9A823;
 $open-green: #2E7A44;
 
-// Semantic aliases (names kept from the previous system so every module re-skins)
 $color-bg: $paper;
 $color-bg-alt: $paper-deep;
-$color-bg-dark: $ink;          // solid ink surfaces and backdrop overlays
-$color-on-accent: $paper;      // text sitting on red / ink fills
+$color-bg-dark: $ink;         
+$color-on-accent: $paper;     
 
 $color-text: $ink;
 $color-text-light: $paper;
@@ -52,20 +44,16 @@ $color-menu-border: $rule;
 $color-menu-accent: $red;
 $color-menu-accent-hover: $red-deep;
 
-// Rules
 $rule-strong: 1.5px solid $ink;
 $rule-soft: 1px solid $rule;
 
-// Typography
-// Display: Fira Sans Extra Condensed (uppercase, 800–900). Georgian falls back to FiraGO.
 $font-display: 'Fira Sans Extra Condensed', 'FiraGO', 'Noto Sans Georgian', sans-serif;
-$font-serif: $font-display; // legacy name: every heading in the modules uses it
+$font-serif: $font-display;
 $font-sans: 'Fira Sans', 'FiraGO', 'Noto Sans Georgian', sans-serif;
 $font-fira: $font-sans;
 $font-mono: 'JetBrains Mono', 'FiraGO', 'Noto Sans Georgian', monospace;
 $font-quote: 'Instrument Serif', Georgia, serif;
 
-// Spacing scale
 $space-1: 0.25rem;   // 4px
 $space-2: 0.5rem;    // 8px
 $space-3: 0.75rem;   // 12px
@@ -80,16 +68,13 @@ $space-20: 5rem;     // 80px
 $space-24: 6rem;     // 96px
 $space-32: 8rem;     // 128px
 
-// Page gutter used by the redesign: 16px on phones → 48px on wide screens
 $gutter: clamp(16px, 3.4vw, 48px);
 
-// Breakpoints
 $bp-sm: 640px;
 $bp-md: 768px;
 $bp-lg: 1024px;
 $bp-xl: 1280px;
 
-// Z-Indices
 $z-negative: -1;
 $z-base: 0;
 $z-page: 1;
@@ -100,7 +85,6 @@ $z-menu: 300;
 $z-modal: 400;
 $z-toast: 500;
 
-// Mobile foundations (< 768px) — square corners everywhere
 $mobile-pad: 20px;
 $mobile-section-spacing: 48px;
 $mobile-title: 40px;
@@ -111,5 +95,4 @@ $mobile-control-min-height: 48px;
 $mobile-radius: 0;
 $mobile-header-height: 60px;
 
-// Container
 $max-width-site: 1440px;
