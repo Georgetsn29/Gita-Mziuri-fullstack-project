@@ -70,6 +70,7 @@ document.getElementById('site-header').outerHTML = `
           <span class="header-cartLabel">Cart</span>
           <span class="header-cartBadge" id="cart-count">0</span>
         </button>
+        <a href="${root}pages/login.html" class="header-loginLink ${currentPage === 'login' || currentPage === 'register' ? 'header-loginActive' : ''}" aria-label="Log in">${icon('login', 22)}</a>
         <a href="${root}pages/menu.html" class="header-orderButton">Order now ${icon('arrow')}</a>
         <button type="button" class="header-menuToggle" data-open-menu aria-label="Open menu">${icon('menu', 22)}</button>
       </div>
