@@ -30,6 +30,7 @@ const paths = {
   back: '<path d="M15 5l-7 7 7 7" stroke-width="2.25" stroke-linecap="square"/>',
   instagram: '<rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4zM17.5 6.5h.01"/>',
   lock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  login: '<g fill="currentColor" stroke="none"><circle cx="12" cy="7" r="5"/><path d="M3 21a9 8 0 0 1 18 0a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/></g>',
 };
 
 export function icon(name, size = 18, className = '') {
